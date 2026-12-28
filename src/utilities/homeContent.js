@@ -75,9 +75,8 @@ export const HOME_EXPLORE = {
 };
 
 /**
- * Popular trips (owner's mockup: 7 cards). Each card opens the tour's page.
- * Text left out here comes from the tour itself in tours.js (the four new trips keep their
- * card text, "Ideal for" and price note there.
+ * Popular-trip text and ordering for the Home page. Cards are view-only; itinerary requests
+ * go to booking. Home adds one extra, Home-only gorilla card in the card renderer.
  */
 export const HOME_POPULAR = {
   heading: "Popular trips",
@@ -207,7 +206,7 @@ export const HOME_TESTIMONIALS = {
   empty: {
     text: "Our first guest reviews will appear here soon.",
     invite: "Travelled with us? We would love to hear about your journey.",
-    button: "Share your experience",
-    to: "/get-in-touch",
+    button: "Review us on Tripadvisor",
+    href: "https://www.tripadvisor.com/Attraction_Review-g293829-d34868413-Reviews-Zoravia_Terra_Journeys-Kigali_Kigali_Province.html",
   },
 };

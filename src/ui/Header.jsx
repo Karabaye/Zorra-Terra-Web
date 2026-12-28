@@ -20,9 +20,8 @@ const NAV_LINKS = [
 const SOLID_NAV_ROUTES = ["/get-in-touch", "/booking"];
 
 const HOME_HERO = {
-  headline: "Rwanda Travel, Planned Around You.",
-  subline:
-    "Gorillas, safaris and city life, with a local guide in Kigali. Private trips for travellers. Group trips for friends.",
+  headline: "EVERY JOURNEY TELLS A STORY",
+  subline: "Let Us Help You Create Yours",
 };
 
 // Scroll distance (px) over which the navbar fades from transparent to navy.

@@ -233,12 +233,7 @@
   border-radius: 14px;
   background: var(--navy-light, #031d3d);
   color: var(--hm-cream, #f7f1e8);
-  text-decoration: none;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
-  transition:
-    transform 350ms ease,
-    border-color 350ms ease,
-    box-shadow 350ms ease;
 }
 .pt-card__media {
   position: relative;
@@ -253,7 +248,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .pt-card__content {
   display: flex;
@@ -278,28 +272,17 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.pt-card__title a {
-  color: inherit;
-  text-decoration: none;
-}
-.pt-card__title a:hover,
-.pt-card__title a:focus-visible {
-  color: var(--hm-gold, #d4a574);
-}
 .pt-card__description {
-  display: -webkit-box;
+  display: block;
   margin-top: 12px;
   min-height: calc(4 * 1.6em);
-  overflow: hidden;
   color: rgba(247, 241, 232, 0.78);
   font-family: var(--body-font);
   font-size: 14px;
   font-weight: 300;
   line-height: 1.6;
   text-align: left;
-  text-overflow: ellipsis;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  text-wrap: pretty;
 }
 .pt-card__divider {
   display: block;
@@ -364,24 +347,14 @@
   flex: none;
   transition: transform 300ms ease;
 }
-.pt-card:hover,
-.pt-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: rgba(212, 165, 116, 0.58);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
-}
-.pt-card:hover .pt-card__media img,
-.pt-card:focus-visible .pt-card__media img {
-  transform: scale(1.045);
-}
-.pt-card:hover .pt-card__cta,
-.pt-card:focus-visible .pt-card__cta {
+.pt-card__cta:hover,
+.pt-card__cta:focus-visible {
   background: var(--hm-navy, #021732);
   color: #f7f1e8;
   border-color: var(--hm-gold, #d4a574);
 }
-.pt-card:hover .pt-card__cta svg,
-.pt-card:focus-visible .pt-card__cta svg {
+.pt-card__cta:hover svg,
+.pt-card__cta:focus-visible svg {
   transform: translateX(3px);
 }
 /* One card width per row, so every photo keeps the same crop and proportions. */
@@ -393,14 +366,10 @@
     width: 100%;
   }
 }
-.pt-card:focus-visible {
-  outline: 2px solid var(--hm-gold, #d4a574);
-  outline-offset: 4px;
-}
 .pt__all {
   display: flex;
   justify-content: center;
-  padding: 28px 20px 56px;
+  padding: 28px 20px 32px;
 }
 
 /* Shared testimonial carousel controls. */
@@ -486,6 +455,11 @@
 }
 
 @media (max-width: 639px) {
+  .ts-empty__cta {
+    padding-right: 20px;
+    padding-left: 20px;
+    font-size: 13px;
+  }
   .pt__head {
     padding: 48px 20px 32px;
   }
@@ -513,7 +487,6 @@
   }
   .pt-card__description {
     min-height: 0;
-    -webkit-line-clamp: 5;
   }
   .pt-card__divider {
     margin: 16px 0 13px;
@@ -528,7 +501,7 @@
     padding: 0 14px;
   }
   .pt__all {
-    padding: 24px 16px 48px;
+    padding: 24px 16px 24px;
   }
 }
 
@@ -544,21 +517,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pt-card,
-  .pt-card__media img,
   .pt-card__cta,
   .pt-card__cta svg,
   .pt-arrow,
   .pt-dot::before {
     transition: none;
-  }
-  .pt-card:hover,
-  .pt-card:focus-visible {
-    transform: none;
-  }
-  .pt-card:hover .pt-card__media img,
-  .pt-card:focus-visible .pt-card__media img {
-    transform: none;
   }
 }
 
@@ -569,7 +532,7 @@
    you scroll. Colours: the approved trust-panel palette.
    ========================================================================== */
 .bk {
-  padding: 72px 0 72px;
+  padding: 32px 0 72px;
   background: var(--midnight-blue, #021732);
 }
 .bk__head {
@@ -676,7 +639,7 @@
 /* ---------- Phones: text above the photo (the template's flex-col) ---------- */
 @media (max-width: 639px) {
   .bk {
-    padding: 52px 0 48px;
+    padding: 24px 0 48px;
   }
   .bk-item {
     height: auto;
@@ -935,6 +898,9 @@ a.ts-source:focus-visible {
 }
 .ts-empty__cta {
   margin-top: 30px;
+}
+.ts-empty__cta .ab-label {
+  white-space: nowrap;
 }
 .ts-nav {
   margin-top: 36px;

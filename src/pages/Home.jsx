@@ -77,7 +77,6 @@ function tripCard(trip) {
   const tour = getTour(trip.slug);
   return {
     tour,
-    href: `/tours/${tour.slug}`,
     title: trip.title ?? tour.title,
     duration: durationLabelOf(tour),
     text: trip.text ?? tour.cardSummary,
@@ -172,6 +171,17 @@ function PopularTrips() {
   const cards = [...HOME_POPULAR.slider, ...HOME_POPULAR.tiles].map((slug) =>
     tripCard(bySlug.get(slug)),
   );
+  const gorillaCard = {
+    slug: "home-gorilla-trekking",
+    title: "1-Day Gorilla Trekking",
+    duration: "1 Day",
+    location: "Volcanoes National Park",
+    text: "Trek through the forest of Volcanoes National Park with a guide and spend one hour with a mountain gorilla family. Minimum age 15. Subject to gorilla permit availability.",
+    imageAlt: "Close portrait of a mountain gorilla looking to the side, surrounded by green leaves.",
+    photo: { gallery: "volcanoes-gorilla-portrait" },
+  };
+  const akageraIndex = cards.findIndex((card) => card.tour.slug === "akagera-1day-bigfive-safari");
+  cards.splice(akageraIndex + 1, 0, gorillaCard);
 
   return (
     <section className="pt" aria-labelledby="hm-popular">
@@ -184,27 +194,23 @@ function PopularTrips() {
 
       <ul className="pt-grid">
         {cards.map((card, index) => (
-          <li key={card.tour.slug} className="pt-grid__item">
+          <li key={card.tour?.slug ?? card.slug} className="pt-grid__item">
             <article className="pt-card">
-              <Link
-                to={card.href}
-                className="pt-card__media"
-                aria-label={`Explore ${card.title}`}
-              >
+              <div className="pt-card__media">
                 <img
                   {...photoProps(
-                    { tour: card.tour.slug },
+                    card.photo ?? { tour: card.tour.slug },
                     "(min-width: 1288px) 265px, (min-width: 1100px) 22vw, (min-width: 856px) 325px, (min-width: 640px) 42vw, 100vw",
                   )}
-                  alt={card.tour.imageAlt ?? ""}
+                  alt={card.imageAlt ?? card.tour?.imageAlt ?? ""}
                   loading={index < 2 ? "eager" : "lazy"}
                   decoding="async"
-                  style={{ objectPosition: card.tour.imagePosition }}
+                  style={{ objectPosition: card.tour?.imagePosition ?? "50% 50%" }}
                 />
-              </Link>
+              </div>
               <span className="pt-card__content">
                 <h3 className="pt-card__title">
-                  <Link to={card.href}>{card.title}</Link>
+                  {card.title}
                 </h3>
                 <span className="pt-card__description">{card.text}</span>
                 <span className="pt-card__divider" aria-hidden="true" />
@@ -368,7 +374,7 @@ function HowToBook() {
   name, country and trip, gold stars only when the guest gave a rating, and where the review
   was given (linked to the original when public). Gold dots, a gentle cross-fade, swipe on
   phones, like the Popular trips slider. It sits where the old closing call to action was; with
-  no approved review yet it shows a short honest message and a "Share your experience" link.
+  no approved review yet it shows a short honest message and a Tripadvisor review link.
 */
 
 const QUOTE_MS = 8000;
@@ -449,7 +455,10 @@ function Testimonials({ items }) {
               <p className="ts-empty__text">{HOME_TESTIMONIALS.empty.text}</p>
               <p className="zt-desc ts-empty__invite">{HOME_TESTIMONIALS.empty.invite}</p>
               <AnimatedButton
-                to={HOME_TESTIMONIALS.empty.to}
+                href={HOME_TESTIMONIALS.empty.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${HOME_TESTIMONIALS.empty.button} (opens in a new tab)`}
                 variant="outline"
                 className="ts-empty__cta gap-2 rounded-xl border px-8 py-3.5 text-[14px] font-bold tracking-wide"
               >

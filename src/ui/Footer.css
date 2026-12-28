@@ -29,6 +29,43 @@
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
+/* Match the site's section-heading type and scale in the closing footer headline. */
+.ztj-footer .mrf-hero {
+  padding-top: clamp(48px, 7vw, 88px);
+}
+.ztj-footer .mrf-h {
+  font-family: var(--display-font) !important;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 400 !important;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  width: max-content;
+  max-width: 100%;
+}
+.ztj-footer .mrf-h .mrf-wi {
+  font-family: var(--display-font) !important;
+  font-size: inherit !important;
+  font-weight: 400 !important;
+  font-style: normal;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.ztj-footer .mrf-spacer {
+  flex-basis: clamp(28px, 3vw, 40px);
+}
+
+@media (min-width: 640px) {
+  .ztj-footer .mrf-line {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 639px) {
+  .ztj-footer .mrf-h {
+    width: auto;
+  }
+}
+
 /* Use two columns until the full footer layout has enough room for all link groups. */
 @media (max-width: 859px) {
   .ztj-footer .mrf-cols {

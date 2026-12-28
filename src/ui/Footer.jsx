@@ -24,8 +24,7 @@ const COLUMNS = [
       { label: "Get in Touch", href: "/get-in-touch" },
     ],
     belowLinks: [
-      // Owner's request: this footer link opens the About Us page.
-      { label: "Cancellation Policy", href: "/about" },
+      { label: "Cancellation Policy", href: "/cancellation-policy" },
     ],
   },
   {
