@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
@@ -8,18 +8,23 @@ import PrivacyConsent from "../components/PrivacyConsent";
 
 const AppLayout = () => {
   const [isAppLoading, setIsAppLoading] = useState(true);
+  const location = useLocation();
+  // The booking and contact pages are just their forms: no footer there.
+  const showFooter = !["/booking", "/get-in-touch"].includes(
+    location.pathname.replace(/\/+$/, ""),
+  );
 
   return (
     <div className="min-h-screen bg-[#021732] text-white">
       <Preloader onComplete={() => setIsAppLoading(false)} />
 
       <Header />
-      <main className="bg-transparent animate-in fade-in duration-1000">
+      <main className="animate-in fade-in bg-transparent duration-1000">
         <Outlet />
       </main>
-      <Footer />
+      {showFooter ? <Footer /> : null}
       <WhatsAppButton />
-      <PrivacyConsent />
+      <PrivacyConsent ready={!isAppLoading} />
     </div>
   );
 };

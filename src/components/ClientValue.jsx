@@ -3,9 +3,9 @@ import { motion as Motion } from "framer-motion";
 
 const clientValues = [
   "Confidence in a New Destination: travel Rwanda with clarity, structure, and full support from the start.",
-  "Journeys Designed Around You: every experience is tailored to your pace, interests, and style—not predefined packages.",
+  "Journeys Designed Around You: every experience is tailored to your pace, interests, and style — not predefined packages.",
   "Seamless On-Ground Coordination: we manage details in real time, so you can focus on the experience, not the logistics.",
-  "Meaningful Depth, Not Complexity: thoughtfully designed journeys that feel rich, yet simple and effortless",
+  "Meaningful Depth, Not Complexity: thoughtfully designed journeys that feel rich, yet simple and effortless.",
   "Professional Planning with Discretion: every journey is handled with care, precision, and respect for your privacy.",
 ];
 
@@ -43,11 +43,6 @@ const ClientValue = () => {
                 transition={{ delay: idx * 0.08, duration: 0.5 }}
                 className="group flex items-center gap-6 py-4 border-b border-white/[0.06] hover:border-[#D4A574]/20 transition-colors duration-300 cursor-default"
               >
-                {/* Index number */}
-                <span className="text-[#D4A574]/30 text-xs font-mono tracking-widest w-6 shrink-0 group-hover:text-[#D4A574]/60 transition-colors duration-300">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-
                 {/* Thin gold line accent */}
                 <div className="w-6 h-px bg-[#D4A574]/20 group-hover:w-10 group-hover:bg-[#D4A574]/50 transition-all duration-400 shrink-0" />
 

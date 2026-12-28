@@ -1,257 +1,274 @@
 import React, { useRef } from "react";
 import { motion as Motion, useScroll, useTransform } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ArrowUpRight, Heart, MapPin, Shield, Sparkles, ArrowRight } from "lucide-react";
+import { Compass, Heart, MapPin } from "lucide-react";
 import PageHero from "../components/PageHero";
+import AnimatedButton from "../components/ui/AnimatedButton";
+import PromiseTimeline from "../components/about/PromiseTimeline";
+import { groupPhotoProps } from "../components/group/groupPhotos";
+import {
+  ABOUT_BEYOND,
+  ABOUT_FOUNDER,
+  ABOUT_HEADLINE,
+  ABOUT_PHILOSOPHY,
+  ABOUT_PROMISE,
+  ABOUT_STORY,
+} from "../utilities/aboutContent";
+import "../components/about/About.css";
 
+/*
+  About (/about). The owner’s text is unchanged (utilities/aboutContent.js); only the layout is new.
+  Hero "Travel that feels personal." → Our Story (editorial two columns: the label, heading and gold
+  rule on the left, the story and an "Explore Our Tours" button on the right; stacked on phones) → Our Philosophy (statement + three traveller photos) → Beyond Traveling (full-width photo
+  under navy, three points side by side) → With You, Every Step of the Way (the same editorial
+  two columns, with the four promises down a gold rail) → the founder’s message. (The footer carries the closing call to action.)
+*/
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
-  }),
+const BTN = "gap-2 rounded-xl px-8 py-3.5 text-[15px] font-bold tracking-wide";
+const EASE = [0.22, 1, 0.36, 1];
+const reveal = (i = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.8, delay: i * 0.1, ease: EASE },
+});
+const photoIn = {
+  initial: { opacity: 0, scale: 1.06 },
+  whileInView: { opacity: 1, scale: 1 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 1.2, ease: EASE },
 };
 
-const Label = ({ children }) => (
-  <p className="text-[10px] tracking-[0.35em] uppercase text-[#D4A574]/70 mb-3 font-medium">
-    {children}
-  </p>
-);
+// Photos: our own gallery and owner-supplied pictures
+const srcSet = (base, widths) =>
+  widths.map((w) => `${base}-${w}.webp ${w}w`).join(", ");
+const PHOTOS = {
+  travellers: [
+    {
+      src: "/assets/honeymoon/lodge-fire-pit-800.webp",
+      srcSet: srcSet("/assets/honeymoon/lodge-fire-pit", [480, 800]),
+      width: 1200,
+      height: 1600,
+      position: "50% 60%",
+    },
+    {
+      src: "/assets/images/group-trips-hero.jpg",
+      width: 1267,
+      height: 721,
+      position: "50% 40%",
+    },
+    {
+      ...groupPhotoProps(
+        { gallery: "nyungwe-canopy-walk" },
+        "(min-width: 900px) 380px, 100vw",
+      ),
+      position: "50% 55%",
+    },
+  ],
+  beyond: {
+    ...groupPhotoProps({ gallery: "musanze-volcano-view" }, "100vw"),
+    position: "50% 50%",
+  },
+  promise: {
+    props: groupPhotoProps(
+      { gallery: "rwanda-forest-road" },
+      "(min-width: 1024px) 30vw, 80vw",
+    ),
+    position: "50% 50%",
+    alt: "A road winding through green forested hills beside a lake in Rwanda.",
+  },
+  founder: {
+    src: "/assets/about/founder-1200.webp",
+    srcSet: srcSet("/assets/about/founder", [480, 800, 1200]),
+    width: 2455,
+    height: 3273,
+    position: "62% 38%",
+  },
+};
+const BEYOND_ICONS = [Heart, MapPin, Compass];
 
-const Divider = () => <div className="mt-5 mb-8 h-px w-20 bg-[#D4A574]" />;
-
-// Shared wrapper: wider max-width, tighter horizontal padding
-const SectionContainer = ({ children }) => (
-  <div className="container mx-auto px-6 md:px-10 lg:px-16 max-w-7xl">
-    {children}
-  </div>
-);
-
-// Left column: label + large heading + divider stacked together
-// This prevents the left column from feeling empty
-const SectionHeader = ({ label, heading, isH1 = false }) => {
-  const HeadingTag = isH1 ? Motion.h1 : Motion.h2;
+function Photo({ photo, sizes, alt = "", className }) {
+  const { position, ...props } = photo;
   return (
-    <Motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      className="flex flex-col items-start"
-    >
-      <Motion.div variants={fadeUp} custom={0}>
-        <Label>{label}</Label>
-      </Motion.div>
-      <HeadingTag
-        variants={fadeUp}
-        custom={1}
-        className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light text-white leading-tight"
-      >
-        {heading}
-      </HeadingTag>
-      <Divider />
-    </Motion.div>
+    <Motion.img
+      {...props}
+      sizes={props.sizes ?? sizes}
+      alt={alt}
+      className={className}
+      style={{ objectPosition: position }}
+      loading="lazy"
+      decoding="async"
+      {...photoIn}
+    />
   );
-};
+}
 
 export default function About() {
   const founderRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: founderRef, offset: ["start end", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], [-12, 12]);
+  const { scrollYProgress } = useScroll({
+    target: founderRef,
+    offset: ["start end", "end start"],
+  });
+  const founderY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const beyondRef = useRef(null);
+  const { scrollYProgress: beyondProgress } = useScroll({
+    target: beyondRef,
+    offset: ["start end", "end start"],
+  });
+  const beyondY = useTransform(beyondProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <div className="bg-[#04192e] text-white overflow-x-hidden">
+    <div className="ab">
+      <PageHero size="medium" title={ABOUT_HEADLINE} image="about" />
 
+      {/* 1. Our Story: editorial two-column – the heading on the left, the story on the right */}
+      <section className="ab-story" aria-labelledby="ab-story">
+        <div className="ab-story__inner">
+          <div className="ab-story__head">
+            <Motion.h2 id="ab-story" className="ab-story__title" {...reveal()}>
+              {ABOUT_STORY.title}
+            </Motion.h2>
+            <Motion.span
+              className="ab-story__rule"
+              aria-hidden="true"
+              {...reveal(1)}
+            />
+          </div>
 
-      {/* 1. OUR STORY */}
-      <section className="py-12 md:py-20 lg:py-24 border-b border-white/[0.05]">
-        <SectionContainer>
-          {/* Asymmetric grid: left column is slightly narrower to let content breathe */}
-          <div className="grid md:grid-cols-[2fr_3fr] gap-8 md:gap-16 lg:gap-24 items-start">
-
-            <SectionHeader label="Our Story" heading="Our Story" isH1={true} />
-
-            <Motion.div
-              initial="hidden" whileInView="visible" viewport={{ once: true }}
-              className="space-y-4 text-[15px] sm:text-[15.5px] text-white/50 font-light leading-[1.8] sm:leading-[1.9] md:pt-1"
-            >
-              <Motion.p variants={fadeUp} custom={0}>
-                There's something special about arriving in Rwanda for the first time. The air feels different. The landscapes breathe. Everything moves at a calm, intentional rhythm.
+          <div className="ab-story__text">
+            {ABOUT_STORY.paragraphs.map((p, i) => (
+              <Motion.p key={p} className="ab-desc ab-story__p" {...reveal(i + 1)}>
+                {p}
               </Motion.p>
-              <Motion.p variants={fadeUp} custom={1}>
-                Many travelers come with a plan — Akagera Safari, mountain gorillas, chimpanzee tracking, cultural and historical moments to explore Kigali.
-              </Motion.p>
-              <Motion.p variants={fadeUp} custom={2}>
-                But somewhere along the way, something shifts. Rwanda stops feeling like a destination and starts feeling like an experience.
-              </Motion.p>
-              <Motion.p variants={fadeUp} custom={3} className="text-white/50 font-light">
-                That's where Zoravia Terra Journeys begins.
-              </Motion.p>
+            ))}
+            <Motion.p className="ab-story__last" {...reveal(4)}>
+              {ABOUT_STORY.closing}
+            </Motion.p>
+            <Motion.div className="ab-story__cta" {...reveal(5)}>
+              <AnimatedButton
+                to="/tours"
+                variant="outline"
+                className={`${BTN} border`}
+              >
+                Explore Our Tours
+              </AnimatedButton>
             </Motion.div>
           </div>
-        </SectionContainer>
+        </div>
       </section>
 
-      {/* 2. OUR PHILOSOPHY */}
-      <section className="py-12 md:py-20 lg:py-24 border-b border-white/[0.05]">
-        <SectionContainer>
-          <div className="grid md:grid-cols-[2fr_3fr] gap-8 md:gap-16 lg:gap-24 items-start">
-
-            <SectionHeader label="Our Philosophy" heading="Our Philosophy" />
-
-            <Motion.div
-              initial="hidden" whileInView="visible" viewport={{ once: true }}
-              className="space-y-5 text-[15px] sm:text-[15.5px] text-white/50 font-light leading-[1.8] sm:leading-[1.9]"
-            >
-              <Motion.p variants={fadeUp} custom={0}>
-                Because no two travelers are the same, every experience we create starts with listening. We take time to understand what excites you, how you like to travel, and what kind of moments you want to remember.
-              </Motion.p>
-
-              <div className="space-y-4">
-                {[
-                  "Some seek quiet luxury — space to unwind in beautiful surroundings.",
-                  "Some seek connection — authentic moments with people and culture.",
-                  "Others want adventure, energy, and unforgettable memories.",
-                ].map((line, i) => (
-                  <Motion.div key={i} variants={fadeUp} custom={1 + i} className="flex items-start gap-4 pl-4 border-l border-[#D4A574]/25">
-                    <span className="text-[#D4A574] text-[9px] mt-2 shrink-0">✦</span>
-                    <p className="text-[14px] sm:text-[14.5px] leading-relaxed">{line}</p>
-                  </Motion.div>
-                ))}
-              </div>
-
-              <Motion.p variants={fadeUp} custom={4}>
-                From there, we design a journey that feels natural, balanced, and seamless — not a fixed package, but yours.
-              </Motion.p>
-            </Motion.div>
-          </div>
-        </SectionContainer>
+      {/* 2. Our Philosophy */}
+      <section className="ab-philo" aria-labelledby="ab-philo">
+        <Motion.h2 id="ab-philo" className="ab-h2" {...reveal()}>
+          {ABOUT_PHILOSOPHY.title}
+        </Motion.h2>
+        <Motion.p className="ab-desc ab-statement" {...reveal(1)}>
+          {ABOUT_PHILOSOPHY.intro}
+        </Motion.p>
+        <ul className="ab-cards">
+          {ABOUT_PHILOSOPHY.travellers.map((line, i) => (
+            <Motion.li key={line} className="ab-card" {...reveal(i)}>
+              <Photo
+                photo={PHOTOS.travellers[i]}
+                sizes="(min-width: 900px) 380px, 100vw"
+              />
+              <p className="ab-card__text">{line}</p>
+            </Motion.li>
+          ))}
+        </ul>
       </section>
 
-      {/* 3. BEYOND TRAVELING */}
-      <section className="py-12 md:py-20 lg:py-24 border-b border-white/[0.05]">
-        <SectionContainer>
-          <div className="grid md:grid-cols-[2fr_3fr] gap-8 md:gap-16 lg:gap-24 items-start">
-
-            <SectionHeader label="Beyond Traveling" heading="Beyond Traveling" />
-
-            <Motion.div
-              initial="hidden" whileInView="visible" viewport={{ once: true }}
-              className="space-y-5 text-[15px] sm:text-[15.5px] text-white/50 font-light leading-[1.8] sm:leading-[1.9]"
-            >
-              <Motion.p variants={fadeUp} custom={0}>
-                Rwanda is known for its parks, wildlife, and landscapes. But we guide you into the moments that go deeper — so your journey becomes a story you carry with you.
-              </Motion.p>
-              <div className="grid gap-4 pt-2">
-                {[
-                  { icon: <Heart className="w-3.5 h-3.5" />, text: "Genuine conversations that happen off-script" },
-                  { icon: <MapPin className="w-3.5 h-3.5" />, text: "Hidden gems you wouldn't find alone" },
-                  { icon: <Sparkles className="w-3.5 h-3.5" />, text: "Authentic connection to the real Rwanda" },
-                ].map((item, i) => (
-                  <Motion.div key={i} variants={fadeUp} custom={1 + i} className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                    <div className="text-[#D4A574] shrink-0">{item.icon}</div>
-                    <p className="text-[13.5px] sm:text-[14px]">{item.text}</p>
-                  </Motion.div>
-                ))}
-              </div>
-            </Motion.div>
-          </div>
-        </SectionContainer>
-      </section>
-
-      {/* 4. WITH YOU */}
-      <section className="py-12 md:py-20 lg:py-24 border-b border-white/[0.05]">
-        <SectionContainer>
-          <div className="grid md:grid-cols-[2fr_3fr] gap-8 md:gap-16 lg:gap-24 items-start">
-
-            <SectionHeader label="The Zoravia Promise" heading={<>With You, Every Step<br className="hidden lg:block" /> of the Way</>} />
-
-            <Motion.div
-              initial="hidden" whileInView="visible" viewport={{ once: true }}
-              className="space-y-8"
-            >
-              <Motion.p variants={fadeUp} custom={0} className="text-[15px] sm:text-[15.5px] text-white/50 font-light leading-[1.8] sm:leading-[1.9]">
-                We understand that travel is deeply personal. We approach every journey with professionalism, care, and discretion — so you can focus on enjoying every moment.
-              </Motion.p>
-
-              <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
-                {[
-                  { title: "Detailed Planning", desc: "Every element is thought through." },
-                  { title: "Real-time Support", desc: "Local team available on ground." },
-                  { title: "Full Privacy", desc: "Your boundaries are always honoured." },
-                  { title: "Effortless Flow", desc: "Logistics handled seamlessly." },
-                ].map((item, i) => (
-                  <Motion.div key={i} variants={fadeUp} custom={1 + i} className="space-y-2">
-                    <p className="text-[14px] font-medium text-white/80">{item.title}</p>
-                    <p className="text-[13px] text-white/40 leading-relaxed">{item.desc}</p>
-                  </Motion.div>
-                ))}
-              </div>
-
-              <Motion.div variants={fadeUp} custom={5} className="pt-4">
-                <Link
-                  to="/booking"
-                  className="group relative inline-flex items-center justify-center gap-4 sm:gap-6 px-7 sm:px-10 py-3.5 sm:py-4 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:text-[#021732] text-[10px] font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase overflow-hidden transition-all duration-500 hover:border-[#D4A574] hover:scale-105 active:scale-95 w-full sm:w-auto"
-                >
-                  <span className="relative z-10 flex items-center gap-3">
-                    Start Your Journey
-                    <ArrowRight size={16} strokeWidth={2.5} className="group-hover:translate-x-1.5 transition-transform duration-300" />
+      {/* 3. Beyond Traveling */}
+      <section
+        className="ab-beyond"
+        aria-labelledby="ab-beyond"
+        ref={beyondRef}
+      >
+        <Motion.div
+          className="ab-beyond__bg"
+          style={{ y: beyondY }}
+          aria-hidden="true"
+        >
+          <Photo photo={PHOTOS.beyond} />
+        </Motion.div>
+        <div className="ab-beyond__inner">
+          <Motion.h2 id="ab-beyond" className="ab-h2" {...reveal()}>
+            {ABOUT_BEYOND.title}
+          </Motion.h2>
+          <span className="ab-rule ab-rule--center" aria-hidden="true" />
+          <Motion.p className="ab-desc ab-beyond__intro" {...reveal(1)}>
+            {ABOUT_BEYOND.intro}
+          </Motion.p>
+          <ul className="ab-points">
+            {ABOUT_BEYOND.points.map((text, i) => {
+              const Icon = BEYOND_ICONS[i];
+              return (
+                <Motion.li key={text} {...reveal(i + 2)}>
+                  <span className="ab-points__icon" aria-hidden="true">
+                    <Icon size={20} strokeWidth={1.5} />
                   </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#D4A574] to-[#C4A57B] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
-                </Link>
-              </Motion.div>
-            </Motion.div>
-          </div>
-        </SectionContainer>
+                  <span>{text}</span>
+                </Motion.li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
-      {/* FINAL: FOUNDER MESSAGE */}
-      <section className="py-14 md:py-24 lg:py-32">
-        <SectionContainer>
-          <div ref={founderRef} className="grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-20 items-center">
+      {/* 4. With You, Every Step of the Way: editorial two-column + the promise rail */}
+      <PromiseTimeline
+        title={ABOUT_PROMISE.title}
+        intro={ABOUT_PROMISE.intro}
+        items={ABOUT_PROMISE.items}
+        button={ABOUT_PROMISE.button}
+        photo={PHOTOS.promise}
+      />
 
-            <Motion.div style={{ y: imgY }} className="relative group">
-              <div className="relative rounded-2xl overflow-hidden aspect-[3/4] border border-white/8 shadow-2xl">
-                <img
-                  src="/assets/images/bosslady.jpeg"
-                  alt="Consolee Tuyishimire — Founder"
-                  className="w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#04192e]/60 via-transparent to-transparent" />
-              </div>
-              <div className="absolute -bottom-2 -right-2 w-20 h-20 border border-[#D4A574]/15 rounded-2xl -z-10" />
-            </Motion.div>
-
-            <Motion.div
-              initial="hidden" whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              className="space-y-6 pt-12 lg:pt-0"
+      {/* 5. The founder’s message */}
+      <section
+        className="ab-founder"
+        aria-labelledby="ab-founder"
+        ref={founderRef}
+      >
+        <div className="ab-founder__media">
+          <Motion.div className="ab-founder__frame" style={{ y: founderY }}>
+            <Photo
+              photo={PHOTOS.founder}
+              sizes="(min-width: 900px) 45vw, 100vw"
+              alt="Consolee Tuyishimire, Founder"
+            />
+          </Motion.div>
+        </div>
+        <div className="ab-founder__text">
+          <Motion.h2
+            id="ab-founder"
+            className="ab-founder__title"
+            {...reveal()}
+          >
+            {ABOUT_FOUNDER.label}
+          </Motion.h2>
+          <span className="ab-quote" aria-hidden="true">
+            &ldquo;
+          </span>
+          {ABOUT_FOUNDER.paragraphs.map((lines, i) => (
+            <Motion.p
+              key={lines[0]}
+              className="ab-desc ab-founder__p"
+              {...reveal(i + 1)}
             >
-              <Motion.div variants={fadeUp} custom={0}>
-                <Label>A Message from the Heart of the Thousand Hills</Label>
-                <Divider />
-              </Motion.div>
-
-              <div className="space-y-6 text-[14.5px] text-white/50 font-light leading-[1.85]">
-                <Motion.p variants={fadeUp} custom={1}>
-                  I have always believed that Rwanda is not just a place you see—it is a place that changes you.
-                  When I founded Zoravia Terra Journey, I wanted to move away from the 'checklist' style of tourism.<br />My dream was to create a company that treats every guest like a person, not a booking number. Whether we are standing together in the mist of the Virunga Mountains or sharing a quiet moment in Kigali, my goal is for you to feel the true heartbeat of my home.
-                </Motion.p>
-                <Motion.p variants={fadeUp} custom={2}>
-                  We don't just want to show you the beauty of our destinations; we want to ensure that every step of your journey feels safe, intentional, and entirely yours.<br />When you travel with us, you aren't just visiting a destination—you are becoming a part of our story, and we are honored to be a part of yours.
-                </Motion.p>
-
-                <Motion.div variants={fadeUp} custom={3} className="pt-4">
-                  <p className="text-[#D4A574] font-medium tracking-wide">—Consolee TUYISHIMIRE</p>
-                  <p className="text-[#D4A574]/60 text-xs mt-1">Founder, Zoravia Terra Journey Ltd</p>
-                </Motion.div>
-              </div>
-            </Motion.div>
-
-          </div>
-        </SectionContainer>
+              {lines.map((line, j) => (
+                <React.Fragment key={line}>
+                  {j > 0 ? <br /> : null}
+                  {line}
+                </React.Fragment>
+              ))}
+            </Motion.p>
+          ))}
+          <Motion.div className="ab-sign" {...reveal(3)}>
+            <p className="ab-sign__name">{ABOUT_FOUNDER.name}</p>
+            <p className="ab-sign__role">{ABOUT_FOUNDER.role}</p>
+          </Motion.div>
+        </div>
       </section>
-
     </div>
   );
 }

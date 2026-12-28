@@ -4,34 +4,29 @@ import { Check } from "lucide-react";
 
 const steps = [
     {
-        number: "01",
         title: "Understanding Your Travel Vision",
         desc: "We begin with a conversation to learn your interests, travel style, and timing.",
     },
     {
-        number: "02",
         title: "Journey Design",
-        desc: "A personalized itinerary is created, aligning logistics, experiences, and flow.",
+        desc: "A personalised itinerary is created, aligning logistics, experiences, and flow.",
     },
     {
-        number: "03",
         title: "Refinement Together",
         desc: "We adjust details until the journey feels exactly right.",
     },
     {
-        number: "04",
         title: "Seamless Coordination",
         desc: "All arrangements are managed locally, allowing you to focus entirely on the experience.",
     },
     {
-        number: "05",
         title: "Presence Without Intrusion",
         desc: "Support is always available, yet never disruptive to your independence.",
     },
 ];
 
 const clientValues = [
-    "Confidence traveling in a new destination",
+    "Confidence travelling in a new destination",
     "A journey shaped around them, not the market",
     "Reliable coordination without constant decision-making",
     "Depth of experience without unnecessary complexity",
@@ -69,12 +64,6 @@ const UnifiedProcess = () => {
                             >
                                 <div className="hidden lg:flex absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#021732] border border-[#D4A574]/30 z-10 transition-colors group-hover:bg-[#D4A574] shadow-[0_0_15px_rgba(212,165,116,0.3)]" />
                                 <div className="bg-white/[0.02] border border-white/5 p-6 rounded-2xl hover:bg-white/[0.05] transition-all duration-500 group-hover:-translate-y-2 h-full flex flex-col">
-                                    <div className="flex items-center justify-between mb-4">
-                                        <span className="text-[10px] font-black text-[#D4A574] bg-[#D4A574]/10 px-2 py-0.5 rounded group-hover:bg-[#D4A574] group-hover:text-[#021732] transition-colors">
-                                            {step.number}
-                                        </span>
-                                        <div className="h-px w-8 bg-white/5 group-hover:bg-[#D4A574]/20 transition-colors" />
-                                    </div>
                                     <h3 className="text-white text-[15px] font-bold tracking-tight mb-3 group-hover:text-[#D4A574] transition-colors leading-snug">
                                         {step.title}
                                     </h3>
@@ -97,8 +86,8 @@ const UnifiedProcess = () => {
                             What Our <br />
                             <span className="text-[#D4A574] italic" style={{ fontFamily: "var(--title-font)" }}>Clients Value</span>
                         </h2>
-                        <p className="text-white/40 text-sm md:text-base font-light font-sans max-w-sm mx-auto md:mx-0">
-                            Travelers choose Zoravia Terra Journeys when they want a higher standard of travel.
+                        <p className="text-left text-white/40 text-sm md:text-base font-light font-sans max-w-sm mx-auto md:mx-0">
+                            Travellers choose Zoravia Terra Journeys when they want a higher standard of travel.
                         </p>
                     </div>
 

@@ -34,7 +34,7 @@ const services = [
   {
     title: "Hiking & Outdoor Adventures",
     summary:
-      "Adrenaline-filled hikes and exploratory outings for travelers who crave movement.",
+      "Adrenaline-filled hikes and exploratory outings for travellers who crave movement.",
     bullets: [
       "Volcano and forest hiking circuits",
       "Cave exploration, canopy walks, ziplines",
@@ -66,7 +66,7 @@ const services = [
     summary:
       "Custom journeys blending romance, comfort, adventure, and age-appropriate fun.",
     bullets: [
-      "Personalized itineraries & surprise moments",
+      "Personalised itineraries & surprise moments",
       "Kid-friendly pacing & multi-room villa stays",
       "Private chefs, photographers, and keepsakes",
     ],
@@ -74,7 +74,7 @@ const services = [
   {
     title: "Corporate, Conference & Short-Stay",
     summary:
-      "Meaningful mini-escapes for business travelers, teams, and retreat groups.",
+      "Meaningful mini-escapes for business travellers, teams, and retreat groups.",
     bullets: [
       "Tailored short tours around busy schedules",
       "Team-building, wellness, and cultural add-ons",
@@ -94,7 +94,7 @@ const ServicesShowcase = () => {
           <h2 className="text-3xl font-bold text-white md:text-4xl">
             Ways we bring Rwanda to life
           </h2>
-          <p className="text-lg leading-relaxed text-white/80">
+          <p className="text-left text-lg leading-relaxed text-white/80">
             Every itinerary is handcrafted—from primate tracking and outdoor
             adventures to cultural immersions, lake escapes, milestone
             celebrations, and corporate retreats.
@@ -102,19 +102,14 @@ const ServicesShowcase = () => {
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
-          {services.map((service, index) => (
+          {services.map((service) => (
             <div
               key={service.title}
               className="h-full rounded-3xl border border-white/10 bg-white/5 backdrop-blur-sm p-8 shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-white/10 hover:border-white/20"
             >
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="text-2xl font-bold text-white">
-                  {service.title}
-                </h3>
-                <span className="text-sm font-semibold tracking-[0.3em] text-[#064a1b] uppercase">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
+              <h3 className="text-2xl font-bold text-white">
+                {service.title}
+              </h3>
               <p className="mt-3 leading-relaxed text-white/80">
                 {service.summary}
               </p>
@@ -135,5 +130,3 @@ const ServicesShowcase = () => {
 };
 
 export default ServicesShowcase;
-
-

@@ -3,12 +3,12 @@ import http from "node:http";
 const routesToTest = [
   { url: "http://localhost:4173/", label: "Homepage (/)", expectedH1: "Every Journey Tells a Story" },
   { url: "http://localhost:4173/about/", label: "About (/about)", expectedH1: "Our Story" },
-  { url: "http://localhost:4173/short-escapes/", label: "Short Escapes (/short-escapes)", expectedH1: "Experience Rwanda Even in Just a Few Days" },
-  { url: "http://localhost:4173/travel-with-us/", label: "Travel With Us (/travel-with-us)", expectedH1: "Extended Flexible Tours" },
+  { url: "http://localhost:4173/group-trips/", label: "Group Trips (/group-trips)", expectedH1: "Group Journeys & Experiences" },
+  { url: "http://localhost:4173/tours/", label: "Tours (/tours)", expectedH1: "Tours" },
   { url: "http://localhost:4173/gallery/", label: "Gallery (/gallery)", expectedH1: "Akagera Safari Gallery" },
-  { url: "http://localhost:4173/contact/", label: "Contact (/contact)", expectedH1: "Direct Details" },
-  { url: "http://localhost:4173/short-escapes/volcanoes-2day-gorilla/", label: "Volcanoes Tour (/short-escapes/volcanoes-2day-gorilla)", expectedH1: "2-Day Volcanoes National Park Gorilla Experience – Musanze" },
-  { url: "http://localhost:4173/short-escapes/akagera-1day-bigfive-safari/", label: "Akagera 1-Day Safari (/short-escapes/akagera-1day-bigfive-safari)", expectedH1: "1-Day Akagera Safari – Big Five Experience" },
+  { url: "http://localhost:4173/get-in-touch/", label: "Get in Touch (/get-in-touch)", expectedH1: "Talk to our team in Kigali." },
+  { url: "http://localhost:4173/tours/volcanoes-2day-gorilla/", label: "Volcanoes Tour (/tours/volcanoes-2day-gorilla)", expectedH1: "2-Day Volcanoes National Park Gorilla Experience – Musanze" },
+  { url: "http://localhost:4173/tours/akagera-1day-bigfive-safari/", label: "Akagera 1-Day Safari (/tours/akagera-1day-bigfive-safari)", expectedH1: "1-Day Akagera Big Five Safari" },
 ];
 
 const userAgents = [

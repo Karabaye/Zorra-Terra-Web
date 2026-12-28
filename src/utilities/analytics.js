@@ -11,6 +11,39 @@ const GA_MEASUREMENT_ID =
     ? import.meta.env.VITE_GA_MEASUREMENT_ID
     : null;
 
+function getGtag() {
+  if (typeof window.gtag === "function") return window.gtag;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  return window.gtag;
+}
+
+function loadAnalyticsAfterConsent() {
+  if (!GA_MEASUREMENT_ID || typeof document === "undefined") return;
+  const gtag = getGtag();
+  if (window.__ztjAnalyticsConfigured) return;
+
+  window.__ztjAnalyticsConfigured = true;
+  gtag("js", new Date());
+  gtag("config", GA_MEASUREMENT_ID);
+
+  if (document.getElementById("ztj-google-analytics")) return;
+  const script = document.createElement("script");
+  script.id = "ztj-google-analytics";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
+    GA_MEASUREMENT_ID,
+  )}`;
+  script.onerror = () => {
+    window.__ztjAnalyticsConfigured = false;
+    script.remove();
+  };
+  document.head.appendChild(script);
+}
+
 /**
  * Retrieves the stored consent object from localStorage.
  * Returns null if the visitor has not made an explicit choice yet.
@@ -48,15 +81,12 @@ export function setStoredConsent(analyticsAllowed) {
     // Graceful fallback for privacy-restricted browser modes
   }
 
-  // Update Google Consent Mode v2
-  if (typeof window.gtag === "function") {
-    try {
-      window.gtag("consent", "update", {
-        analytics_storage: analyticsAllowed ? "granted" : "denied",
-      });
-    } catch {
-      // Fail silently
-    }
+  const gtag = getGtag();
+  gtag("consent", "update", {
+    analytics_storage: analyticsAllowed ? "granted" : "denied",
+  });
+  if (analyticsAllowed) {
+    loadAnalyticsAfterConsent();
   }
 
   // Dispatch custom event so listeners across the app can sync
@@ -65,6 +95,23 @@ export function setStoredConsent(analyticsAllowed) {
   );
 
   return consentRecord;
+}
+
+/**
+ * Removes the stored decision and disables analytics, for the development reset control.
+ */
+export function resetStoredConsent() {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+  } catch {
+    // Continue with the in-memory consent update when storage is unavailable.
+  }
+
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", { analytics_storage: "denied" });
+  }
+  window.dispatchEvent(new CustomEvent("ztj-consent-updated", { detail: null }));
 }
 
 /**
@@ -85,17 +132,15 @@ export function initConsentMode() {
   const stored = getStoredConsent();
   const analyticsGranted = stored ? stored.analytics : false;
 
-  if (typeof window.gtag === "function") {
-    try {
-      window.gtag("consent", "default", {
-        analytics_storage: analyticsGranted ? "granted" : "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
-    } catch {
-      // Fail silently
-    }
+  const gtag = getGtag();
+  gtag("consent", "default", {
+    analytics_storage: analyticsGranted ? "granted" : "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  if (analyticsGranted) {
+    loadAnalyticsAfterConsent();
   }
 }
 
@@ -121,7 +166,7 @@ export function trackEvent(eventName, params = {}) {
 }
 
 /**
- * Tracks when a traveler views a specific tour or safari package
+ * Tracks when a traveller views a specific tour or safari package
  */
 export function trackTourView(tourTitle, slug) {
   trackEvent("view_item", {
@@ -132,7 +177,7 @@ export function trackTourView(tourTitle, slug) {
 }
 
 /**
- * Tracks when a traveler initiates booking flow
+ * Tracks when a traveller initiates booking flow
  */
 export function trackBookingStart(source = "general") {
   trackEvent("begin_checkout", {

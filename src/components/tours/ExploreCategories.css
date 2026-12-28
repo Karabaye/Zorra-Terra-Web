@@ -1,0 +1,191 @@
+/* "Explore Rwanda your way" on /tours. Site colours and fonts only. Classes start with ex-. */
+
+.ex {
+  max-width: 1180px;
+  margin: 0 auto 64px;
+}
+.ex-head {
+  margin-bottom: 30px;
+  text-align: center;
+}
+.ex-mark {
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: linear-gradient(90deg, transparent, #d4a574, transparent);
+}
+.ex-head h2 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-weight: 300;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+  color: #f7f1e8;
+}
+.ex-head p {
+  margin: 10px 0 0;
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-size);
+  line-height: var(--desc-leading);
+  color: var(--desc-color);
+}
+
+.ex-grid > li {
+  display: flex;
+}
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ex-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: clip; /* (not hidden) so a card with more text grows instead of cutting it off */
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  background: var(--navy-light, #031d3d);
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.ex-card > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ex-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(2, 23, 50, 0) 35%, rgba(2, 23, 50, 0.55) 62%, rgba(2, 23, 50, 0.95) 100%);
+  transition: background 0.35s ease;
+}
+.ex-card:hover,
+.ex-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(212, 165, 116, 0.65);
+  box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.85);
+}
+.ex-card:hover > img,
+.ex-card:focus-visible > img {
+  transform: scale(1.06);
+}
+.ex-card:focus-visible {
+  outline: 2px solid #d4a574;
+  outline-offset: 3px;
+}
+.ex-card.is-on {
+  border-color: #d4a574;
+  box-shadow:
+    0 0 0 1px #d4a574,
+    0 26px 50px -26px rgba(0, 0, 0, 0.85);
+}
+.ex-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 20px 20px;
+}
+.ex-card__title {
+  font-family: var(--body-font);
+  font-weight: 300;
+  color: #f7f1e8;
+  font-size: var(--desc-title-size);
+  line-height: 1.25;
+}
+.ex-card__text {
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-size);
+  line-height: var(--desc-leading);
+  color: var(--desc-color);
+}
+.ex-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: var(--body-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d4a574;
+}
+.ex-card__cta svg {
+  transition: transform 0.3s ease;
+}
+.ex-card:hover .ex-card__cta svg {
+  transform: translateX(4px);
+}
+.ex-card__credit {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-family: var(--body-font);
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* the grid heading is invisible; keep the navbar from covering the grid after scrolling to it */
+.zt-grid-anchor {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 1023px) {
+  .ex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ex-card {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 560px) {
+  .ex {
+    margin-bottom: 48px;
+  }
+  .ex-grid {
+    gap: 14px;
+  }
+  .ex-card {
+    aspect-ratio: 3 / 4;
+  }
+  .ex-card__body {
+    padding: 16px 14px 14px;
+  }
+  .ex-card__cta {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-card,
+  .ex-card > img,
+  .ex-card__cta svg {
+    transition: none;
+  }
+  .ex-card:hover,
+  .ex-card:focus-visible {
+    transform: none;
+  }
+}

@@ -1,0 +1,655 @@
+[
+  {
+    "id": "akagera-lion-golden-plains",
+    "file": "akagera-lion-golden-plains-480.webp",
+    "source": "public/assets/Akagera/DSC09269.jpg",
+    "width": 3936,
+    "height": 2624,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "volcanoes-gorilla-family",
+    "file": "volcanoes-gorilla-family-480.webp",
+    "source": "public/assets/images/Into The Mist.png",
+    "width": 762,
+    "height": 421,
+    "widths": [
+      480,
+      762
+    ]
+  },
+  {
+    "id": "akagera-giraffe-acacia",
+    "file": "1.jpg",
+    "source": "public/assets/gallery/1.jpg",
+    "width": 2018,
+    "height": 2522,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "nyungwe-canopy-walk",
+    "file": "nyungwe-canopy-walk-480.webp",
+    "source": "public/assets/images/conso.jpg",
+    "width": 1920,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-buffalo-herd",
+    "file": "akagera-buffalo-herd-1600.webp",
+    "source": "public/assets/Akagera/10.jpg",
+    "width": 3772,
+    "height": 2515,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-rhinos-waterhole",
+    "file": "akagera-rhinos-waterhole-480.webp",
+    "source": "public/assets/Akagera/37.jpg",
+    "width": 3700,
+    "height": 2467,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-game-drive-vehicle",
+    "file": "akagera-game-drive-vehicle-1600.webp",
+    "source": "public/assets/images/boss.jpeg",
+    "width": 1997,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-impala-herd",
+    "file": "akagera-impala-herd-1600.webp",
+    "source": "public/assets/Akagera/2.jpg",
+    "width": 3667,
+    "height": 2445,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "nyungwe-waterfall",
+    "file": "nyungwe-waterfall-480.webp",
+    "source": "public/assets/short/Gisakura_Rainforest.jpeg",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
+    ]
+  },
+  {
+    "id": "akagera-zebra-pair",
+    "file": "akagera-zebra-pair-1600.webp",
+    "source": "public/assets/Akagera/DSC09364.jpg",
+    "width": 3746,
+    "height": 2497,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-giraffe-clearing",
+    "file": "3.jpg",
+    "source": "public/assets/gallery/3.jpg",
+    "width": 3573,
+    "height": 2382,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-elephant-browsing",
+    "file": "akagera-elephant-browsing-480.webp",
+    "source": "public/assets/Akagera/DSC09443.jpg",
+    "width": 2376,
+    "height": 2970,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "musanze-volcano-view",
+    "file": "musanze-volcano-view-960.webp",
+    "source": "public/assets/images/The Heart of Rwanda.png",
+    "width": 1095,
+    "height": 565,
+    "widths": [
+      480,
+      960,
+      1095
+    ]
+  },
+  {
+    "id": "akagera-lion-standing",
+    "file": "akagera-lion-standing-1202.webp",
+    "source": "public/assets/gallery/akagera-lion-standing-1202.webp",
+    "width": 1202,
+    "height": 1503,
+    "widths": [
+      480,
+      960,
+      1202
+    ]
+  },
+  {
+    "id": "akagera-four-giraffes",
+    "file": "akagera-four-giraffes-480.webp",
+    "source": "public/assets/Akagera/7.jpg",
+    "width": 3003,
+    "height": 2002,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-rhino-bw",
+    "file": "akagera-rhino-bw-480.webp",
+    "source": "public/assets/Akagera/34.jpg",
+    "width": 3470,
+    "height": 2313,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-impala-ram",
+    "file": "13.jpg",
+    "source": "public/assets/gallery/13.jpg",
+    "width": 1308,
+    "height": 1635,
+    "widths": [
+      480,
+      960,
+      1308
+    ]
+  },
+  {
+    "id": "volcanoes-silverback-forest",
+    "file": "volcanoes-silverback-forest-960.webp",
+    "source": "public/assets/short/2-day gorilla.jpeg",
+    "width": 1170,
+    "height": 1156,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  {
+    "id": "akagera-tree-climbing-lioness",
+    "file": "akagera-tree-climbing-lioness-538.webp",
+    "source": "public/assets/gallery/akagera-tree-climbing-lioness-538.webp",
+    "width": 538,
+    "height": 421,
+    "widths": [
+      480,
+      538
+    ]
+  },
+  {
+    "id": "akagera-zebra-bw-closeup",
+    "file": "akagera-zebra-bw-closeup-480.webp",
+    "source": "public/assets/Akagera/DSC09360.jpg",
+    "width": 1038,
+    "height": 1297,
+    "widths": [
+      480,
+      960,
+      1038
+    ]
+  },
+  {
+    "id": "akagera-rhinos-grazing",
+    "file": "akagera-rhinos-grazing-1600.webp",
+    "source": "public/assets/Akagera/36.jpg",
+    "width": 3936,
+    "height": 2624,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-giraffe-looking-back",
+    "file": "4.jpg",
+    "source": "public/assets/gallery/4.jpg",
+    "width": 3583,
+    "height": 2389,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-fish-eagle",
+    "file": "akagera-fish-eagle-1600.webp",
+    "source": "public/assets/Akagera/18.jpg",
+    "width": 1607,
+    "height": 2009,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-buffalo-woodland",
+    "file": "akagera-buffalo-woodland-1600.webp",
+    "source": "public/assets/Akagera/16.jpg",
+    "width": 3088,
+    "height": 2059,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-lion-walking",
+    "file": "akagera-lion-walking-480.webp",
+    "source": "public/assets/Akagera/DSC09285.jpg",
+    "width": 1750,
+    "height": 2187,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-hills-plains",
+    "file": "akagera-hills-plains-480.webp",
+    "source": "public/assets/Akagera/24.jpg",
+    "width": 3537,
+    "height": 2140,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "nyungwe-canopy-bridge",
+    "file": "nyungwe-canopy-bridge-810.webp",
+    "source": "public/assets/gallery/nyungwe-canopy-bridge-810.webp",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
+    ]
+  },
+  {
+    "id": "akagera-giraffe-browsing",
+    "file": "5.jpg",
+    "source": "public/assets/gallery/5.jpg",
+    "width": 3936,
+    "height": 2624,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-rhino-calf",
+    "file": "akagera-rhino-calf-1600.webp",
+    "source": "public/assets/Akagera/31.jpg",
+    "width": 3043,
+    "height": 2029,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-zebras-bw",
+    "file": "akagera-zebras-bw-480.webp",
+    "source": "public/assets/Akagera/DSC09377.jpg",
+    "width": 2980,
+    "height": 1987,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-giraffe-walking",
+    "file": "6.jpg",
+    "source": "public/assets/gallery/6.jpg",
+    "width": 1675,
+    "height": 2094,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "volcanoes-gorilla-portrait",
+    "file": "volcanoes-gorilla-portrait-1170.webp",
+    "source": "public/assets/gallery/volcanoes-gorilla-portrait-1170.webp",
+    "width": 1170,
+    "height": 1159,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  {
+    "id": "akagera-topi-grazing",
+    "file": "akagera-topi-grazing-480.webp",
+    "source": "public/assets/Akagera/23.jpg",
+    "width": 2820,
+    "height": 1880,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-impala-grooming",
+    "file": "akagera-impala-grooming-1600.webp",
+    "source": "public/assets/Akagera/22.jpg",
+    "width": 3005,
+    "height": 2003,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-safari-vehicle-steps",
+    "file": "akagera-safari-vehicle-steps-1600.webp",
+    "source": "public/assets/images/bosslady.jpeg",
+    "width": 2455,
+    "height": 3273,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-elephant-bush",
+    "file": "akagera-elephant-bush-480.webp",
+    "source": "public/assets/Akagera/DSC09429.jpg",
+    "width": 3083,
+    "height": 2055,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-lion-portrait",
+    "file": "akagera-lion-portrait-480.webp",
+    "source": "public/assets/Akagera/38.jpg",
+    "width": 1298,
+    "height": 1623,
+    "widths": [
+      480,
+      960,
+      1298
+    ]
+  },
+  {
+    "id": "rwanda-mountain-view",
+    "file": "rwanda-mountain-view-587.webp",
+    "source": "public/assets/gallery/rwanda-mountain-view-587.webp",
+    "width": 587,
+    "height": 782,
+    "widths": [
+      480,
+      587
+    ]
+  },
+  {
+    "id": "akagera-mixed-herd",
+    "file": "akagera-mixed-herd-1600.webp",
+    "source": "public/assets/Akagera/20.jpg",
+    "width": 2898,
+    "height": 1932,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-zebra-grazing",
+    "file": "akagera-zebra-grazing-1600.webp",
+    "source": "public/assets/Akagera/DSC09356.jpg",
+    "width": 2513,
+    "height": 3141,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-two-lions",
+    "file": "akagera-two-lions-1600.webp",
+    "source": "public/assets/Akagera/39.jpg",
+    "width": 3411,
+    "height": 2274,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-giraffe-family",
+    "file": "8.jpg",
+    "source": "public/assets/gallery/8.jpg",
+    "width": 2197,
+    "height": 2746,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "rwanda-forest-road",
+    "file": "rwanda-forest-road-828.webp",
+    "source": "public/assets/gallery/rwanda-forest-road-828.webp",
+    "width": 828,
+    "height": 1019,
+    "widths": [
+      480,
+      828
+    ]
+  },
+  {
+    "id": "akagera-rhinos-bw-closeup",
+    "file": "akagera-rhinos-bw-closeup-480.webp",
+    "source": "public/assets/Akagera/35.jpg",
+    "width": 3417,
+    "height": 2278,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-impala-hillside",
+    "file": "akagera-impala-hillside-480.webp",
+    "source": "public/assets/images/0001.jpg",
+    "width": 1920,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-giraffe-woodland",
+    "file": "akagera-giraffe-woodland-1600.webp",
+    "source": "public/assets/Akagera/DSC09413.jpg",
+    "width": 3054,
+    "height": 2036,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-raptor-track",
+    "file": "akagera-raptor-track-480.webp",
+    "source": "public/assets/Akagera/17.jpg",
+    "width": 1734,
+    "height": 2168,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-rhinos-wallow",
+    "file": "akagera-rhinos-wallow-480.webp",
+    "source": "public/assets/Akagera/33.jpg",
+    "width": 1918,
+    "height": 2398,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-lionesses-road",
+    "file": "akagera-lionesses-road-1170.webp",
+    "source": "public/assets/gallery/akagera-lionesses-road-1170.webp",
+    "width": 1170,
+    "height": 822,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  {
+    "id": "akagera-zebras-grazing-pair",
+    "file": "akagera-zebras-grazing-pair-480.webp",
+    "source": "public/assets/Akagera/DSC09390.jpg",
+    "width": 3735,
+    "height": 2490,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-rhinos-and-zebras",
+    "file": "akagera-rhinos-and-zebras-480.webp",
+    "source": "public/assets/images/tura.PNG",
+    "width": 1170,
+    "height": 1156,
+    "widths": [
+      480,
+      960,
+      1170
+    ]
+  },
+  {
+    "id": "akagera-buffalo-bush",
+    "file": "akagera-buffalo-bush-480.webp",
+    "source": "public/assets/images/safari buf.jpg",
+    "width": 2560,
+    "height": 1808,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-zebra-bw",
+    "file": "akagera-zebra-bw-1600.webp",
+    "source": "public/assets/Akagera/DSC09359.jpg",
+    "width": 2157,
+    "height": 2696,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-giraffes-woodland",
+    "file": "akagera-giraffes-woodland-480.webp",
+    "source": "public/assets/images/Safari Gir.jpg",
+    "width": 1920,
+    "height": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "akagera-main-gate",
+    "file": "akagera-main-gate-480.webp",
+    "source": "public/assets/short/1-dayAkagera_Big Five.jpeg",
+    "width": 792,
+    "height": 804,
+    "widths": [
+      480,
+      792
+    ]
+  }
+]

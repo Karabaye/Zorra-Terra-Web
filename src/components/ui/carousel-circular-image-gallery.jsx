@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const defaultImages = [
-  { title: "Akagera Safari", url: "/assets/Akagera/1.jpg" },
-  { title: "Akagera Plains", url: "/assets/Akagera/5.jpg" },
+  { title: "Akagera Safari", url: "/assets/gallery/1.jpg" },
+  { title: "Akagera Plains", url: "/assets/gallery/5.jpg" },
   { title: "Safari Trail", url: "/assets/Akagera/10.jpg" },
-  { title: "Wild Rwanda", url: "/assets/Akagera/13.jpg" },
+  { title: "Wild Rwanda", url: "/assets/gallery/13.jpg" },
   { title: "Golden Drive", url: "/assets/Akagera/17.jpg" },
   { title: "Akagera Moment", url: "/assets/Akagera/24.jpg" },
   { title: "Park Landscape", url: "/assets/Akagera/31.jpg" },

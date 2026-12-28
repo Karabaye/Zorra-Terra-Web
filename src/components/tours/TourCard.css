@@ -1,0 +1,170 @@
+/* The one tour card and the grid it sits in. Simple like the reference (photo, title,
+   short description, bottom bar); colours and fonts are the site's own:
+   page navy (--midnight-blue), card navy (--navy-light), brand gold, Georgia. */
+
+/* ---------- Grid: 3 per row on desktop, 2 on tablet, 1 on phones; last row left-aligned ---------- */
+.zt-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr; /* every card the same height, so all bars line up */
+  gap: 24px;
+}
+@media (min-width: 640px) {
+  .zt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .zt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Card ---------- */
+.zt-card {
+  --zt-pad: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--zt-pad) var(--zt-pad) 0;
+  background: var(--navy-light, #031d3d);
+  border: 1px solid rgba(212, 165, 116, 0.16);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: zt-card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.zt-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 165, 116, 0.55);
+  box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.8);
+}
+@keyframes zt-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Photo: inside the card with an even margin, same size on every card, nothing on it */
+.zt-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--midnight-blue, #021732);
+}
+.zt-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.zt-card:hover .zt-card__media img {
+  transform: scale(1.04);
+}
+
+/* Title + one short description, lined up with the photo's edges */
+.zt-card__body {
+  flex: 1;
+  padding: 24px 2px 28px;
+}
+.zt-card__title {
+  margin: 0 0 12px;
+  font-family: var(--body-font);
+  font-weight: 300;
+  color: #f7f1e8;
+  text-wrap: balance;
+  font-size: var(--desc-title-size);
+  line-height: 1.25;
+}
+.zt-card__link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.zt-card:hover .zt-card__link {
+  color: #d4a574;
+}
+/* The title link covers the whole card, so a click anywhere opens the tour */
+.zt-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.zt-card__link:focus-visible {
+  outline: none;
+}
+.zt-card:has(.zt-card__link:focus-visible) {
+  outline: 2px solid #d4a574;
+  outline-offset: 3px;
+}
+.zt-card__excerpt {
+  margin: 0;
+  /* at most 3 lines, so the cards stay compact and even */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-size);
+  line-height: var(--desc-leading);
+  color: var(--desc-color);
+}
+
+/* "View Trip →": full-width gold bar along the bottom edge (the AnimatedButton fill on hover) */
+.zt-card__bar {
+  z-index: 2; /* above the card-wide link */
+  display: flex;
+  width: calc(100% + 2 * var(--zt-pad));
+  margin: 0 calc(-1 * var(--zt-pad));
+  gap: 10px;
+  padding: 18px 16px;
+  border-radius: 0;
+  font-family: var(--body-font);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transform: none; /* the bar stays put; only the fill moves */
+}
+.zt-card__bar:focus-visible {
+  outline-offset: -4px;
+}
+.zt-card__arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.zt-card__bar:hover .zt-card__arrow,
+.zt-card__bar:focus-visible .zt-card__arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 480px) {
+  .zt-card {
+    --zt-pad: 14px;
+  }
+  .zt-card__body {
+    padding: 20px 2px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt-card,
+  .zt-card__media img,
+  .zt-card__link,
+  .zt-card__arrow {
+    animation: none;
+    transition: none;
+  }
+  .zt-card:hover {
+    transform: none;
+  }
+}

@@ -60,6 +60,10 @@ async function prerender() {
         `<meta name="twitter:image" content="${meta.ogImage}" />`,
       ];
 
+      if (meta.robots) {
+        headTags.push(`<meta name="robots" content="${meta.robots}" />`);
+      }
+
       if (meta.jsonLd) {
         headTags.push(
           `<script type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`

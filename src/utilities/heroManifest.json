@@ -1,0 +1,70 @@
+{
+  "about": {
+    "src": "/assets/Akagera/24.jpg",
+    "width": 3537,
+    "height": 2140,
+    "widths": [
+      768,
+      1280,
+      1920
+    ]
+  },
+  "tours": {
+    "src": "/assets/Akagera/40.jpg",
+    "width": 3545,
+    "height": 2363,
+    "widths": [
+      768,
+      1280,
+      1920
+    ]
+  },
+  "group-trips": {
+    "src": "/assets/images/group-trips-hero.jpg",
+    "width": 1267,
+    "height": 721,
+    "widths": [
+      768,
+      1267
+    ]
+  },
+  "honeymoon-family": {
+    "src": "/assets/images/honeymoon-family-hero.jpg",
+    "width": 1199,
+    "height": 799,
+    "widths": [
+      768,
+      1199
+    ]
+  },
+  "booking": {
+    "src": "/assets/Akagera/25.jpg",
+    "width": 1550,
+    "height": 1938,
+    "widths": [
+      768,
+      1280,
+      1550
+    ]
+  },
+  "privacy-policy": {
+    "src": "/assets/Akagera/20.jpg",
+    "width": 2898,
+    "height": 1932,
+    "widths": [
+      768,
+      1280,
+      1920
+    ]
+  },
+  "faq": {
+    "src": "/assets/Akagera/26.jpg",
+    "width": 3481,
+    "height": 2321,
+    "widths": [
+      768,
+      1280,
+      1920
+    ]
+  }
+}

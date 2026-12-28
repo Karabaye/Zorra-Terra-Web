@@ -15,12 +15,12 @@ import {
 const signatureWays = [
   {
     title: "Wilderness & Conservation Encounters",
-    desc: "Slow-paced, guided wildlife experiences designed for meaningful observation and once in lifetime experience. Every journey supports Rwanda’s conservation ethic while offering comfort, space, and expert guidance in protected landscapes. ",
+    desc: "Slow-paced, guided wildlife experiences designed for meaningful observation and once-in-a-lifetime encounters. Every journey supports Rwanda’s conservation ethic while offering comfort, space, and expert guidance in protected landscapes. ",
     icon: Binoculars,
   },
   {
     title: "Primate & Rainforest Exploration",
-    desc: "Thoughtfully structured encounters in Rwanda’s ancient rainforests and mountain volcanoes, including gorilla trekking and chimpanzee tracking. Designed for depth, rare moments, and reflection, allowing guests to experience natural habitats and connect with nature in its purest form",
+    desc: "Thoughtfully structured encounters in Rwanda’s ancient rainforests and mountain volcanoes, including gorilla trekking and chimpanzee tracking. Designed for depth, rare moments, and reflection, allowing guests to experience natural habitats and connect with nature in its purest form.",
     icon: Leaf,
   },
   {
@@ -35,7 +35,7 @@ const signatureWays = [
   },
   {
     title: "Private Retreats & Personal Celebrations",
-    desc: "Thoughtfully designed journeys for couples, families, and small groups seeking privacy, connection, and meaningful time together. Ideal for honeymoons, anniversaries, family escapes, and special milestonesEach experience is tailored to your pace and preferences, blending comfort, scenic locations, and discreet on-ground support to create effortless and memorable moments in Rwanda.",
+    desc: "Thoughtfully designed journeys for couples, families, and small groups seeking privacy, connection, and meaningful time together. Ideal for honeymoons, anniversaries, family escapes, and special milestones. Each experience is tailored to your pace and preferences, blending comfort, scenic locations, and discreet on-ground support to create effortless and memorable moments in Rwanda.",
     icon: Heart,
   },
 ];
@@ -44,10 +44,10 @@ const offerings = [
   {
     id: "corporate",
     side: "left",
-    title: "Corporate Retreat & Short‑Stay",
+    title: "Corporate Retreat & Short-Stay",
     icon: Users,
     color: "#2C5F2D", // Forest Green
-    services: ["Conferences Tour", "Team‑Building & Holidays Retreats", "Corporate Tour Packages"],
+    services: ["Conferences Tour", "Team-Building & Holiday Retreats", "Corporate Tour Packages"],
     vOffset: "-280px",
   },
   {
@@ -62,10 +62,10 @@ const offerings = [
   {
     id: "lake",
     side: "left",
-    title: "Lake Cruises & Boat experiences",
+    title: "Lake Cruises & Boat Experiences",
     icon: Camera,
     color: "#6897BB", // Slate Blue
-    services: ["Scenic boat cruises on a lake", "Lake Kivu, Muhazi, Bugesera, etc", "Boat, Kayaking, & Island Visits"],
+    services: ["Scenic boat cruises on a lake", "Lake Kivu, Muhazi, Bugesera and more", "Boat trips, kayaking and island visits"],
     vOffset: "50px",
   },
   {
@@ -74,7 +74,7 @@ const offerings = [
     title: "Cultural & Community Experiences",
     icon: Globe,
     color: "#8B5E3C", // Earth Brown
-    services: ["Museums", "Kigali City Tours", "Arts & Community Centers"],
+    services: ["Museums", "Kigali City Tours", "Arts & Community Centres"],
     vOffset: "210px",
   },
   {
@@ -92,7 +92,7 @@ const offerings = [
     title: "Volcano Trekking",
     icon: Mountain,
     color: "#042d10",
-    services: ["Gorilla Trekking", "Visit of The Tomb of Dian Fossey", "Volcano Mountain Hiking"],
+    services: ["Gorilla Trekking", "Visit the Tomb of Dian Fossey", "Volcano Mountain Hiking"],
     vOffset: "-70px",
   },
   {
@@ -107,7 +107,7 @@ const offerings = [
   {
     id: "hiking",
     side: "right",
-    title: "Hiking, Camping & discovery",
+    title: "Hiking, Camping & Discovery",
     icon: Map,
     color: "#475569", // Slate
     services: ["Guided Local Hiking Trails", "Camping", "Caves Visits", "Ecological Parks Visits"],
@@ -299,7 +299,7 @@ const CoreOfferings = () => {
           >
             <div className="bg-white w-full h-full flex flex-col items-center justify-center rounded-full p-6 transition-colors duration-700 group-hover:bg-slate-50">
               <img
-                src="/assets/images/logo.jpeg"
+                src="/assets/images/zoravia-logo.png"
                 alt="Zoravia Logo"
                 className="w-36 h-auto mb-1 transition-transform duration-700 group-hover:scale-110"
               />
@@ -318,4 +318,3 @@ const CoreOfferings = () => {
 };
 
 export default CoreOfferings;
-

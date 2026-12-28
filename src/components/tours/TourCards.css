@@ -1,0 +1,100 @@
+/* Journeys section on /tours: page navy background and the filter bar.
+   The cards and their grid are in TourCard.css (shared with All Tours). */
+.zt-tours {
+  background: var(--midnight-blue, #021732);
+  padding: 56px 24px 64px;
+}
+
+/* ---------- Filter bar ---------- */
+.zt-filter {
+  max-width: 1180px;
+  margin: 0 auto 48px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.25);
+  padding-bottom: 20px;
+}
+.zt-filter__btn {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font-family: var(--body-font);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.zt-filter__btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -21px;
+  height: 2px;
+  background: #d4a574;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.zt-filter__btn:hover,
+.zt-filter__btn.is-active {
+  color: #d4a574;
+}
+.zt-filter__btn.is-active::after {
+  transform: scaleX(1);
+}
+.zt-filter__btn:focus-visible {
+  outline: 2px solid #d4a574;
+  outline-offset: 4px;
+}
+
+.zt-empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--body-font);
+}
+.zt-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Phones and small tablets: the filter bar scrolls sideways ---------- */
+@media (max-width: 860px) {
+  .zt-filter {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    /* the active underline sits on the bar's bottom edge (not clipped by the scroll) */
+    padding-bottom: 0;
+  }
+  .zt-filter::-webkit-scrollbar {
+    display: none;
+  }
+  .zt-filter__btn {
+    white-space: nowrap;
+    padding: 8px 2px 16px;
+  }
+  .zt-filter__btn::after {
+    bottom: 0;
+  }
+}
+@media (max-width: 480px) {
+  .zt-tours {
+    padding: 40px 16px 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt-filter__btn,
+  .zt-filter__btn::after {
+    transition: none;
+  }
+}

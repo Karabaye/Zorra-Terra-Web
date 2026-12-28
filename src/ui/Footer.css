@@ -1,0 +1,100 @@
+/* Site-specific layout tweaks for the Meadow Rise footer (ui/Footer.jsx). */
+
+/* Keep every footer text element on the website's body font. */
+.ztj-footer,
+.ztj-footer :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  button,
+  input,
+  small,
+  span,
+  div
+) {
+  font-family: var(--body-font) !important;
+}
+
+/* The logo, styled like the one in the navbar. */
+.ztj-footer .ztj-footer-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Use two columns until the full footer layout has enough room for all link groups. */
+@media (max-width: 859px) {
+  .ztj-footer .mrf-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 28px;
+  }
+}
+@media (min-width: 860px) {
+  .ztj-footer .mrf-grid { grid-template-columns: minmax(240px, 0.85fr) minmax(0, 2.15fr); }
+  .ztj-footer .mrf-cols {
+    grid-template-columns: minmax(260px, 1.4fr) minmax(180px, 1fr) minmax(88px, 0.55fr);
+    gap: 22px;
+  }
+}
+/* Phones: Contact and Follow Us span the full width below Explore. */
+@media (max-width: 639px) {
+  .ztj-footer .mrf-col:nth-child(2),
+  .ztj-footer .mrf-col:nth-child(3) { grid-column: 1 / -1; }
+}
+.ztj-footer .mrf-link,
+.ztj-footer .mrf-plain { overflow-wrap: anywhere; }
+
+/* Balanced space between the link columns and the bottom line (no stretching). */
+.ztj-footer .mrf-spacer { flex: 0 0 clamp(36px, 4.5vw, 56px); }
+
+/* Phones: a slightly shorter hills band so the footer feels compact. */
+@media (max-width: 639px) {
+  .ztj-footer.mrf-root { --mrf-hero: clamp(420px, 56svh, 520px) !important; }
+}
+
+/* Keep the bottom row clear of the floating WhatsApp button at every width. */
+.ztj-footer .mrf-wrap { padding-bottom: 108px; }
+@media (min-width: 768px) {
+  .ztj-footer .mrf-legal { margin-right: 72px; }
+}
+
+/* Phones and small tablets: the bottom row stacks, all centred —
+   Privacy · Terms, then the copyright, then the INGABE TECH credit under a fine line. */
+@media (max-width: 767px) {
+  .ztj-footer .mrf-bottom--credit {
+    grid-template-areas: "legal" "meta" "credit";
+    justify-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    text-align: center;
+  }
+  .ztj-footer .mrf-bottom--credit .mrf-meta,
+  .ztj-footer .mrf-bottom--credit .mrf-legal,
+  .ztj-footer .mrf-bottom--credit .mrf-credit { justify-self: center; text-align: center; }
+  .ztj-footer .mrf-legal { flex-wrap: wrap; justify-content: center; gap: 4px 28px; }
+  /* Taller tap area for the two small links, no sideways hover nudge. */
+  .ztj-footer .mrf-legal .mrf-link { padding: 6px 0; }
+  .ztj-footer .mrf-legal .mrf-link:hover,
+  .ztj-footer .mrf-legal .mrf-link:focus-visible { transform: none; }
+  .ztj-footer .mrf-legal .mrf-link::before { display: none; }
+  .ztj-footer .mrf-credit {
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 14px;
+    border-top: 1px solid var(--mrf-line);
+    line-height: 1.6;
+  }
+  /* "INGABE TECH" never breaks over two lines. */
+  .ztj-footer .mrf-credit a { white-space: nowrap; }
+}
+
+/* A very soft shadow so the headline and subheading stay readable over the pale distant hills. */
+.ztj-footer .mrf-h,
+.ztj-footer .mrf-sub { text-shadow: 0 1px 2px rgba(8, 33, 50, 0.4), 0 2px 12px rgba(8, 33, 50, 0.3); }

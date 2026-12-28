@@ -18,15 +18,15 @@ const VIEWPORTS = [
 const ROUTES = [
   "/",
   "/about",
-  "/short-escapes",
-  "/travel-with-us",
+  "/group-trips",
+  "/tours",
   "/booking",
-  "/contact",
+  "/get-in-touch",
   "/gallery",
   "/privacy-policy",
   "/terms-and-conditions",
   "/cancellation-policy",
-  "/short-escapes/akagera-1day-bigfive-safari"
+  "/tours/akagera-1day-bigfive-safari"
 ];
 
 function fetchJson(url) {

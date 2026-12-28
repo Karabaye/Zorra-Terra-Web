@@ -3,7 +3,12 @@
 
 /* Global variables */
 :root {
+  /* The three faces of the site, as on zoraviaterrajourneys.com:
+       --display-font  large page and section titles (light weight)
+       --body-font     every other piece of text: sub-headings, paragraphs, labels, buttons, nav
+       --title-font    the script accent (pull quotes, the script label) */
   --title-font: "Momo Trust Display", cursive;
+  --display-font: "Cormorant Garamond", "Cormorant Garant", Georgia, "Times New Roman", serif;
   --body-font: Georgia, "Times New Roman", Times, serif;
   --sans-font: "Inter", system-ui, -apple-system, sans-serif;
   --brand-green: #064a1b;
@@ -13,10 +18,28 @@
   --title-color: var(--brand-green-light);
   --midnight-blue: #021732;
   --navy-light: #031d3d;
+  /* The one description style for the whole site: medium body text, about 18px on desktop
+     and 16px on phones. Small titles that sit above a description (cards, steps, FAQ
+     questions) use --desc-title-size; fine print (price notes) uses --desc-small. */
+  --desc-size: clamp(16px, calc(15px + 0.25vw), 18px);
+  --desc-leading: 1.6;
+  --desc-color: rgba(247, 241, 232, 0.9);
+  --desc-title-size: clamp(19px, calc(16px + 0.55vw), 23px);
+  --desc-small: clamp(14px, calc(13px + 0.15vw), 15px);
 }
 
+/*
+  Stop sideways scrolling without breaking pinned sections.
+
+  "overflow-x: hidden" makes the page its own scrolling box, and that quietly switches off every
+  "position: sticky" on the site (the About timeline, the Home "How to Book" cards, the tour and
+  group side panels all stopped pinning). "overflow-x: clip" trims the same overflow but does not
+  create a scrolling box, so sticky keeps working. The "hidden" line stays first as a fallback for
+  older browsers, which ignore the "clip" line below it.
+*/
 html {
   overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -29,10 +52,22 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.zt-preloader-timing {
+  opacity: 1;
+  transition: opacity 1s ease-in-out, visibility 0s linear 1s;
+}
+
+.zt-preloader-exiting {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 /* Ensure interactive elements have correct cursor/caret and prevent iOS auto-zoom */
@@ -68,8 +103,9 @@ h6 {
   font-family: var(--title-font);
 }
 
+/* Display titles: Cormorant Garamond, as on the live site */
 .font-display {
-  font-family: 'Cormorant Garamond', 'Cormorant Garant', Georgia, serif;
+  font-family: var(--display-font);
 }
 
 /* Scoped smooth transitions for interactive elements without layout thrashing */
@@ -93,6 +129,28 @@ textarea {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Every description on the site (pages and cards): Georgia, light, one size */
+.zt-desc {
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-size);
+  line-height: var(--desc-leading);
+  color: var(--desc-color);
+  text-align: left;
+  text-wrap: pretty;
+}
+/* the same, on a light background */
+.zt-desc--ink {
+  color: rgba(2, 23, 50, 0.85);
+}
+/* a heading that sits above descriptions */
+.zt-desc-title {
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-title-size);
+  line-height: 1.25;
 }
 
 /* Custom link styles */

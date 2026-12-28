@@ -1,0 +1,169 @@
+.cookieOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  /* the card's distance from the left and bottom edges of the screen */
+  padding: 0 0 var(--ck-bottom) var(--ck-left);
+  --ck-left: 8px;
+  --ck-bottom: 30px;
+  pointer-events: none;
+}
+
+/* Desktop: a compact card at the bottom-left, 8px from the left and 30px from the bottom,
+   up to 875px wide (never wider than the screen allows). */
+.cookieOverlay > .cookieCard.cookieCompactCard {
+  width: min(875px, 100% - 8px);
+  margin: 0;
+  background: rgba(5, 27, 53, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 165, 116, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(2, 12, 27, 0.3);
+  box-sizing: border-box;
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: normal;
+  pointer-events: auto;
+}
+
+.cookieCompactCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 24px;
+}
+
+.cookieDescription {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f7f1e8;
+  text-wrap: pretty;
+}
+
+.cookieDescription a {
+  white-space: nowrap;
+  color: #d4a574;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* the quoted button name never splits across two lines */
+.cookieKeep {
+  white-space: nowrap;
+}
+
+.cookieDescription a:hover {
+  color: #e4bb8e;
+}
+
+.buttonContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.acceptButton {
+  min-width: 200px;
+  height: 52px;
+  padding: 0 24px;
+  font-family: inherit;
+  font-size: 1.05em;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.acceptButton:focus-visible,
+.cookieDescription a:focus-visible {
+  outline: 2px solid #d4a574;
+  outline-offset: 2px;
+}
+
+/* ---------- Tablet (768px to 1024px): a compact card in the same bottom-left corner ----------
+   Text and button stay side by side, the card is narrower (it clears the WhatsApp button on the
+   right) and the button shrinks to fit its label instead of the desktop's 200 x 52 block. */
+@media (max-width: 1024px) {
+  .cookieOverlay {
+    --ck-left: 16px;
+    --ck-bottom: 24px;
+  }
+  .cookieOverlay > .cookieCard.cookieCompactCard {
+    width: min(620px, 100% - 112px);
+  }
+  .cookieCompactCard {
+    gap: 20px;
+    padding: 16px 20px;
+  }
+  .cookieDescription {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .acceptButton {
+    min-width: 0;
+    height: 42px;
+    padding: 0 20px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Mobile (767px and below): a small notification card ----------
+   The message sits above the button, and the card floats just above the WhatsApp button
+   (bottom offset + its size + 12px), so neither hides the other. */
+@media (max-width: 767px) {
+  .cookieOverlay {
+    --ck-left: 16px;
+    --ck-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  .cookieOverlay > .cookieCard.cookieCompactCard {
+    width: min(520px, 100% - 16px);
+  }
+  .cookieCompactCard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .cookieDescription {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  /* wider phones: the button keeps its own width, on the right */
+  .buttonContainer {
+    justify-content: flex-end;
+  }
+  .acceptButton {
+    height: 40px;
+    padding: 0 18px;
+  }
+}
+
+/* The WhatsApp button is smaller and closer to the edge below 640px. */
+@media (max-width: 639px) {
+  .cookieOverlay {
+    --ck-left: 12px;
+    --ck-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .cookieOverlay > .cookieCard.cookieCompactCard {
+    width: calc(100% - 12px);
+  }
+}
+
+/* Narrow phones: a full-width button, still compact. */
+@media (max-width: 479px) {
+  .buttonContainer,
+  .acceptButton {
+    width: 100%;
+  }
+}

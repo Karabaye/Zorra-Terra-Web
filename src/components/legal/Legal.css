@@ -1,0 +1,80 @@
+/* Legal pages: one centred, readable column of text below the page banner, in the site's colours
+   (navy #021732 background, warm-white #f7f1e8 text, gold #d4a574 accents) and type (Georgia). */
+
+.ld-page {
+  background: var(--midnight-blue, #021732);
+}
+.ld-content {
+  background: var(--midnight-blue, #021732);
+  padding: 72px 24px 96px;
+}
+.ld-article {
+  max-width: 820px;
+  margin: 0 auto;
+  font-family: var(--body-font);
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--desc-color, rgba(247, 241, 232, 0.9));
+}
+
+.ld-section + .ld-section {
+  margin-top: 48px;
+}
+.ld-h2 {
+  margin: 0 0 14px;
+  font-family: var(--body-font);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.3;
+  color: #f7f1e8;
+}
+.ld-article p {
+  margin: 0 0 18px;
+}
+.ld-article p:last-child {
+  margin-bottom: 0;
+}
+
+.ld-list {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.ld-list:last-child {
+  margin-bottom: 0;
+}
+.ld-list li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+.ld-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.7em;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d4a574;
+}
+.ld-list strong {
+  font-weight: 700;
+  color: #f7f1e8;
+}
+
+@media (max-width: 640px) {
+  .ld-content {
+    padding: 44px 20px 64px;
+  }
+  .ld-article {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+  .ld-section + .ld-section {
+    margin-top: 36px;
+  }
+  .ld-h2 {
+    font-size: 21px;
+  }
+}

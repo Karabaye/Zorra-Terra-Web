@@ -1,13 +1,21 @@
-import React, { useEffect, useState } from "react";
-import { motion as Motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { motion as Motion } from "framer-motion";
 
-// Generate static random data outside component to ensure purity
+// Star positions come from a fixed-seed generator (not Math.random) so the prerendered HTML
+// and the browser draw the same stars; otherwise React rejects the prerendered page on load.
+const seeded = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const starRandom = seeded(20260611);
 const STATIC_STARS = [...Array(30)].map((_, i) => ({
     id: i,
-    duration: 4 + Math.random() * 4,
+    duration: 4 + starRandom() * 4,
     delay: i * 0.2,
-    top: Math.random() * 50 + "%",
-    left: Math.random() * 100 + "%"
+    top: (starRandom() * 50).toFixed(3) + "%",
+    left: (starRandom() * 100).toFixed(3) + "%"
 }));
 
 const STATIC_CLOUDS = [...Array(3)].map((_, i) => ({
@@ -17,44 +25,55 @@ const STATIC_CLOUDS = [...Array(3)].map((_, i) => ({
     top: 10 + (i * 20) + "%"
 }));
 
+// The intro screen's logo and its one word of text.
+const PRELOADER_LOGO = "/assets/images/zoravia-logo.png";
+const WELCOME_TEXT = "WELCOME";
+
 const Preloader = ({ onComplete }) => {
-    const [isVisible, setIsVisible] = useState(true);
+    const preloaderRef = useRef(null);
+    const onCompleteRef = useRef(onComplete);
 
     useEffect(() => {
-        try {
-            if (typeof window !== "undefined" && window.sessionStorage?.getItem("ztj_visited")) {
-                setIsVisible(false);
-                if (onComplete) onComplete();
-                return;
-            }
-            window.sessionStorage?.setItem("ztj_visited", "true");
-        } catch {
-            // Ignore storage access errors
-        }
-
-        const timer = setTimeout(() => {
-            setIsVisible(false);
-            setTimeout(() => {
-                if (onComplete) onComplete();
-            }, 600);
-        }, 2200);
-
-        return () => clearTimeout(timer);
+        onCompleteRef.current = onComplete;
     }, [onComplete]);
 
-    const welcomeWords = "WELCOME TO THE HEART OF AFRICA".split(" ");
+    useEffect(() => {
+        const preloader = preloaderRef.current;
+        if (!preloader) return;
+
+        let completed = false;
+        let completionTimer;
+        const complete = () => {
+            if (completed) return;
+            completed = true;
+            preloader.style.visibility = "hidden";
+            onCompleteRef.current?.();
+        };
+        const handleTransitionEnd = (event) => {
+            if (event.target === preloader && event.propertyName === "opacity") {
+                complete();
+            }
+        };
+        const timer = window.setTimeout(() => {
+            preloader.classList.add("zt-preloader-exiting");
+            completionTimer = window.setTimeout(complete, 1000);
+        }, 4000);
+
+        preloader.addEventListener("transitionend", handleTransitionEnd);
+        return () => {
+            window.clearTimeout(timer);
+            window.clearTimeout(completionTimer);
+            preloader.removeEventListener("transitionend", handleTransitionEnd);
+        };
+    }, []);
+
+    const welcomeWords = WELCOME_TEXT.split(" ");
 
     return (
-        <AnimatePresence>
-            {isVisible && (
-                <Motion.div
-                    initial={{ opacity: 1 }}
-                    exit={{
-                        opacity: 0,
-                        transition: { duration: 1, ease: "easeInOut" }
-                    }}
-                    className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-[#010a1a]"
-                >
+        <div
+            ref={preloaderRef}
+            className="zt-preloader-timing fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-[#010a1a]"
+        >
                     {/* SVG DEFINITION FOR LIGHT-PATH HILLS */}
                     <svg className="absolute w-0 h-0">
                         <defs>
@@ -64,11 +83,11 @@ const Preloader = ({ onComplete }) => {
                             </linearGradient>
                         </defs>
                     </svg>
- 
+
                     {/* 1. CREATIVE SKY: THE LUXURY ATMOSPHERE */}
                     <div className="absolute inset-0 pointer-events-none">
                         <div className="absolute bottom-[20%] inset-x-0 h-[60%] bg-[radial-gradient(ellipse_at_bottom,rgba(74,222,128,0.15)_0%,transparent_70%)] blur-3xl opacity-50 transition-opacity duration-1000" />
- 
+
                         {/* 3D STAR FIELD */}
                         {STATIC_STARS.map((star) => (
                             <Motion.div
@@ -80,7 +99,7 @@ const Preloader = ({ onComplete }) => {
                                 style={{ top: star.top, left: star.left }}
                             />
                         ))}
- 
+
                         {/* DRIFTING CLOUDS */}
                         {STATIC_CLOUDS.map((cloud) => (
                             <Motion.div
@@ -142,8 +161,8 @@ const Preloader = ({ onComplete }) => {
                         >
                             <div className="relative p-2 bg-white/5 rounded-full border border-white/10 shadow-[0_0_120px_rgba(74,222,128,0.25)]">
                                 <img
-                                    src="/assets/images/logo.jpeg"
-                                    alt="Logo"
+                                    src={PRELOADER_LOGO}
+                                    alt="Zoravia Terra Journeys"
                                     className="h-32 md:h-44 w-auto rounded-full"
                                     onError={(e) => {
                                       e.target.onerror = null;
@@ -167,7 +186,7 @@ const Preloader = ({ onComplete }) => {
                                         initial={{ opacity: 0, y: 15 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.8, delay: 0.5 + i * 0.08 }}
-                                        className="text-white text-[11px] sm:text-[15px] md:text-[20px] font-bold tracking-[0.2em] sm:tracking-[0.6em] md:tracking-[1.2em] uppercase leading-none"
+                                        className="text-white text-[11px] sm:text-[15px] md:text-[20px] font-bold tracking-[0.2em] sm:tracking-[0.6em] md:tracking-[1.2em] pl-[0.2em] sm:pl-[0.6em] md:pl-[1.2em] uppercase leading-none"
                                     >
                                         {word}
                                     </Motion.span>
@@ -184,30 +203,14 @@ const Preloader = ({ onComplete }) => {
                                 initial={{ scaleX: 0 }}
                                 animate={{ scaleX: 1 }}
                                 transition={{ duration: 1.2, delay: 1.1 }}
-                                className="h-[1px] w-40 sm:w-64 bg-gradient-to-r from-transparent via-[#D4A574] to-transparent mx-auto mb-8 sm:mb-12"
+                                className="h-[1px] w-40 sm:w-64 bg-gradient-to-r from-transparent via-[#D4A574] to-transparent mx-auto"
                             />
-
-                            <Motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                transition={{ duration: 1, delay: 1.4 }}
-                                className="space-y-3"
-                            >
-                                <span className="block text-[#D4A574] text-[15px] sm:text-[20px] md:text-[28px] font-black tracking-[0.2em] sm:tracking-[0.5em] md:tracking-[1em] uppercase leading-snug">
-                                    Zoravia Terra Journeys Ltd
-                                </span>
-                                <span className="block text-white/40 text-[10px] sm:text-[12px] md:text-[14px] tracking-[0.2em] sm:tracking-[0.4em] uppercase font-bold mt-2">
-                                    Your Gateway to the Thousand Hills
-                                </span>
-                            </Motion.div>
                         </div>
                     </div>
 
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(1,10,26,0.6)_100%)] pointer-events-none" />
-                </Motion.div>
-            )}
-        </AnimatePresence>
+        </div>
     );
 };
 
-export default Preloader;                    
+export default Preloader;

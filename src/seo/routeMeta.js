@@ -1,18 +1,17 @@
-import { shortEscapeTours } from "../utilities/shortEscapeTours.js";
+import { TOURS } from "../utilities/tours.js";
+import { ALL_GROUP_EXPERIENCES } from "../utilities/groupTrips.js";
+import { TOUR_PRICES } from "../utilities/tourPrices.js";
+import { FAQ_ITEMS } from "../utilities/faqData.js";
 
 const SITE_URL = "https://www.zoraviaterrajourneys.com";
-const DEFAULT_IMAGE = `${SITE_URL}/assets/images/logo.jpeg`;
+const DEFAULT_IMAGE = `${SITE_URL}/assets/images/zoravia-logo.png`;
 
 export const staticRoutesMeta = {
   "/": {
     path: "/",
-    title: "Zoravia Terra Journeys | Luxury Rwanda Safaris & Custom Travel",
-    description:
-      "Experience Rwanda with Zoravia Terra Journeys. We design bespoke safaris, Akagera Big Five game drives, gorilla trekking in Volcanoes National Park, chimpanzee tracking in Nyungwe, and luxury cultural journeys.",
+    title: "Rwanda Tours & Safaris - Zoravia Terra Journeys",
+    description: "Private and group tours in Rwanda: gorilla trekking, Akagera safari, Nyungwe and Kigali. Local team, clear prices.",
     canonical: `${SITE_URL}/`,
-    ogTitle: "Zoravia Terra Journeys | Luxury Rwanda Safaris & Custom Travel",
-    ogDescription:
-      "Personalized luxury journeys and safaris across Rwanda. Akagera Big Five, gorilla trekking, chimpanzee tracking, and Kigali city experiences.",
     ogImage: DEFAULT_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
@@ -21,7 +20,7 @@ export const staticRoutesMeta = {
       "@type": "TravelAgency",
       name: "Zoravia Terra Journeys Ltd",
       url: SITE_URL,
-      logo: `${SITE_URL}/assets/images/logo.jpeg`,
+      logo: `${SITE_URL}/assets/images/zoravia-logo.png`,
       description:
         "Bespoke luxury tour operator offering private Rwanda safaris, gorilla trekking, chimpanzee tracking, and tailored adventures.",
       telephone: "+250783482368",
@@ -33,7 +32,8 @@ export const staticRoutesMeta = {
         addressCountry: "RW",
       },
       sameAs: [
-        "https://instagram.com/zoraviaterrajourneys",
+        "https://www.instagram.com/zoraviajourneys.rw/",
+        "https://www.tiktok.com/@zoravia_journeysrw",
         "https://facebook.com/zoraviaterrajourneys",
         "https://linkedin.com/company/zoraviaterrajourneys",
       ],
@@ -41,65 +41,40 @@ export const staticRoutesMeta = {
   },
   "/about": {
     path: "/about",
-    title: "About Us | Zoravia Terra Journeys Rwanda",
-    description:
-      "Learn the story and philosophy behind Zoravia Terra Journeys. Founded on intentional travel, authentic Rwandan encounters, and curated luxury across the Land of a Thousand Hills.",
+    title: "About Zoravia Terra Journeys - Kigali Tour Company",
+    description: "Meet the local team planning personal trips across Rwanda.",
     canonical: `${SITE_URL}/about`,
-    ogTitle: "About Zoravia Terra Journeys | Our Story & Philosophy",
-    ogDescription:
-      "Discover how Zoravia Terra Journeys crafts slow, intentional, and unforgettable travel experiences throughout Rwanda.",
     ogImage: DEFAULT_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
   },
-  "/short-escapes": {
-    path: "/short-escapes",
-    title: "Short Escape Tours & Safaris in Rwanda | Zoravia Terra Journeys",
-    description:
-      "Explore curated 1-day and 2-day short escape tours in Rwanda. Experience Akagera National Park Big Five safaris, Nyungwe canopy walks, and Volcanoes gorilla trekking on an unhurried schedule.",
-    canonical: `${SITE_URL}/short-escapes`,
-    ogTitle: "Rwanda Short Escape Tours & Weekend Safaris",
-    ogDescription:
-      "Private 1-day and 2-day escapes: Akagera Big Five safaris, Nyungwe rainforest walks, and mountain gorilla encounters.",
-    ogImage: `${SITE_URL}/assets/Akagera/13.jpg`,
-    ogType: "website",
-    twitterCard: "summary_large_image",
-  },
-  "/stories": {
-    path: "/stories",
-    title: "Short Escape Tours & Stories | Zoravia Terra Journeys",
-    description:
-      "Curated Rwanda short escape journeys and travel stories designed for travelers seeking depth, authenticity, and comfort.",
-    canonical: `${SITE_URL}/short-escapes`,
-    ogTitle: "Rwanda Short Escape Tours | Zoravia Terra Journeys",
-    ogDescription:
-      "Explore curated 1-day and 2-day safaris and immersive nature escapes in Rwanda.",
-    ogImage: `${SITE_URL}/assets/Akagera/13.jpg`,
+  "/group-trips": {
+    path: "/group-trips",
+    title: "Group Trips in Rwanda - Zoravia",
+    description: "Safari and hiking trips for friends. Pick your date.",
+    canonical: `${SITE_URL}/group-trips`,
+    ogImage: `${SITE_URL}/assets/gallery/13.jpg`,
     ogType: "website",
     twitterCard: "summary_large_image",
   },
   "/gallery": {
     path: "/gallery",
-    title: "Akagera Safari & Wildlife Gallery | Zoravia Terra Journeys",
+    title: "Rwanda Safari & Gorilla Photo Gallery | Zoravia Terra Journeys",
     description:
-      "A visual journey through Rwanda's breathtaking savannahs, lakes, wildlife, and landscapes captured on Zoravia Terra Journeys safaris.",
+      "A visual journey through Rwanda captured on Zoravia Terra Journeys trips: Akagera wildlife safaris, mountain gorillas in the Virungas and the Nyungwe rainforest.",
     canonical: `${SITE_URL}/gallery`,
     ogTitle: "Rwanda Safari Photo Gallery | Zoravia Terra Journeys",
     ogDescription:
       "Explore high-resolution photography from Akagera National Park and scenic Rwanda travel experiences.",
-    ogImage: `${SITE_URL}/assets/Akagera/1.jpg`,
+    ogImage: `${SITE_URL}/assets/gallery/1.jpg`,
     ogType: "website",
     twitterCard: "summary_large_image",
   },
-  "/travel-with-us": {
-    path: "/travel-with-us",
-    title: "Travel With Us – Custom Rwandan Journeys | Zoravia Terra Journeys",
-    description:
-      "Explore our extended flexible journeys: 'The Heart of Rwanda', 'Into The Mist', and city immersions. Designed around your pace, preferences, and style.",
-    canonical: `${SITE_URL}/travel-with-us`,
-    ogTitle: "Extended Flexible Tours & Journeys in Rwanda",
-    ogDescription:
-      "Signature multi-day itineraries designed to be lived, not rushed. Wildlife, primates, lakes, culture, and luxury.",
+  "/tours": {
+    path: "/tours",
+    title: "Rwanda Tours & Safari Packages",
+    description: "1, 2 and 3-day Rwanda trips with prices. Gorillas, chimpanzees, Big Five safari.",
+    canonical: `${SITE_URL}/tours`,
     ogImage: `${SITE_URL}/assets/images/The Heart of Rwanda.png`,
     ogType: "website",
     twitterCard: "summary_large_image",
@@ -108,7 +83,7 @@ export const staticRoutesMeta = {
     path: "/booking",
     title: "Book Your Journey | Zoravia Terra Journeys Rwanda",
     description:
-      "Start planning your Rwandan adventure. Share your travel preferences, dates, and group size to receive a personalized safari and tour proposal.",
+      "Start planning your Rwandan adventure. Share your travel preferences, dates, and group size to receive a personalised safari and tour proposal.",
     canonical: `${SITE_URL}/booking`,
     ogTitle: "Plan & Book Your Custom Rwanda Journey",
     ogDescription:
@@ -117,18 +92,55 @@ export const staticRoutesMeta = {
     ogType: "website",
     twitterCard: "summary_large_image",
   },
-  "/contact": {
-    path: "/contact",
-    title: "Contact Zoravia Terra Journeys | Kigali, Rwanda",
-    description:
-      "Get in touch with the Zoravia Terra Journeys team in Kigali. Contact us via inquiry form, email, WhatsApp, or phone for travel guidance and bookings.",
-    canonical: `${SITE_URL}/contact`,
-    ogTitle: "Contact Zoravia Terra Journeys Rwanda",
-    ogDescription:
-      "Reach out to our Kigali team to design your custom Rwandan safari or private escape.",
+  "/get-in-touch": {
+    path: "/get-in-touch",
+    title: "Contact Zoravia Terra Journeys - Kigali",
+    description: "Phone, email and contact form for your Rwanda trip.",
+    canonical: `${SITE_URL}/get-in-touch`,
     ogImage: DEFAULT_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
+  },
+  "/faq": {
+    path: "/faq",
+    title: "Rwanda Travel FAQ - Zoravia",
+    description: "Visas, permits, best time, safety, payments and cancellations.",
+    canonical: `${SITE_URL}/faq`,
+    ogImage: DEFAULT_IMAGE,
+    ogType: "website",
+    twitterCard: "summary_large_image",
+    // Lets Google show the questions and answers in search results.
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  },
+  // Placeholder pages: content is coming. Remove `robots` from each one when its
+  // real content is added (and add it to public/sitemap.xml), so Google can list it.
+  "/honeymoon-family": {
+    path: "/honeymoon-family",
+    title: "Rwanda Honeymoon & Family Holidays – Zoravia",
+    description: "Private, slow-paced honeymoon and family trips in Rwanda.",
+    canonical: `${SITE_URL}/honeymoon-family`,
+    ogImage: DEFAULT_IMAGE,
+    ogType: "website",
+    twitterCard: "summary_large_image",
+    robots: "noindex, follow",
+  },
+  "/reviews": {
+    path: "/reviews",
+    title: "Reviews - Zoravia Terra Journeys",
+    description: "Traveller reviews for Zoravia Terra Journeys, a tour company in Kigali, Rwanda.",
+    canonical: `${SITE_URL}/reviews`,
+    ogImage: DEFAULT_IMAGE,
+    ogType: "website",
+    twitterCard: "summary_large_image",
+    robots: "noindex, follow",
   },
   "/privacy-policy": {
     path: "/privacy-policy",
@@ -138,7 +150,7 @@ export const staticRoutesMeta = {
     canonical: `${SITE_URL}/privacy-policy`,
     ogTitle: "Privacy Policy | Zoravia Terra Journeys",
     ogDescription:
-      "Our commitment to privacy, data protection, and transparency for travelers inquiring about Rwanda journeys.",
+      "Our commitment to privacy, data protection, and transparency for travellers inquiring about Rwanda journeys.",
     ogImage: DEFAULT_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
@@ -171,67 +183,53 @@ export const staticRoutesMeta = {
   },
 };
 
-// Generate SEO metadata for all individual tour slug pages
+// SEO metadata for every tour page (/tours/<slug>), built from utilities/tours.js
 export function getTourRoutesMeta() {
   const tourMeta = {};
-  for (const tour of shortEscapeTours) {
-    const path = `/short-escapes/${tour.id}`;
-    const cleanImage = tour.image.startsWith("http")
-      ? tour.image
-      : `${SITE_URL}${encodeURI(tour.image)}`;
+  for (const tour of TOURS) {
+    const path = `/tours/${tour.slug}`;
+    const url = `${SITE_URL}${path}`;
+    const price = TOUR_PRICES[tour.slug];
+    const trip = {
+      "@type": "TouristTrip",
+      name: tour.title,
+      description: tour.summary,
+      url,
+      provider: {
+        "@type": "TravelAgency",
+        name: "Zoravia Terra Journeys Ltd",
+        url: SITE_URL,
+      },
+    };
+    // Only confirmed prices go into Google's data; indicative prices stay on the page.
+    if (price && !price.isPlaceholder) {
+      trip.offers = {
+        "@type": "Offer",
+        price: price.from,
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url,
+      };
+    }
 
     tourMeta[path] = {
       path,
       title: `${tour.title} | Zoravia Terra Journeys`,
-      description: tour.highlight || tour.description.slice(0, 160),
-      canonical: `${SITE_URL}${path}`,
-      ogTitle: tour.title,
-      ogDescription: tour.tagline || tour.highlight || tour.description.slice(0, 160),
-      ogImage: cleanImage,
+      description: tour.summary,
+      canonical: url,
+      ogImage: `${SITE_URL}${encodeURI(tour.image)}`,
       ogType: "article",
       twitterCard: "summary_large_image",
       jsonLd: {
         "@context": "https://schema.org",
         "@graph": [
-          {
-            "@type": "TouristTrip",
-            name: tour.title,
-            description: tour.description,
-            touristType: tour.quickFacts?.idealFor || "Travelers and wildlife enthusiasts",
-            offers: {
-              "@type": "Offer",
-              price: tour.cardPrice || tour.price,
-              priceCurrency: "USD",
-              availability: "https://schema.org/InStock",
-              url: `${SITE_URL}${path}`,
-            },
-            provider: {
-              "@type": "TravelAgency",
-              name: "Zoravia Terra Journeys Ltd",
-              url: SITE_URL,
-            },
-          },
+          trip,
           {
             "@type": "BreadcrumbList",
             itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: `${SITE_URL}/`,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Short Escape Tours",
-                item: `${SITE_URL}/short-escapes`,
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: tour.title,
-                item: `${SITE_URL}${path}`,
-              },
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Tours", item: `${SITE_URL}/tours` },
+              { "@type": "ListItem", position: 3, name: tour.title, item: url },
             ],
           },
         ],
@@ -241,9 +239,52 @@ export function getTourRoutesMeta() {
   return tourMeta;
 }
 
+// SEO metadata for every group experience page (/group-trips/<slug>), from utilities/groupTrips.js
+export function getGroupRoutesMeta() {
+  const meta = {};
+  for (const e of ALL_GROUP_EXPERIENCES) {
+    const path = `/group-trips/${e.slug}`;
+    const url = `${SITE_URL}${path}`;
+    const image = e.photo.file
+      ? `/assets/group/${e.photo.file}-${(e.photo.widths ?? [1200]).at(-1)}.webp`
+      : "/assets/images/group-trips-hero.jpg";
+    meta[path] = {
+      path,
+      title: `${e.title} | Zoravia Terra Journeys`,
+      description: e.description,
+      canonical: url,
+      ogImage: `${SITE_URL}${image}`,
+      ogType: "article",
+      twitterCard: "summary_large_image",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TouristTrip",
+            name: e.title,
+            description: e.description,
+            url,
+            provider: { "@type": "TravelAgency", name: "Zoravia Terra Journeys Ltd", url: SITE_URL },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Group Trips", item: `${SITE_URL}/group-trips` },
+              { "@type": "ListItem", position: 3, name: e.title, item: url },
+            ],
+          },
+        ],
+      },
+    };
+  }
+  return meta;
+}
+
 export function getAllRoutesMeta() {
   return {
     ...staticRoutesMeta,
     ...getTourRoutesMeta(),
+    ...getGroupRoutesMeta(),
   };
 }

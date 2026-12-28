@@ -32,7 +32,7 @@ const HomeIntro = () => {
 
     <div className="space-y-3">
       <p className="text-base leading-relaxed text-white/90 font-light">
-        Zoravia Terra Journeys creates private, carefully curated travel experiences in Rwanda for travelers seeking clarity, reliability, and authentic connection. We design tailor made journeys for private travelers, couples, families, small groups, solo explorers, honeymooners, and corporate retreats, each intentionally crafted to reflect its purpose, pace, and travel experience.
+        Zoravia Terra Journeys creates private, carefully curated travel experiences in Rwanda for travellers seeking clarity, reliability, and authentic connection. We design tailor made journeys for private travellers, couples, families, small groups, solo explorers, honeymooners, and corporate retreats, each intentionally crafted to reflect its purpose, pace, and travel experience.
       </p>
 
       <p className="text-base leading-relaxed text-white/80 font-light">

@@ -1,0 +1,109 @@
+/* Terms popup content (TermsModal.jsx). The frame comes from ui/Dialog.css. Classes start with tm-. */
+
+/* Reading progress: a gold line along the bottom edge of the header. */
+.tm-progress {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 2px;
+  margin-top: -2px;
+  overflow: hidden;
+}
+.tm-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(212, 165, 116, 0.55), #d4a574);
+  transform-origin: left center;
+  transition: transform 0.15s linear;
+}
+
+.tm-body {
+  padding-top: 4px;
+}
+
+.tm-section {
+  padding: 22px 0;
+}
+.tm-section + .tm-section {
+  border-top: 1px solid rgba(212, 165, 116, 0.12);
+}
+.tm-section__title {
+  margin: 0 0 10px;
+  font-family: var(--body-font);
+  font-weight: 400;
+  font-size: var(--desc-title-size);
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.tm-text {
+  margin: 0;
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-size);
+  line-height: var(--desc-leading);
+  color: var(--desc-color);
+  text-wrap: pretty;
+}
+.tm-text strong {
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.tm-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tm-list li {
+  position: relative;
+  padding-left: 22px;
+}
+/* A small gold diamond in place of the bullet. */
+.tm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  background: #d4a574;
+  transform: rotate(45deg);
+}
+
+.tm-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 16px;
+}
+.tm-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--desc-small);
+  color: rgba(247, 241, 232, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.tm-contact a svg {
+  flex-shrink: 0;
+  color: #d4a574;
+}
+.tm-contact a:hover {
+  color: #d4a574;
+}
+.tm-contact a:focus-visible {
+  outline: 2px solid #d4a574;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 560px) {
+  .tm-section {
+    padding: 18px 0;
+  }
+}

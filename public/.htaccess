@@ -55,20 +55,29 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^zoraviaterrajourneys\.com$ [NC]
   RewriteRule ^(.*)$ https://www.zoraviaterrajourneys.com/$1 [L,R=301]
 
-  # 3. Serve existing physical files directly (assets, images, scripts, robots.txt, sitemap.xml)
+  # 3. Renamed pages: permanent (301) redirects from the old URLs, including sub-paths
+  #    Tour pages now live under /tours (e.g. /short-escapes/volcanoes-2day-gorilla
+  #    and /group-trips/volcanoes-2day-gorilla -> /tours/volcanoes-2day-gorilla)
+  RewriteRule ^travel-with-us(/.*)?$ /tours$1 [R=301,L,NC]
+  RewriteRule ^short-escapes/(.+)$ /tours/$1 [R=301,L,NC]
+  RewriteRule ^short-escapes/?$ /group-trips [R=301,L,NC]
+  #    Group experiences now live at /group-trips/<experience>; only the old tour
+  #    addresses under /group-trips/ are sent on to /tours/.
+  RewriteRule ^group-trips/(akagera-1day-bigfive-safari|nyungwe-gisakura-1day|nyungwe-uwinka-1day|kigali-unfiltered|akagera-2day-safari|nyungwe-2day-chimpanzee|volcanoes-2day-gorilla|3-day-gorilla-trekking|rwanda-signature-gorilla-big-five-safari|rwanda-wild-and-wonderful|heart-of-rwanda)/?$ /tours/$1 [R=301,L,NC]
+  RewriteRule ^stories/?$ /group-trips [R=301,L,NC]
+  RewriteRule ^contact(/.*)?$ /get-in-touch$1 [R=301,L,NC]
+
+  # 4. Serve existing physical files directly (assets, images, scripts, robots.txt, sitemap.xml)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # 4. Serve existing physical directories directly (e.g. /about/)
+  # 5. Serve existing physical directories directly (e.g. /about/)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 5. Serve prerendered route HTML for extensionless URLs (e.g. /about -> /about/index.html)
+  # 6. Serve prerendered route HTML for extensionless URLs (e.g. /about -> /about/index.html)
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(.*)$ $1/index.html [L]
-
-  # 6. Legacy /stories route alias -> /short-escapes/index.html
-  RewriteRule ^stories/?$ short-escapes/index.html [L]
 </IfModule>
 
 # ==============================================================================

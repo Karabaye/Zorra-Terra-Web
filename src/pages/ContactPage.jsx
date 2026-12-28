@@ -1,245 +1,531 @@
-import { useState } from "react";
-import { motion as Motion } from "framer-motion";
-import { Send, Instagram, Facebook, Linkedin } from "lucide-react";
-import { toast } from "react-hot-toast";
-import { trackContactSubmit } from "../utilities/analytics";
+import React, { useEffect, useRef, useState } from "react";
+import { motion as Motion, AnimatePresence } from "framer-motion";
+import {
+  AlertCircle,
+  Check,
+  Loader2,
+  RotateCcw,
+} from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaTiktok,
+} from "react-icons/fa";
+import {
+  trackContactSubmit,
+  trackEmailClick,
+  trackPhoneClick,
+} from "../utilities/analytics";
+import {
+  ADDRESS,
+  CONTACT_FORM_ENDPOINT,
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_LINK,
+  SOCIAL_LINKS,
+} from "../utilities/contactInfo";
+import AnimatedButton from "../components/ui/AnimatedButton";
 
-import PageHero from "../components/PageHero";
+const EMPTY_FORM = { name: "", email: "", whatsapp: "", message: "" };
+const FIELD_ORDER = ["name", "email", "whatsapp", "message"];
+
+const PHOTO_SRC = "/assets/images/nature.jpeg";
+
+const SOCIALS = [
+  {
+    href: SOCIAL_LINKS.instagram,
+    label: "Instagram (@zoraviajourneys.rw)",
+    icon: <FaInstagram size={16} aria-hidden="true" />,
+  },
+  {
+    href: SOCIAL_LINKS.tiktok,
+    label: "TikTok (@zoravia_journeysrw)",
+    icon: <FaTiktok size={15} aria-hidden="true" />,
+  },
+  {
+    href: SOCIAL_LINKS.facebook,
+    label: "Facebook",
+    icon: <FaFacebookF size={15} aria-hidden="true" />,
+  },
+  {
+    href: SOCIAL_LINKS.linkedin,
+    label: "LinkedIn",
+    icon: <FaLinkedinIn size={16} aria-hidden="true" />,
+  },
+];
+
+/** Friendly checks for each field; returns { field: message } for anything that needs fixing. */
+function validate(values) {
+  const errors = {};
+  if (values.name.trim().length < 2)
+    errors.name = "Please enter your full name.";
+  if (!values.email.trim()) errors.email = "Please enter your email address.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
+    errors.email = "Please enter a valid email address, e.g. name@example.com.";
+  if (values.whatsapp.trim()) {
+    const digits = values.whatsapp.replace(/\D/g, "");
+    if (
+      !/^[+\d\s().-]+$/.test(values.whatsapp.trim()) ||
+      digits.length < 7 ||
+      digits.length > 15
+    )
+      errors.whatsapp =
+        "Please enter a valid WhatsApp number, including the country code.";
+  }
+  if (values.message.trim().length < 10)
+    errors.message = values.message.trim()
+      ? "Please tell us a little more (at least 10 characters)."
+      : "Please tell us a little about your trip.";
+  return errors;
+}
+
+/**
+ * What gets sent to Formspree. Name, email and message keep their original
+ * keys; Formspree shows each key as a label in the email you receive.
+ */
+const buildPayload = (values, honeypot) => ({
+  name: values.name.trim(),
+  email: values.email.trim(),
+  "WhatsApp number": values.whatsapp.trim() || "Not provided",
+  message: values.message.trim(),
+  _gotcha: honeypot,
+});
 
 export default function ContactPage() {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        phone: "",
-        message: ""
-    });
+  const [values, setValues] = useState(EMPTY_FORM);
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [sentName, setSentName] = useState("");
+  const honeypotRef = useRef(null);
+  const formRef = useRef(null);
+  const errorRef = useRef(null);
 
-    const [isSubmitting, setIsSubmitting] = useState(false);
+  // Move focus to the error box when sending fails, so screen readers announce it.
+  useEffect(() => {
+    if (status === "error") errorRef.current?.focus();
+  }, [status]);
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
+  const update = (e) => {
+    const { name, value } = e.target;
+    const next = { ...values, [name]: value };
+    setValues(next);
+    // Once a field has been visited, re-check it as the visitor types.
+    if (touched[name])
+      setErrors((prev) => ({ ...prev, [name]: validate(next)[name] }));
+    if (status === "error") setStatus("idle");
+  };
 
-        const loadingToast = toast.loading('Verifying your details...');
+  const blur = (e) => {
+    const { name } = e.target;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    setErrors((prev) => ({ ...prev, [name]: validate(values)[name] }));
+  };
 
-        try {
-            const response = await fetch('https://formspree.io/f/mvzwqply', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(formData),
-            });
+  const send = async () => {
+    setStatus("sending");
+    try {
+      const response = await fetch(CONTACT_FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(
+          buildPayload(values, honeypotRef.current?.value || ""),
+        ),
+      });
+      if (!response.ok)
+        throw new Error("Request failed with status " + response.status);
+      trackContactSubmit();
+      setSentName(values.name.trim().split(/\s+/)[0]);
+      setValues(EMPTY_FORM);
+      setErrors({});
+      setTouched({});
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  };
 
-            const data = await response.json();
+  const submit = (e) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const found = validate(values);
+    setErrors(found);
+    setTouched(Object.fromEntries(FIELD_ORDER.map((f) => [f, true])));
+    const first = FIELD_ORDER.find((f) => found[f]);
+    if (first) {
+      formRef.current?.querySelector(`[name="${first}"]`)?.focus();
+      return;
+    }
+    send();
+  };
 
-            if (!response.ok) {
-                throw new Error(data.message || 'Validation failed');
-            }
-
-            toast.dismiss(loadingToast);
-            trackContactSubmit();
-
-            // Premium personalized toast
-            toast.success(() => (
-                <div className="flex flex-col gap-1 py-1">
-                    <div className="flex items-center gap-2">
-                        <span className="text-[#D4A574] font-bold text-sm tracking-wide">Message Delivered</span>
-                    </div>
-                    <p className="text-white/80 text-xs font-light leading-relaxed">
-                        Thank you, <span className="text-[#D4A574] font-medium">{formData.name}</span>! <br />
-                        Your inquiry has reached our inbox. We'll be in touch soon.
-                    </p>
-                </div>
-            ), {
-                duration: 6000,
-                icon: '📬',
-            });
-
-            setFormData({ name: "", email: "", phone: "", message: "" });
-        } catch (error) {
-            toast.dismiss(loadingToast);
-            toast.error(error.message || 'Something went wrong. Please try again.', {
-                duration: 6000,
-                style: {
-                    background: '#2a1a1a',
-                    color: '#ff8a8a',
-                    border: '1px solid #ff4b4b'
-                }
-            });
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData(prevData => ({ ...prevData, [name]: value }));
-    };
-
-    return (
-        <div className="min-h-screen bg-[#021732] text-white selection:bg-[#D4A574]/30 selection:text-white overflow-x-hidden">
-            <PageHero
-                subtitle="Direct Line to Kigali"
-                title="Contact Zoravia"
-                description="Reach out to our on-ground team in Rwanda to start crafting your bespoke safari, primate trek, or personalized journey."
-            />
-            
-            <section className="py-10 md:py-16 px-4 sm:px-6 lg:px-8">
-                <div className="container mx-auto max-w-6xl">
-
-                    <Motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="grid lg:grid-cols-2 gap-0 overflow-hidden rounded-[2rem] border border-white/5 bg-[#031d3d]/30 shadow-2xl"
-                    >
-
-                        {/* Left Column: Pristine Image */}
-                        <div className="relative group overflow-hidden h-56 sm:h-72 lg:h-full min-h-[220px]">
-                            <Motion.img
-                                initial={{ scale: 1.1 }}
-                                animate={{ scale: 1 }}
-                                transition={{ duration: 1.5 }}
-                                src="/assets/Akagera/DSC09361.jpeg"
-                                alt="Rwanda Nature"
-                                className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#021732]/40 to-transparent" />
-                        </div>
-
-                        {/* Right Column: Refined Form Column */}
-                        <div className="p-5 sm:p-8 md:p-10 relative bg-[#021732]/50 backdrop-blur-3xl">
-                            <div className="absolute top-0 right-0 w-48 h-48 bg-[#D4A574]/5 blur-[80px] pointer-events-none" />
-
-                            <div className="space-y-6 sm:space-y-8 relative z-10">
-                                {/* Compact Header for the form side */}
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/5">
-                                    <div className="space-y-1">
-                                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-light text-white leading-tight">
-                                            Direct <span className="text-white">Details</span>
-                                        </h2>
-                                        <p className="text-[9px] font-bold uppercase tracking-widest text-white/40">Connect with Zoravia</p>
-                                    </div>
-                                    <div className="flex gap-3">
-                                        {[
-                                            { icon: Instagram, href: "https://instagram.com/zoraviaterrajourneys", label: "Instagram" },
-                                            { icon: Facebook, href: "https://facebook.com/zoraviaterrajourneys", label: "Facebook" },
-                                            { icon: Linkedin, href: "https://linkedin.com/company/zoraviaterrajourneys", label: "LinkedIn" },
-                                        ].map((item, i) => {
-                                            const Icon = item.icon;
-                                            return (
-                                                <a
-                                                    key={i}
-                                                    href={item.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    aria-label={item.label}
-                                                    className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-[#D4A574] hover:text-[#021732] transition-all duration-500"
-                                                >
-                                                    <Icon size={14} />
-                                                </a>
-                                            );
-                                        })}
-                                    </div>
-                                </div>
-
-                                {/* Form */}
-                                <form onSubmit={handleSubmit} className="space-y-5">
-                                    {/* Invisible Honeypot for Bot Spam Prevention */}
-                                    <input
-                                        type="text"
-                                        name="_gotcha"
-                                        tabIndex={-1}
-                                        autoComplete="off"
-                                        style={{ display: "none" }}
-                                        aria-hidden="true"
-                                    />
-
-                                    <div className="space-y-1.5">
-                                        <label htmlFor="contact-name" className="text-[9px] font-black uppercase tracking-widest text-[#D4A574] ml-1">Full Name *</label>
-                                        <input
-                                            id="contact-name"
-                                            type="text"
-                                            name="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            required
-                                            maxLength={100}
-                                            aria-required="true"
-                                            className="w-full bg-[#021732] border border-white/10 rounded-xl px-5 py-3 text-base md:text-sm min-h-[44px] text-white placeholder:text-white/20 focus:border-[#D4A574] transition-all outline-none"
-                                            placeholder="Identity"
-                                        />
-                                    </div>
-
-                                    <div className="grid md:grid-cols-2 gap-4">
-                                        <div className="space-y-1.5">
-                                            <label htmlFor="contact-email" className="text-[9px] font-black uppercase tracking-widest text-[#D4A574] ml-1">Email *</label>
-                                            <input
-                                                id="contact-email"
-                                                type="email"
-                                                name="email"
-                                                value={formData.email}
-                                                onChange={handleChange}
-                                                required
-                                                maxLength={120}
-                                                aria-required="true"
-                                                className="w-full bg-[#021732] border border-white/10 rounded-xl px-5 py-3 text-base md:text-sm min-h-[44px] text-white placeholder:text-white/20 focus:border-[#D4A574] transition-all outline-none"
-                                                placeholder="Connection"
-                                            />
-                                        </div>
-                                        <div className="space-y-1.5">
-                                            <label htmlFor="contact-phone" className="text-[9px] font-black uppercase tracking-widest text-[#D4A574] ml-1">Phone Number</label>
-                                            <input
-                                                id="contact-phone"
-                                                type="tel"
-                                                name="phone"
-                                                value={formData.phone}
-                                                onChange={handleChange}
-                                                maxLength={30}
-                                                className="w-full bg-[#021732] border border-white/10 rounded-xl px-5 py-3 text-base md:text-sm min-h-[44px] text-white placeholder:text-white/20 focus:border-[#D4A574] transition-all outline-none"
-                                                placeholder="Reach"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-1.5">
-                                        <label htmlFor="contact-message" className="text-[9px] font-black uppercase tracking-widest text-[#D4A574] ml-1">Your Message *</label>
-                                        <textarea
-                                            id="contact-message"
-                                            name="message"
-                                            value={formData.message}
-                                            onChange={handleChange}
-                                            required
-                                            maxLength={3000}
-                                            aria-required="true"
-                                            rows={3}
-                                            className="w-full bg-[#021732] border border-white/10 rounded-[1.25rem] px-5 py-3 text-base md:text-sm text-white placeholder:text-white/20 focus:border-[#D4A574] transition-all outline-none resize-none"
-                                            placeholder="Share your travel intentions..."
-                                        />
-                                    </div>
-
-                                    <div className="pt-2">
-                                        <button
-                                            type="submit"
-                                            disabled={isSubmitting}
-                                            className={`group relative flex items-center justify-center gap-4 sm:gap-6 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-[#D4A574] text-[#021732] text-[10px] font-bold tracking-[0.25em] uppercase overflow-hidden shadow-xl transition-all duration-500 hover:scale-105 active:scale-95 w-full sm:w-auto ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
-                                        >
-                                            <span className="relative z-10 flex items-center gap-3">
-                                                {isSubmitting ? 'Verifying...' : 'Send Message'}
-                                                <Send size={14} className={`${isSubmitting ? 'animate-pulse' : 'group-hover:translate-x-1.5'} transition-transform duration-300`} />
-                                            </span>
-                                        </button>
-                                        <p className="mt-4 text-[9px] text-white/30 italic tracking-widest uppercase text-center sm:text-left">Typical response time: Under 2 Hours</p>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                    </Motion.div>
-                </div>
-            </section>
-        </div>
+  const startOver = () => {
+    setStatus("idle");
+    requestAnimationFrame(() =>
+      formRef.current?.querySelector('[name="name"]')?.focus(),
     );
+  };
+
+  const fieldProps = (name, label) => ({
+    id: `contact-${name}`,
+    name,
+    value: values[name],
+    onChange: update,
+    onBlur: blur,
+    placeholder: label,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `contact-${name}-error` : undefined,
+  });
+
+  return (
+    <div className="overflow-x-hidden bg-[#021732] text-white selection:bg-[#D4A574]/30 selection:text-white">
+      <section className="px-4 pt-14 pb-24 sm:px-8 md:pt-12 md:pb-24">
+        <div className="mx-auto max-w-[1344px]">
+          {/* ───────────── Card: photo | form panel ───────────── */}
+          <Motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="grid overflow-hidden lg:grid-cols-2"
+          >
+            {/* The photo shows on tablets and computers only; phones go straight to the form. */}
+            <div className="relative hidden overflow-hidden bg-[#021732] md:block md:h-96 lg:h-auto">
+              <img
+                src={PHOTO_SRC}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"
+              />
+              <img
+                src={PHOTO_SRC}
+                width={810}
+                height={1080}
+                decoding="async"
+                alt="A rainforest canopy walkway surrounded by lush green forest."
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            </div>
+
+            <div className="flex flex-col items-center bg-[#031d3d] px-5 py-12 sm:px-12 md:py-16 lg:px-16 lg:py-20 xl:px-24">
+              <h1 className="font-display text-center text-[2.1rem] leading-tight font-light text-white italic sm:text-[2.6rem]">
+                Talk to our team in Kigali.
+              </h1>
+
+              <div className="mt-9 w-full max-w-[480px] sm:mt-10">
+                <AnimatePresence mode="wait" initial={false}>
+                  {status === "success" ? (
+                    <SuccessPanel
+                      key="success"
+                      name={sentName}
+                      onReset={startOver}
+                    />
+                  ) : (
+                    <Motion.form
+                      key="form"
+                      ref={formRef}
+                      onSubmit={submit}
+                      noValidate
+                      aria-label="Contact form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {/* Spam trap for bots: hidden from people and screen readers. */}
+                      <div
+                        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                        aria-hidden="true"
+                      >
+                        <label htmlFor="contact-gotcha">
+                          Leave this field empty
+                        </label>
+                        <input
+                          ref={honeypotRef}
+                          id="contact-gotcha"
+                          type="text"
+                          name="_gotcha"
+                          tabIndex={-1}
+                          autoComplete="off"
+                        />
+                      </div>
+
+                      <div className="space-y-3.5">
+                        <Field
+                          id="contact-name"
+                          label="Full name"
+                          error={errors.name}
+                        >
+                          <input
+                            type="text"
+                            autoComplete="name"
+                            required
+                            aria-required="true"
+                            className={FIELD}
+                            {...fieldProps("name", "Full name")}
+                          />
+                        </Field>
+                        <Field
+                          id="contact-email"
+                          label="Email"
+                          error={errors.email}
+                        >
+                          <input
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            required
+                            aria-required="true"
+                            className={FIELD}
+                            {...fieldProps("email", "Email")}
+                          />
+                        </Field>
+                        <Field
+                          id="contact-whatsapp"
+                          label="WhatsApp number (optional)"
+                          error={errors.whatsapp}
+                        >
+                          <input
+                            type="tel"
+                            autoComplete="tel"
+                            className={FIELD}
+                            {...fieldProps(
+                              "whatsapp",
+                              "WhatsApp number (optional)",
+                            )}
+                          />
+                        </Field>
+                        <Field
+                          id="contact-message"
+                          label="Your message"
+                          error={errors.message}
+                        >
+                          <textarea
+                            rows={5}
+                            required
+                            aria-required="true"
+                            className={`${FIELD} h-[140px] resize-y py-3.5`}
+                            {...fieldProps("message", "Your message…")}
+                          />
+                        </Field>
+                      </div>
+
+                      <AnimatePresence>
+                        {status === "error" ? (
+                          <Motion.div
+                            ref={errorRef}
+                            tabIndex={-1}
+                            role="alert"
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            className="mt-5 border border-[#f0b9a6]/40 bg-[#f0b9a6]/[0.08] p-4 outline-none"
+                          >
+                            <p className="flex items-start gap-2 text-sm text-white">
+                              <AlertCircle
+                                size={17}
+                                className="mt-0.5 shrink-0 text-[#f0b9a6]"
+                                aria-hidden="true"
+                              />
+                              Oops, we couldn&rsquo;t send your message. Your
+                              details are still here: please try again, or email us directly.
+                            </p>
+                            <div className="mt-3 flex flex-wrap gap-3 pl-6">
+                              <button
+                                type="button"
+                                onClick={send}
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-[#D4A574] uppercase hover:underline focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none"
+                              >
+                                <RotateCcw size={13} aria-hidden="true" /> Try
+                                again
+                              </button>
+                            </div>
+                          </Motion.div>
+                        ) : null}
+                      </AnimatePresence>
+
+                      <AnimatedButton
+                        type="submit"
+                        disabled={status === "sending"}
+                        showArrow={status !== "sending"}
+                        // Keep focus in the field on mouse down. Otherwise its blur check can
+                        // show an error that pushes this button down before the click lands.
+                        onMouseDown={(e) => e.preventDefault()}
+                        className="mt-3.5 flex h-11 w-full gap-2.5 text-[12px] font-bold tracking-[0.2em] uppercase disabled:opacity-70"
+                      >
+                        {status === "sending" ? (
+                          <>
+                            <Loader2
+                              size={16}
+                              className="animate-spin"
+                              aria-hidden="true"
+                            />
+                            Sending…
+                          </>
+                        ) : (
+                          "Send message"
+                        )}
+                      </AnimatedButton>
+
+                      <p className="sr-only" aria-live="polite">
+                        {status === "sending" ? "Sending your message…" : ""}
+                      </p>
+                    </Motion.form>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </Motion.div>
+
+          {/* ───────────── Contact details, centred under the card ───────────── */}
+          <Motion.address
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-14 flex flex-col items-center gap-2.5 text-center text-lg not-italic sm:text-xl md:mt-16"
+          >
+            <p className="text-white/85">
+              <a
+                href={PHONE_LINK}
+                onClick={() => trackPhoneClick()}
+                className={DETAIL_LINK}
+              >
+                {PHONE_DISPLAY}
+              </a>
+            </p>
+            <p>
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={() => trackEmailClick()}
+                className={`${DETAIL_LINK} text-[15px] break-all uppercase min-[400px]:text-lg sm:text-xl`}
+              >
+                {EMAIL}
+              </a>
+            </p>
+            <p className="text-white/85 uppercase">{ADDRESS}</p>
+            <p className="mt-1 text-sm tracking-[0.16em] text-[#D4A574] uppercase">
+              Typical reply: under 2 hours
+            </p>
+            <ul
+              className="mt-5 flex items-center gap-3"
+              aria-label="Social media"
+            >
+              {SOCIALS.map(({ href, label, icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Zoravia Terra Journeys on ${label}`}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[#D4A574] hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none"
+                  >
+                    {icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Motion.address>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ───────────── Pieces ───────────── */
+
+// Reference-style field: pale solid fill, square corners, the label shown inside in small capitals.
+const FIELD =
+  "block h-[46px] w-full rounded-none border-0 bg-[#f3f0ea] px-3.5 text-[15px] text-[#021732] shadow-[inset_0_-2px_0_transparent] transition-shadow duration-300 outline-none placeholder:text-[12px] placeholder:tracking-[0.16em] placeholder:text-[#021732]/70 placeholder:uppercase focus:shadow-[inset_0_-2px_0_#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:ring-offset-2 focus-visible:ring-offset-[#031d3d] aria-[invalid=true]:shadow-[inset_0_-2px_0_#e07a5f]";
+
+const DETAIL_LINK =
+  "text-white/85 transition-colors hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none rounded-sm";
+
+function Field({ id, label, error, children }) {
+  return (
+    <div>
+      {/* The label is read by screen readers; sighted visitors see it inside the field. */}
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      {children}
+      <AnimatePresence>
+        {error ? (
+          <Motion.p
+            id={`${id}-error`}
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="mt-1.5 flex items-start gap-1.5 text-[13px] text-[#f0b9a6]"
+          >
+            <AlertCircle
+              size={14}
+              className="mt-[3px] shrink-0"
+              aria-hidden="true"
+            />
+            {error}
+          </Motion.p>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function SuccessPanel({ name, onReset }) {
+  const panelRef = useRef(null);
+  // The panel appears after the form fades out, so focus it once it is on screen.
+  useEffect(() => {
+    panelRef.current?.focus();
+  }, []);
+
+  return (
+    <Motion.div
+      ref={panelRef}
+      tabIndex={-1}
+      role="status"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className="bg-[#f3f0ea] px-6 py-9 text-center text-[#021732] outline-none sm:px-10"
+    >
+      <Motion.span
+        initial={{ scale: 0.6, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{
+          delay: 0.15,
+          type: "spring",
+          stiffness: 260,
+          damping: 18,
+        }}
+        className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#D4A574] text-[#021732]"
+        aria-hidden="true"
+      >
+        <Check size={22} strokeWidth={2.5} />
+      </Motion.span>
+      <h2 className="font-display mt-5 text-[1.9rem] leading-tight font-light">
+        Thank you{name ? `, ${name}` : ""}!
+      </h2>
+      <p className="zt-desc zt-desc--ink mx-auto mt-3 max-w-md">
+        Your message is on its way to our team in Kigali. We&rsquo;ll reply to
+        the email address you gave us.
+      </p>
+      <p className="mt-4 text-[12px] font-semibold tracking-[0.16em] text-[#8a6236] uppercase">
+        Typical response time: Under 2 Hours
+      </p>
+      <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+        <button
+          type="button"
+          onClick={onReset}
+          className="text-xs font-semibold tracking-[0.12em] text-[#021732] uppercase underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#021732] focus-visible:outline-none"
+        >
+          Send another message
+        </button>
+      </div>
+    </Motion.div>
+  );
 }

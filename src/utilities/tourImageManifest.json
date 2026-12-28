@@ -1,0 +1,152 @@
+{
+  "akagera-1day-bigfive-safari": {
+    "src": "/assets/Akagera/DSC09269.jpg",
+    "width": 3936,
+    "height": 2624,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "nyungwe-gisakura-1day": {
+    "src": "/assets/short/1dayGisakura.jpeg",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "nyungwe-uwinka-1day": {
+    "src": "/assets/short/1dayUwinka.jpeg",
+    "width": 726,
+    "height": 1280,
+    "widths": [
+      480,
+      726
+    ]
+  },
+  "kigali-unfiltered": {
+    "src": "/assets/images/kigali-city-life.jpg",
+    "width": 3060,
+    "height": 2295,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "akagera-2day-safari": {
+    "src": "/assets/short/2_days_akagera.png",
+    "width": 538,
+    "height": 421,
+    "widths": [
+      480,
+      538
+    ]
+  },
+  "nyungwe-2day-chimpanzee": {
+    "src": "/assets/short/2-day Nyungwe.jpeg",
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "volcanoes-2day-gorilla": {
+    "src": "/assets/short/2-day gorilla.jpeg",
+    "width": 1170,
+    "height": 1156,
+    "widths": [
+      480,
+      800,
+      1170
+    ]
+  },
+  "3-day-gorilla-trekking": {
+    "src": "/assets/short/2-day_volcanoes.jpeg",
+    "width": 1170,
+    "height": 1159,
+    "widths": [
+      480,
+      800,
+      1170
+    ]
+  },
+  "kigali-akagera-safari-escape": {
+    "src": "/assets/images/boss.jpeg",
+    "width": 1997,
+    "height": 2560,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "kigali-volcanoes-gorilla-experience": {
+    "src": "/assets/short/2-day gorilla.jpeg",
+    "width": 1170,
+    "height": 1156,
+    "widths": [
+      480,
+      800,
+      1170
+    ]
+  },
+  "volcanoes-lake-kivu-retreat": {
+    "src": "/assets/images/honeymoon-family-hero.jpg",
+    "width": 1199,
+    "height": 799,
+    "widths": [
+      480,
+      800,
+      1199
+    ]
+  },
+  "nyungwe-forest-lake-kivu-escape": {
+    "src": "/assets/images/conso.jpg",
+    "width": 1920,
+    "height": 2560,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "rwanda-signature-gorilla-big-five-safari": {
+    "src": "/assets/images/Into The Mist.png",
+    "width": 762,
+    "height": 421,
+    "widths": [
+      480,
+      762
+    ]
+  },
+  "rwanda-wild-and-wonderful": {
+    "src": "/assets/images/safari buf.jpg",
+    "width": 2560,
+    "height": 1808,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "heart-of-rwanda": {
+    "src": "/assets/images/The Heart of Rwanda.png",
+    "width": 1095,
+    "height": 565,
+    "widths": [
+      480,
+      800,
+      1095
+    ]
+  }
+}

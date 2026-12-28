@@ -12,12 +12,82 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes</loc>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.zoraviaterrajourneys.com/travel-with-us</loc>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/ladies-safari</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/squad-safari</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/bush-picnic-safari</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/bigogwe-golden-monkey</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/lake-kivu-karongi</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/volcano-hiking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/kigali-city-nightlife</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/nature-hikes</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/gisenyi-escape</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/royal-heritage</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/lake-ihema-boat</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/coffee-lake</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/team-building</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/group-trips/celebrate</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -32,44 +102,99 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.zoraviaterrajourneys.com/contact</loc>
+    <loc>https://www.zoraviaterrajourneys.com/get-in-touch</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Dedicated Tour URLs -->
-  <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes/akagera-1day-bigfive-safari</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes/nyungwe-gisakura-1day</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes/nyungwe-uwinka-1day</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes/akagera-2day-safari</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes/nyungwe-2day-chimpanzee</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.zoraviaterrajourneys.com/short-escapes/volcanoes-2day-gorilla</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
 
   <!-- Trust & Legal Pages -->
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/akagera-1day-bigfive-safari</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/nyungwe-gisakura-1day</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/nyungwe-uwinka-1day</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/kigali-unfiltered</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/akagera-2day-safari</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/nyungwe-2day-chimpanzee</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/volcanoes-2day-gorilla</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/lake-kivu-2day-escape</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/3-day-gorilla-trekking</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/rwanda-signature-gorilla-big-five-safari</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/rwanda-wild-and-wonderful</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/heart-of-rwanda</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/kigali-akagera-safari-escape</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/kigali-volcanoes-gorilla-experience</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/volcanoes-lake-kivu-retreat</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.zoraviaterrajourneys.com/tours/nyungwe-forest-lake-kivu-escape</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
   <url>
     <loc>https://www.zoraviaterrajourneys.com/privacy-policy</loc>
     <changefreq>monthly</changefreq>

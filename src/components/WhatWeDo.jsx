@@ -27,7 +27,7 @@ const WhatWeDo = () => {
     {
       title: "Wildlife Safaris",
       description:
-        "Game drives in Akagera National Park to see lions, elephants, leopards, buffalo, and rhinos—the complete Big Five. Boat trips showcase Africa's densest hippo population.",
+        "Game drives in Akagera National Park to see lions, elephants, leopards, buffalo, and rhinos — the complete Big Five. Boat trips showcase Africa’s densest hippo population.",
       icon: <Binoculars className="h-6 w-6" />,
       duration: "Half/Full Day",
       difficulty: "Easy",
@@ -35,7 +35,7 @@ const WhatWeDo = () => {
     {
       title: "Primate Encounters",
       description:
-        "Track golden monkeys in Volcanoes NP (age 12+) or chimpanzees in Nyungwe Forest. Nyungwe's canopy walk offers breathtaking rainforest views.",
+        "Track golden monkeys in Volcanoes NP (age 12+) or chimpanzees in Nyungwe Forest. Nyungwe’s canopy walk offers breathtaking rainforest views.",
       icon: <Compass className="h-6 w-6" />,
       duration: "3-5 Hours",
       difficulty: "Moderate",
@@ -43,7 +43,7 @@ const WhatWeDo = () => {
     {
       title: "Cultural Immersion",
       description:
-        "Visit Iby'Iwacu Cultural Village to experience Rwandan traditions, dances, and daily life. Community tours support local development directly.",
+        "Visit Iby’Iwacu Cultural Village to experience Rwandan traditions, dances, and daily life. Community tours support local development directly.",
       icon: <Globe className="h-6 w-6" />,
       duration: "2-3 Hours",
       difficulty: "Easy",
@@ -51,7 +51,7 @@ const WhatWeDo = () => {
     {
       title: "Adventure Activities",
       description:
-        "Hike to Dian Fossey's grave, explore Musanze Caves' 2km lava tunnels, or climb waterfalls in Gishwati Mukura.",
+        "Hike to Dian Fossey’s grave, explore Musanze Caves’ 2 km lava tunnels, or climb waterfalls in Gishwati Mukura.",
       icon: <Map className="h-6 w-6" />,
       duration: "2-6 Hours",
       difficulty: "Varied",
@@ -59,7 +59,7 @@ const WhatWeDo = () => {
     {
       title: "Photography Tours",
       description:
-        "Guided photography sessions capturing Rwanda's landscapes, wildlife, and people. Learn from professionals while creating unforgettable images.",
+        "Guided photography sessions capturing Rwanda’s landscapes, wildlife, and people. Learn from professionals while creating unforgettable images.",
       icon: <Camera className="h-6 w-6" />,
       duration: "Custom",
       difficulty: "Easy",
@@ -98,7 +98,7 @@ const WhatWeDo = () => {
 
             <p className="mx-auto max-w-3xl text-xl leading-relaxed font-light text-white/90">
               We specialize in creating participatory wilderness experiences
-              that connect you authentically with Africa's landscapes, wildlife,
+              that connect you authentically with Africa’s landscapes, wildlife,
               and communities.
             </p>
           </div>

@@ -17,7 +17,7 @@ const reasons = [
     },
     {
         title: "Designed Around You",
-        desc: "Every itinerary responds to your timing, interests, and pace — not a fixed copy paste.",
+        desc: "Every itinerary responds to your timing, interests, and pace — not a fixed, copy-and-paste plan.",
         icon: Settings,
     },
     {
@@ -27,7 +27,7 @@ const reasons = [
     },
     {
         title: "Balanced Experiences",
-        desc: "We design days that feel complete, never crowded so you live in moment.",
+        desc: "We design days that feel complete, never crowded, so you can live in the moment.",
         icon: Compass,
     },
     {

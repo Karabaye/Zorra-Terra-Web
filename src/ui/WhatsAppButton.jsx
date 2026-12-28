@@ -1,17 +1,9 @@
-import { useState, useEffect } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-import { trackWhatsAppClick, getStoredConsent } from "../utilities/analytics";
+import { trackWhatsAppClick } from "../utilities/analytics";
 
 const WhatsAppButton = () => {
-    const [hasConsent, setHasConsent] = useState(() => Boolean(getStoredConsent()));
-
-    useEffect(() => {
-        const handler = () => setHasConsent(true);
-        window.addEventListener("ztj-consent-updated", handler);
-        return () => window.removeEventListener("ztj-consent-updated", handler);
-    }, []);
-
-    const bottomClass = hasConsent ? "bottom-4 sm:bottom-6" : "bottom-[210px] sm:bottom-[170px] md:bottom-6";
+    // The cookie notice is a centred popup now, so the button no longer moves up to clear it.
+    const bottomClass = "bottom-4 sm:bottom-6";
 
     return (
         <a
@@ -19,7 +11,7 @@ const WhatsAppButton = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick("floating_button")}
-            className={`group fixed right-4 sm:right-6 ${bottomClass} z-[9999] transition-all duration-500`}
+            className={`zt-whatsapp-float group fixed right-4 sm:right-6 ${bottomClass} z-[9999] transition-all duration-500`}
             aria-label="Chat on WhatsApp"
         >
             <div className="relative">

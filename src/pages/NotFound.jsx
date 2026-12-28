@@ -1,6 +1,6 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { ArrowLeft, Compass } from "lucide-react";
+import AnimatedButton from "../components/ui/AnimatedButton";
 
 export default function NotFound() {
   return (
@@ -18,24 +18,26 @@ export default function NotFound() {
           Page Not Found
         </h1>
 
-        <p className="text-white/60 text-sm md:text-base font-light leading-relaxed max-w-md mx-auto">
+        <p className="zt-desc max-w-xl mx-auto">
           The path you followed does not exist or may have been moved. Let us help you find your way back to your journey.
         </p>
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
+          <AnimatedButton
             to="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#D4A574] text-[#021732] text-xs font-bold uppercase tracking-widest hover:bg-[#D4A574]/90 transition-all shadow-lg shadow-[#D4A574]/15"
+            showArrow={false}
+            className="w-full sm:w-auto gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg shadow-[#D4A574]/15"
           >
             <ArrowLeft size={15} />
             Return Home
-          </Link>
-          <Link
-            to="/short-escapes"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl border border-white/15 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white/5 transition-all"
+          </AnimatedButton>
+          <AnimatedButton
+            to="/group-trips"
+            variant="outline"
+            className="w-full sm:w-auto gap-2 px-8 py-3.5 rounded-xl border text-xs font-semibold uppercase tracking-wider"
           >
             Explore Safaris
-          </Link>
+          </AnimatedButton>
         </div>
       </div>
     </div>

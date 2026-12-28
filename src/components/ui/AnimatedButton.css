@@ -1,0 +1,236 @@
+/*
+ * AnimatedButton: the footer "Plan Your Journey" hover, shared by every button.
+ *
+ * Kept in the "components" layer so a button's own Tailwind classes (size,
+ * padding, radius, font) still apply. Colours come from the variant's CSS
+ * variables; the footer overrides them with its own palette.
+ */
+@layer components {
+  .ab-btn {
+    --mx: 0px;
+    --my: 0px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--ab-bg);
+    color: var(--ab-ink);
+    border-color: var(--ab-border);
+    box-shadow: var(--ab-shadow, none);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transform: translate3d(var(--mx), var(--my), 0);
+    transition:
+      transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      color 450ms ease,
+      border-color 450ms ease,
+      box-shadow 450ms ease;
+  }
+
+  /* The fill: a circle that grows from the pointer (--fx/--fy). Sized so it
+     covers the whole button from any corner, wide buttons included. */
+  .ab-btn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: var(--fx, 50%);
+    top: var(--fy, 50%);
+    width: max(260px, 220%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ab-fill);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  /* A thin ring that appears with the fill, so a navy button stays visible on a navy page. */
+  .ab-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--ab-ring, transparent);
+    opacity: 0;
+    transition: opacity 450ms ease;
+    pointer-events: none;
+  }
+
+  .ab-btn > * {
+    position: relative;
+  }
+
+  /* Icons inside the label keep the button's own spacing (its gap class). */
+  .ab-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+  }
+
+  /* Round arrow badge with two arrows: one flies out, the other slides in.
+     Default size (1.333em) fits inside the text's line height, so adding the
+     badge never makes a button taller. */
+  .ab-arrow {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--ab-badge, 1.333em);
+    height: var(--ab-badge, 1.333em);
+    border-radius: 50%;
+    background: var(--ab-badge-bg);
+    color: var(--ab-badge-ink);
+    overflow: hidden;
+    transition:
+      background 450ms ease,
+      color 450ms ease;
+  }
+  .ab-arrow svg {
+    grid-area: 1 / 1;
+    width: 46%;
+    height: 46%;
+    transition: transform 520ms cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .ab-arrow .ab-a2 {
+    transform: translate(-150%, 150%);
+  }
+
+  .ab-btn:disabled,
+  .ab-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Hover: only on devices with a mouse, so a tap on a phone doesn't leave the button filled. */
+  @media (hover: hover) {
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):hover {
+      color: var(--ab-fill-ink);
+      border-color: var(--ab-fill-border, var(--ab-border));
+    }
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):hover::before {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):hover::after {
+      opacity: 1;
+    }
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):hover .ab-arrow {
+      background: var(--ab-badge-bg-on);
+      color: var(--ab-badge-ink-on);
+    }
+  }
+  /* The flying arrows only when motion is welcome. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):hover .ab-a1 {
+      transform: translate(150%, -150%);
+    }
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):hover .ab-a2 {
+      transform: none;
+    }
+  }
+
+  /* Keyboard focus: the same effect, plus an outline. */
+  .ab-btn:focus-visible {
+    color: var(--ab-fill-ink);
+    border-color: var(--ab-fill-border, var(--ab-border));
+    outline: 2px solid var(--ab-focus, #f7f1e8);
+    outline-offset: 3px;
+  }
+  .ab-btn:focus-visible::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .ab-btn:focus-visible::after {
+    opacity: 1;
+  }
+  .ab-btn:focus-visible .ab-arrow {
+    background: var(--ab-badge-bg-on);
+    color: var(--ab-badge-ink-on);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ab-btn:focus-visible .ab-a1 {
+      transform: translate(150%, -150%);
+    }
+    .ab-btn:focus-visible .ab-a2 {
+      transform: none;
+    }
+  }
+
+  /* Reduce motion: no growing circle, no lean, no flying arrow; a quick colour change only. */
+  @media (prefers-reduced-motion: reduce) {
+    .ab-btn {
+      transform: none;
+      transition:
+        color 200ms ease,
+        background 200ms ease,
+        border-color 200ms ease;
+    }
+    .ab-btn::before {
+      display: none;
+    }
+    .ab-btn:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+      background: var(--ab-fill);
+    }
+    .ab-arrow svg {
+      transition: none;
+    }
+    .ab-btn .ab-a2 {
+      display: none;
+    }
+  }
+
+  /* ───── Variants (brand colours) ───── */
+
+  /* Gold button with navy text; a navy circle fills it and the text turns light. */
+  .ab-btn--primary {
+    --ab-bg: linear-gradient(135deg, #d4a574 0%, #c4a57b 100%);
+    --ab-ink: #021732;
+    --ab-border: transparent;
+    --ab-fill: #021732;
+    --ab-fill-ink: #f7f1e8;
+    --ab-ring: #d4a574;
+    --ab-shadow: 0 2px 12px rgba(212, 165, 116, 0.2);
+    --ab-badge-bg: #021732;
+    --ab-badge-ink: #d4a574;
+    --ab-badge-bg-on: #d4a574;
+    --ab-badge-ink-on: #021732;
+    --ab-focus: #f7f1e8;
+  }
+
+  /* Transparent with a gold border and light text; a gold circle fills it and the text turns navy. */
+  .ab-btn--outline {
+    --ab-bg: transparent;
+    --ab-ink: #ffffff;
+    --ab-border: rgba(212, 165, 116, 0.65);
+    --ab-fill: #d4a574;
+    --ab-fill-ink: #021732;
+    --ab-fill-border: #d4a574;
+    --ab-badge-bg: #d4a574;
+    --ab-badge-ink: #021732;
+    --ab-badge-bg-on: #021732;
+    --ab-badge-ink-on: #d4a574;
+    --ab-focus: #d4a574;
+  }
+}
+
+/*
+ * Gold (primary) buttons: navy label, light label once the navy fill sweeps in.
+ *
+ * These sit outside the layer on purpose. The build places the "components" layer below
+ * Tailwind's base reset, whose `a, button { color: inherit }` otherwise wins, so a gold
+ * button's label took the colour of whatever it sat on (cream on the dark pages, gold in
+ * the footer). The selectors mirror the layered ones above and only set the label colour,
+ * so the outline variant, sizes, spacing and the hover animation are unaffected.
+ */
+.ab-btn--primary {
+  color: var(--ab-ink);
+}
+@media (hover: hover) {
+  .ab-btn--primary:not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--ab-fill-ink);
+  }
+}
+.ab-btn--primary:focus-visible {
+  color: var(--ab-fill-ink);
+}

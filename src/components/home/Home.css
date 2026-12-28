@@ -1,0 +1,233 @@
+/* Home page (/), below the hero video, in the site's own look (as on /tours and the tour
+   pages): page navy, lighter-navy panels, thin gold lines and gold accents, Georgia, square
+   cards. The page takes turns between navy and lighter-navy bands.
+   Text sizes come from the --desc-* variables in index.css. Classes start with hm-. */
+
+.hm {
+  --hm-navy: var(--midnight-blue, #021732);
+  --hm-panel: var(--navy-light, #031d3d);
+  --hm-panel-2: #04264d;
+  --hm-gold: #d4a574;
+  --hm-cream: #f7f1e8;
+  --hm-line: rgba(212, 165, 116, 0.18);
+  --hm-line-strong: rgba(212, 165, 116, 0.55);
+  overflow-x: clip;
+  background: var(--hm-navy);
+  color: var(--hm-cream);
+  font-family: var(--body-font);
+}
+
+/* ---------- Shared ---------- */
+.hm-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 112px 24px;
+}
+.hm-head {
+  max-width: 700px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+.hm-h2 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-weight: 400;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--hm-cream);
+  text-wrap: balance;
+}
+.hm-sub {
+  margin: 14px auto 0;
+}
+
+/* Lighter-navy band with gold hairlines at its edges and a faint gold grid at the top */
+.hm-band {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--hm-line);
+  border-bottom: 1px solid var(--hm-line);
+  background: var(--hm-panel);
+}
+/* ---------- Hero (markup in ui/Header.jsx) ----------
+   Full-width video with centered headline and description. */
+/* CSS-only entrance (no JavaScript needed): each item rises in after the one before (--d) */
+@keyframes zt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.zt-rise {
+  animation: zt-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.2s + var(--d, 0) * 0.12s);
+}
+
+.zt-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #021732;
+}
+.zt-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.zt-hero__media--parallax {
+  inset: -10% 0 auto;
+  height: 120%;
+}
+.zt-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.zt-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 23, 50, 0.55) 0%,
+    rgba(2, 23, 50, 0.14) 28%,
+    rgba(2, 23, 50, 0.14) 62%,
+    rgba(2, 23, 50, 0.45) 100%
+  );
+}
+/* ===== Hero text: replaces .zt-hero__inner, __label, __rule, __title, __sub,
+   __promise, __cta and their (max-width: 767px) rules in Home.css.
+   Keep .zt-hero, .zt-hero__media, .zt-hero__video and .zt-hero__shade as they are. ===== */
+
+/* Center the hero copy in the viewport without reserving space for the removed cards. */
+.zt-hero__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 100px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.8vh, 18px);
+  text-align: center;
+  min-height: 100%;
+}
+
+.zt-hero__title {
+  margin: 0;
+  font-family: var(--display-font);
+  font-weight: 400;
+  font-size: clamp(36px, min(5vw, 8vh), 72px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(2, 23, 50, 0.5);
+  text-wrap: balance;
+}
+
+.zt-hero__sub {
+  max-width: 34em;
+  margin: 0;
+  font-family: var(--body-font);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(2, 23, 50, 0.55);
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  .zt-hero__inner {
+    padding: 88px 20px 56px;
+  }
+  .zt-hero__title {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+}
+
+/* ---------- 2. Explore Travel Experiences: six photo tiles ---------- */
+.hm-explore {
+  padding-top: 96px;
+}
+/* ---------- 3. Popular trips: lighter-navy band, cards in a sideways row ---------- */
+.hm-popular {
+  position: relative;
+}
+.hm-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 11px 22px;
+  border: 1px solid rgba(212, 165, 116, 0.45);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hm-gold);
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.hm-textlink svg {
+  transition: transform 0.3s ease;
+}
+.hm-textlink:hover {
+  border-color: var(--hm-gold);
+  background: var(--hm-gold);
+  color: var(--hm-navy);
+}
+.hm-textlink:hover svg {
+  transform: translateX(4px);
+}
+.hm-textlink:focus-visible {
+  outline: 2px solid var(--hm-gold);
+  outline-offset: 4px;
+}
+
+.hm-note {
+  max-width: 760px;
+  margin: 40px auto 0;
+  font-style: italic;
+  font-size: var(--desc-small);
+  line-height: 1.6;
+  text-align: left;
+  color: rgba(247, 241, 232, 0.7);
+}
+.hm-note a {
+  color: var(--hm-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .hm-section {
+    padding: 76px 16px;
+  }
+  .hm-explore {
+    padding-top: 64px;
+  }
+  .hm-head {
+    margin-bottom: 36px;
+  }
+}

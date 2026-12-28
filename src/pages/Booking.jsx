@@ -1,575 +1,995 @@
-import React, { useState, useEffect } from "react";
-import { motion as Motion, AnimatePresence } from "framer-motion";
-import {
-    Calendar,
-    Users,
-    Check,
-    ChevronRight,
-    ChevronLeft,
-    Send,
-    User,
-    Mail,
-    Phone,
-    Globe,
-    MessageSquare,
-    ClipboardList
-} from "lucide-react";
-import { useLocation } from "react-router-dom";
-import { toast } from "react-hot-toast";
+import React, {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { Link, useLocation } from "react-router-dom";
+import { AlertCircle, Check, Minus, Plus } from "lucide-react";
+import AnimatedButton from "../components/ui/AnimatedButton";
+import TermsModal from "../components/TermsModal";
+import DatePicker from "../components/booking/DatePicker";
+import { COUNTRIES } from "../utilities/countries";
+import { TOURS } from "../utilities/tours";
+import { ALL_GROUP_EXPERIENCES } from "../utilities/groupTrips";
 import { trackBookingSubmit } from "../utilities/analytics";
+import "../components/booking/Booking.css";
 
-const ALL_COUNTRIES = [
-    "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
-    "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi",
-    "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Congo-Brazzaville)", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia (Czech Republic)",
-    "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
-    "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia",
-    "Fiji", "Finland", "France",
-    "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana",
-    "Haiti", "Holy See", "Honduras", "Hungary",
-    "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Ivory Coast",
-    "Jamaica", "Japan", "Jordan",
-    "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan",
-    "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg",
-    "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar (formerly Burma)",
-    "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway",
-    "Oman",
-    "Pakistan", "Palau", "Palestine State", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal",
-    "Qatar",
-    "Romania", "Russia", "Rwanda",
-    "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria",
-    "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu",
-    "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States of America", "Uruguay", "Uzbekistan",
-    "Vanuatu", "Venezuela", "Vietnam",
-    "Yemen",
-    "Zambia", "Zimbabwe"
+/*
+  Book Now (/booking): the live site's three-step form (Guest → Trip → Finish) on one navy card.
+  Posts to the same Formspree form as the live site, keeping its field names (title, name, email,
+  phone, nationality, activities, arrivalDate, departureDate, adults, similarExperience,
+  experienceDetails, specialRequests, preferredContact) and adding trip, children and budget.
+  A trip chosen elsewhere on the site (state.packageName) is preselected.
+*/
+
+const FORM_ENDPOINT = "https://formspree.io/f/xbdzkrwn";
+// The site's button sizing (as on the other pages); colours come from AnimatedButton.
+const BTN = "gap-2 rounded-lg px-8 py-3.5 text-[15px] font-bold tracking-wide";
+// The form's sans face (Inter, the site's --sans-font), loaded on this page only.
+const FONT_HREF =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap";
+const SEND_TIMEOUT_MS = 20000;
+
+const STEPS = [
+  { label: "Guest Information" },
+  { label: "Trip Details" },
+  { label: "Finish" },
 ];
+const LAST = STEPS.length - 1;
 
-import PageHero from "../components/PageHero";
+const TITLES = ["Mr", "Mrs", "Miss", "Ms", "Other"];
+const CONTACTS = ["Email", "Phone", "WhatsApp"];
+const OTHER = "Other";
+const INTERESTS = [
+  "Gorilla Trekking",
+  "Chimpanzee Tracking",
+  "Safari",
+  "Hiking",
+  "City Tours",
+  "Culture",
+  "Honeymoon",
+  OTHER,
+];
+const BUDGETS = [
+  "Under $1,000 per person",
+  "$1,000 – $2,500 per person",
+  "$2,500 – $5,000 per person",
+  "Over $5,000 per person",
+  "Not sure yet",
+];
+const TRIP_GROUPS = [
+  { label: "Tours", options: TOURS.map((t) => t.title) },
+  { label: "Group trips", options: ALL_GROUP_EXPERIENCES.map((e) => e.title) },
+  { label: "Honeymoon & Family", options: ["Honeymoon", "Family trip"] },
+];
+const ALL_TRIPS = new Set(TRIP_GROUPS.flatMap((g) => g.options));
 
-const Booking = () => {
-    const location = useLocation();
-    const [step, setStep] = useState(1);
-    const [showCountryList, setShowCountryList] = useState(false);
-    const [countrySearch, setCountrySearch] = useState("");
-    const [formData, setFormData] = useState({
-        title: "Mr",
-        name: "",
-        email: "",
-        phone: "",
-        nationality: "",
-        activities: "",
-        arrivalDate: "",
-        departureDate: "",
-        adults: 2,
-        similarExperience: "No",
-        experienceDetails: "",
-        specialRequests: "",
-        preferredContact: "Email"
-    });
+// Today and the latest bookable date, filled in by the browser (prerendered HTML has neither).
+const iso = (d) => d.toISOString().slice(0, 10);
+const todayIso = () => iso(new Date());
+const noSubscribe = () => () => {};
+const addYears = (value, n) => {
+  const [y, m, d] = value.split("-");
+  return `${Number(y) + n}-${m}-${d}`;
+};
+// "2027-03-10" → "10 March 2027"
+const nice = (value) => {
+  if (!value) return "";
+  const [y, m, d] = value.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+};
+const nightsBetween = (a, b) =>
+  a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 86400000) : 0;
+const plural = (n, one, many) => `${n} ${Number(n) === 1 ? one : many}`;
 
-    useEffect(() => {
-        if (location.state?.packageName) {
-            setFormData(prev => ({
-                ...prev,
-                activities: location.state.packageName
-            }));
-        }
-    }, [location]);
+const NAME_RE = /^[\p{L}\p{M}]+(?:[ '’.-]+[\p{L}\p{M}]+)*\.?$/u;
+const EMAIL_RE =
+  /^[A-Za-z0-9._%+-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+const PHONE_RE = /^\+?[\d\s().-]+$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-    const totalSteps = 3;
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
-    };
-
-    const validateStep = () => {
-        if (step === 1) {
-            const { name, email, phone, nationality } = formData;
-            if (!name || !email || !phone || !nationality) {
-                toast.error("Please fill in all guest details before continuing.");
-                return false;
-            }
-            // Block simple "fake" email format
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                toast.error("Please enter a valid, real email address.");
-                return false;
-            }
-        } else if (step === 2) {
-            const { activities, arrivalDate, departureDate } = formData;
-            if (!activities || !arrivalDate || !departureDate) {
-                toast.error("Please select your activities and dates.");
-                return false;
-            }
-
-            // Check if departure is after arrival
-            if (new Date(departureDate) < new Date(arrivalDate)) {
-                toast.error("Departure date cannot be before arrival date.");
-                return false;
-            }
-        }
-        return true;
-    };
-
-    const nextStep = () => {
-        if (validateStep()) {
-            setStep((prev) => Math.min(prev + 1, totalSteps));
-        }
-    };
-
-    const prevStep = () => setStep((prev) => Math.max(prev - 1, 1));
-
-    const [isSubmitting, setIsSubmitting] = useState(false);
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-
-        const loadingToast = toast.loading('Preparing your journey request...');
-
-        try {
-            const response = await fetch('https://formspree.io/f/xbdzkrwn', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(formData),
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Something went wrong');
-            }
-
-            toast.dismiss(loadingToast);
-            trackBookingSubmit({
-                packageType: formData.activities,
-                dates: `${formData.arrivalDate || ''} to ${formData.departureDate || ''}`
-            });
-
-            // Premium personalized toast
-            toast.success(() => (
-                <div className="flex flex-col gap-1 py-1">
-                    <div className="flex items-center gap-2">
-                        <span className="text-[#D4A574] font-bold text-sm tracking-wide">Submission Successful</span>
-                    </div>
-                    <p className="text-white/80 text-xs font-light leading-relaxed">
-                        Thank you, <span className="text-[#D4A574] font-medium">{formData.name}</span>! <br />
-                        Your journey request has been sent to our inbox.
-                    </p>
-                </div>
-            ), {
-                duration: 6000,
-                icon: '✨',
-            });
-
-            // Delay redirect to allow user to see the message
-            setTimeout(() => {
-                window.location.href = "/";
-            }, 3000);
-
-        } catch (error) {
-            toast.dismiss(loadingToast);
-            toast.error(error.message || 'Payment/Submission failed. Please check your connection.', {
-                duration: 6000,
-                style: {
-                    background: '#2a1a1a',
-                    color: '#ff8a8a',
-                    border: '1px solid #ff4b4b'
-                }
-            });
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
-    const slideVariants = {
-        enter: (direction) => ({ x: direction > 0 ? 30 : -30, opacity: 0 }),
-        center: { zIndex: 1, x: 0, opacity: 1 },
-        exit: (direction) => ({ zIndex: 0, x: direction < 0 ? 30 : -30, opacity: 0 })
-    };
-
-    return (
-        <div className="min-h-screen bg-[#021732] text-white pb-24 relative overflow-hidden">
-            {/* Cinematic Background Elements */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                <Motion.div
-                    animate={{
-                        scale: [1, 1.1, 1],
-                        opacity: [0.3, 0.5, 0.3],
-                    }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -top-[10%] -left-[10%] w-[50%] aspect-square bg-[#D4A574]/10 rounded-full blur-[140px]"
-                />
-                <Motion.div
-                    animate={{
-                        scale: [1.1, 1, 1.1],
-                        opacity: [0.2, 0.4, 0.2],
-                    }}
-                    transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -bottom-[10%] -right-[10%] w-[50%] aspect-square bg-[#C4A57B]/5 rounded-full blur-[140px]"
-                />
-
-                {/* Topographic Pattern Overlay (Subtle) */}
-                <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-                    style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10c20 0 20 20 40 20s20-20 40-20 20 20 40 20 20-20 40-20' stroke='%234ade80' fill='none' fill-rule='evenodd' opacity='0.5'/%3E%3C/svg%3E")` }} />
-            </div>
-
-            <PageHero 
-                title="Book Your Journey" 
-                subtitle="Begin Your Journey" 
-                description="Tell us about your dream trip, and we'll craft a personalized itinerary just for you." 
-            />
-
-            <div className="container mx-auto px-4 relative z-10 pt-8 md:pt-12">
-                {/* Progress Bar - Elegant "Route" Design */}
-                <div className="max-w-2xl mx-auto mb-10 md:mb-16 px-2 md:px-6">
-                    <div className="flex items-center justify-between relative">
-                        {/* Background Path */}
-                        <div className="absolute left-0 top-[18px] w-full h-[2px] bg-white/5" />
-
-                        {/* Active Path Glow */}
-                        <Motion.div
-                            className="absolute left-0 top-[18px] h-[2px] bg-gradient-to-r from-[#D4A574] to-[#C4A57B] z-10"
-                            initial={{ width: "0%" }}
-                            animate={{ width: `${((step - 1) / (totalSteps - 1)) * 100}%` }}
-                            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                            style={{ boxShadow: "0 0 15px rgba(74, 222, 128, 0.3)" }}
-                        />
-
-                        {[1, 2, 3].map((s) => (
-                            <div key={s} className="flex flex-col items-center gap-5 relative z-20">
-                                <Motion.div
-                                    animate={{
-                                        scale: step === s ? 1.2 : 1,
-                                        backgroundColor: step >= s ? "#D4A574" : "rgba(255,255,255,0.05)",
-                                        borderColor: step >= s ? "rgba(74, 222, 128, 0.5)" : "rgba(255,255,255,0.1)"
-                                    }}
-                                    className={`w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center border transition-all duration-500 ${step >= s ? "text-[#021732]" : "text-white/20"
-                                        }`}
-                                    style={{
-                                        boxShadow: step === s ? "0 0 25px rgba(74, 222, 128, 0.4)" : "none"
-                                    }}
-                                >
-                                    {step > s ? (
-                                        <Check size={14} strokeWidth={3} />
-                                    ) : (
-                                        <span className="text-[11px] md:text-[12px] font-bold">{s}</span>
-                                    )}
-                                </Motion.div>
-
-                                <div className="flex flex-col items-center">
-                                    <span className={`text-[9px] font-bold uppercase tracking-[0.4em] transition-colors duration-500 ${step >= s ? "text-[#D4A574]" : "text-white/20"
-                                        }`}>
-                                        {s === 1 ? "Guest" : s === 2 ? "Trip" : "Finish"}
-                                    </span>
-                                    {step === s && (
-                                        <Motion.div
-                                            layoutId="activeIndicator"
-                                            className="w-1 h-1 bg-[#D4A574] rounded-full mt-2 shadow-[0_0_8px_#D4A574]"
-                                        />
-                                    )}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-
-                {/* Form Card */}
-                <Motion.div
-                    layout
-                    className="max-w-2xl mx-auto bg-[#031d3d]/40 backdrop-blur-3xl border border-white/5 rounded-[1.5rem] sm:rounded-[2rem] md:rounded-[2.5rem] p-4 sm:p-8 md:p-12 shadow-2xl relative overflow-hidden"
-                >
-                    {/* Decorative Ambient Glow */}
-                    <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#D4A574]/5 rounded-full blur-[80px]" />
-
-                    <form onSubmit={handleSubmit}>
-                        {/* Invisible Honeypot for Bot Spam Prevention */}
-                        <input
-                            type="text"
-                            name="_gotcha"
-                            tabIndex={-1}
-                            autoComplete="off"
-                            style={{ display: "none" }}
-                            aria-hidden="true"
-                        />
-
-                        <AnimatePresence mode="wait" custom={step}>
-                            {/* Step 1: Guest Information */}
-                            {step === 1 && (
-                                <Motion.div key={1} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.5 }} className="space-y-6 sm:space-y-8">
-                                    <div className="flex items-center gap-3 md:gap-4 pb-5 border-b border-white/5">
-                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#D4A574]/10 flex items-center justify-center text-[#D4A574] border border-[#D4A574]/20">
-                                            <User size={18} />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-lg md:text-xl font-light">Guest Information</h3>
-                                            <p className="text-[8px] md:text-[9px] text-[#D4A574]/60 uppercase tracking-[0.25em] font-bold mt-1">Primary Traveler Details</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                                        <div className="space-y-2">
-                                            <label htmlFor="booking-title" className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Title *</label>
-                                            <div className="relative group">
-                                                <select id="booking-title" name="title" value={formData.title} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none appearance-none transition-all hover:bg-white/[0.07]">
-                                                    <option value="Mr" className="bg-[#021732]">Mr</option>
-                                                    <option value="Mrs" className="bg-[#021732]">Mrs</option>
-                                                    <option value="Miss" className="bg-[#021732]">Miss</option>
-                                                    <option value="Ms" className="bg-[#021732]">Ms</option>
-                                                    <option value="Other" className="bg-[#021732]">Other</option>
-                                                </select>
-                                                <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none group-hover:text-white/40 transition-colors" />
-                                            </div>
-                                        </div>
-
-                                        <div className="space-y-2">
-                                            <label htmlFor="booking-name" className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Full Name *</label>
-                                            <input id="booking-name" required type="text" name="name" value={formData.name} onChange={handleChange} maxLength={100} aria-required="true" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] placeholder:text-white/20" placeholder="Identity" />
-                                        </div>
-
-                                        <div className="space-y-2">
-                                            <label htmlFor="booking-email" className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Email *</label>
-                                            <input id="booking-email" required type="email" name="email" value={formData.email} onChange={handleChange} maxLength={120} aria-required="true" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] placeholder:text-white/20" placeholder="Connection" />
-                                        </div>
-
-                                        <div className="space-y-2">
-                                            <label htmlFor="booking-phone" className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Phone / WhatsApp *</label>
-                                            <input id="booking-phone" required type="tel" name="phone" value={formData.phone} onChange={handleChange} maxLength={30} aria-required="true" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] placeholder:text-white/20" placeholder="+250 783 482 368" />
-                                        </div>
-
-                                        <div className="space-y-2 md:col-span-2 relative">
-                                            <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Nationality *</label>
-                                            <div className="relative group">
-                                                <div
-                                                    onClick={() => setShowCountryList(!showCountryList)}
-                                                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-10 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 hover:bg-white/[0.07] transition-all cursor-pointer flex items-center justify-between"
-                                                >
-                                                    <Globe size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 group-hover:text-white/40 transition-colors z-10" />
-                                                    <span className={formData.nationality ? "text-white/80" : "text-white/30"}>
-                                                        {formData.nationality || "Select your country"}
-                                                    </span>
-                                                    <ChevronDown size={14} className={`text-white/20 transition-transform duration-300 ${showCountryList ? "rotate-180" : ""}`} />
-                                                </div>
-
-                                                <AnimatePresence>
-                                                    {showCountryList && (
-                                                        <Motion.div
-                                                            initial={{ opacity: 0, scaleY: 0.9, originY: 0 }}
-                                                            animate={{ opacity: 1, scaleY: 1 }}
-                                                            exit={{ opacity: 0, scaleY: 0.9 }}
-                                                            className="absolute left-0 right-0 top-full mt-2 z-[100] bg-[#031d3d] border border-white/10 rounded-xl shadow-2xl overflow-hidden backdrop-blur-3xl"
-                                                            style={{ maxHeight: "300px" }}
-                                                        >
-                                                            {/* Search Bar */}
-                                                            <div className="p-3 border-b border-white/5 bg-white/[0.02]">
-                                                                <input
-                                                                    type="text"
-                                                                    placeholder="Search country..."
-                                                                    value={countrySearch}
-                                                                    onChange={(e) => setCountrySearch(e.target.value)}
-                                                                    className="w-full bg-white/5 border border-white/5 rounded-lg px-3 py-2 text-[11px] outline-none focus:border-[#D4A574]/30"
-                                                                    onClick={(e) => e.stopPropagation()}
-                                                                />
-                                                            </div>
-
-                                                            {/* Country List */}
-                                                            <div className="overflow-y-auto max-h-[220px] custom-scrollbar">
-                                                                {ALL_COUNTRIES
-                                                                    .filter(c => c.toLowerCase().includes(countrySearch.toLowerCase()))
-                                                                    .map((country) => (
-                                                                        <div
-                                                                            key={country}
-                                                                            onClick={() => {
-                                                                                setFormData(prev => ({ ...prev, nationality: country }));
-                                                                                setShowCountryList(false);
-                                                                                setCountrySearch("");
-                                                                            }}
-                                                                            className="px-4 py-2.5 text-[11px] text-white/60 hover:text-white hover:bg-white/5 cursor-pointer transition-all border-b border-white/[0.02] last:border-0"
-                                                                        >
-                                                                            {country}
-                                                                        </div>
-                                                                    ))}
-                                                                {ALL_COUNTRIES.filter(c => c.toLowerCase().includes(countrySearch.toLowerCase())).length === 0 && (
-                                                                    <div className="px-4 py-8 text-center text-white/20 text-[10px] italic">
-                                                                        No countries found matching your search
-                                                                    </div>
-                                                                )}
-                                                            </div>
-                                                        </Motion.div>
-                                                    )}
-                                                </AnimatePresence>
-                                            </div>
-
-                                            {/* Click outside to close (Invisible layer) */}
-                                            {showCountryList && (
-                                                <div
-                                                    className="fixed inset-0 z-[90]"
-                                                    onClick={() => setShowCountryList(false)}
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </Motion.div>
-                            )}
-
-                            {/* Step 2: Adventure Details */}
-                            {step === 2 && (
-                                <Motion.div key={2} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.5 }} className="space-y-10">
-                                    <div className="flex items-center gap-3 md:gap-4 pb-6 border-b border-white/5">
-                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#D4A574]/10 flex items-center justify-center text-[#D4A574] border border-[#D4A574]/20">
-                                            <Calendar size={18} />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-lg md:text-xl font-light">Adventure Details</h3>
-                                            <p className="text-[8px] md:text-[9px] text-[#D4A574]/40 uppercase tracking-[0.3em] font-bold mt-1">Journey Preferences</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-6">
-                                        <div className="space-y-2">
-                                            <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Activities You're Interested In *</label>
-                                            <textarea required name="activities" value={formData.activities} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-base md:text-sm focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] min-h-[90px] resize-none placeholder:text-white/20 leading-relaxed" placeholder="e.g. Gorilla Trekking, Safari, City Tours..." />
-                                        </div>
-
-                                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                                            <div className="space-y-2">
-                                                <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Arrival Date *</label>
-                                                <input required type="date" name="arrivalDate" value={formData.arrivalDate} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] text-white/80" />
-                                            </div>
-                                            <div className="space-y-2">
-                                                <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Departure Date *</label>
-                                                <input required type="date" name="departureDate" value={formData.departureDate} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] text-white/80" />
-                                            </div>
-                                        </div>
-
-                                        <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                                            <div className="space-y-2">
-                                                <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Number of Adults *</label>
-                                                <div className="relative group">
-                                                    <Users size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 group-hover:text-white/40 transition-colors" />
-                                                    <input required type="number" name="adults" min="1" value={formData.adults} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07]" />
-                                                </div>
-                                            </div>
-
-                                            <div className="space-y-2">
-                                                <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Prior Similar Travels?</label>
-                                                <div className="relative group">
-                                                    <select name="similarExperience" value={formData.similarExperience} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none appearance-none transition-all hover:bg-white/[0.07]">
-                                                        <option value="No" className="bg-[#021732]">No</option>
-                                                        <option value="Yes" className="bg-[#021732]">Yes</option>
-                                                    </select>
-                                                    <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none group-hover:text-white/40 transition-colors" />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {formData.similarExperience === "Yes" && (
-                                            <Motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="space-y-2 pt-2">
-                                                <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Short Experience Details</label>
-                                                <input type="text" name="experienceDetails" value={formData.experienceDetails} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] placeholder:text-white/20" placeholder="e.g. Previous Safaris in Kenya..." />
-                                            </Motion.div>
-                                        )}
-                                    </div>
-                                </Motion.div>
-                            )}
-
-                            {/* Step 3: Special Requests & Review */}
-                            {step === 3 && (
-                                <Motion.div key={3} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.5 }} className="space-y-6 sm:space-y-8">
-                                    <div className="flex items-center gap-3 md:gap-4 pb-5 border-b border-white/5">
-                                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-[#D4A574]/10 flex items-center justify-center text-[#D4A574] border border-[#D4A574]/20">
-                                            <ClipboardList size={18} />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-lg md:text-xl font-light">Final Details</h3>
-                                            <p className="text-[8px] md:text-[9px] text-[#D4A574]/60 uppercase tracking-[0.25em] font-bold mt-1">Review & Preferences</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-6">
-                                        <div className="space-y-2">
-                                            <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Preferred Contact Method *</label>
-                                            <div className="relative group">
-                                                <MessageSquare size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 group-hover:text-white/40 transition-colors" />
-                                                <select name="preferredContact" value={formData.preferredContact} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-4 py-3 text-base md:text-sm min-h-[44px] focus:border-[#D4A574]/50 outline-none appearance-none transition-all hover:bg-white/[0.07]">
-                                                    <option value="Email" className="bg-[#021732]">Email</option>
-                                                    <option value="Phone" className="bg-[#021732]">Phone</option>
-                                                    <option value="WhatsApp" className="bg-[#021732]">WhatsApp</option>
-                                                </select>
-                                                <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 pointer-events-none group-hover:text-white/40 transition-colors" />
-                                            </div>
-                                        </div>
-
-                                        <div className="space-y-2">
-                                            <label className="text-[9px] font-bold uppercase text-white/50 tracking-[0.2em] ml-1">Special Requests (Optional)</label>
-                                            <textarea name="specialRequests" value={formData.specialRequests} onChange={handleChange} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-base md:text-sm focus:border-[#D4A574]/50 outline-none transition-all hover:bg-white/[0.07] min-h-[90px] resize-none placeholder:text-white/20 leading-relaxed" placeholder="Dietary needs, preferences, or questions..." />
-                                        </div>
-
-                                        <div className="p-4 sm:p-6 bg-[#D4A574]/5 rounded-[1.25rem] sm:rounded-[1.5rem] border border-[#D4A574]/10">
-                                            <h4 className="text-[8px] font-bold text-[#D4A574] uppercase tracking-[0.3em] mb-3">Journey Summary</h4>
-                                            <div className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-3 text-[10px] tracking-wide">
-                                                <div>
-                                                    <div className="text-white/30 uppercase text-[7px] font-bold tracking-widest mb-0.5">Lead Guest</div>
-                                                    <div className="text-white/80 font-medium">{formData.title} {formData.name || '---'}</div>
-                                                </div>
-                                                <div>
-                                                    <div className="text-white/30 uppercase text-[7px] font-bold tracking-widest mb-0.5">Group Size</div>
-                                                    <div className="text-white/80 font-medium">{formData.adults} Adults</div>
-                                                </div>
-                                                <div className="col-span-2">
-                                                    <div className="text-white/30 uppercase text-[7px] font-bold tracking-widest mb-0.5">Selected Experiences</div>
-                                                    <div className="text-white/80 font-medium line-clamp-1">{formData.activities || 'Custom Adventure'}</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </Motion.div>
-                            )}
-                        </AnimatePresence>
-
-                        <div className="flex justify-between items-center gap-3 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/5">
-                            {step > 1 ? (
-                                <button
-                                    type="button"
-                                    onClick={prevStep}
-                                    className="text-white/50 hover:text-white transition-all uppercase text-[9px] sm:text-[10px] font-bold tracking-[0.2em] sm:tracking-[0.3em] flex items-center gap-1.5 sm:gap-3 group shrink-0 min-h-[44px] px-2"
-                                >
-                                    <ChevronLeft size={16} className="transition-transform group-hover:-translate-x-1.5" />
-                                    Back
-                                </button>
-                            ) : <div />}
-
-                            <div className="relative group shrink-0">
-                                <button
-                                    type={step === totalSteps ? "submit" : "button"}
-                                    onClick={step === totalSteps ? null : nextStep}
-                                    disabled={isSubmitting && step === totalSteps}
-                                    className={`relative flex items-center gap-2 sm:gap-4 md:gap-6 px-5 sm:px-8 md:px-10 py-3 sm:py-3.5 md:py-4 rounded-full bg-gradient-to-r from-[#D4A574] to-[#C4A57B] text-[#021732] text-[9px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase overflow-hidden shadow-xl transition-all duration-500 hover:scale-105 active:scale-95 min-h-[44px] ${(isSubmitting && step === totalSteps) ? 'opacity-70 cursor-not-allowed' : ''}`}
-                                >
-                                    <span className="relative z-10 flex items-center gap-2">
-                                        {step === totalSteps ? (isSubmitting ? "Processing..." : "Submit Request") : "Continue"}
-                                        {step === totalSteps ? <Send size={14} strokeWidth={2.5} className={(isSubmitting && step === totalSteps) ? 'animate-pulse' : ''} /> : <ChevronRight size={14} strokeWidth={2.5} className="group-hover:translate-x-1 transition-transform duration-300" />}
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </Motion.div>
-            </div>
-        </div>
-    );
+const EMPTY = {
+  title: "",
+  name: "",
+  email: "",
+  phone: "",
+  nationality: "",
+  trip: "",
+  interests: [],
+  otherActivity: "",
+  arrivalDate: "",
+  departureDate: "",
+  adults: "2",
+  children: "0",
+  budget: "",
+  similarExperience: "No",
+  experienceDetails: "",
+  specialRequests: "",
+  preferredContact: "Email",
 };
 
-const ChevronDown = ({ size, className }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-        <polyline points="6 9 12 15 18 9" />
-    </svg>
-);
+// Each step's errors, in the order its fields appear (the first one gets focus).
+function validateStep(step, v, today) {
+  const e = {};
+  if (step === 0) {
+    if (!v.title) e.title = "Please select a title.";
+    const name = v.name.trim();
+    if (!name) e.name = "Please enter your full name.";
+    else if (name.length < 2 || !NAME_RE.test(name))
+      e.name =
+        "Please use letters only (spaces, hyphens and apostrophes are fine).";
+    const email = v.email.trim();
+    if (!email) e.email = "Please enter your email address.";
+    else if (!EMAIL_RE.test(email) || email.includes(".."))
+      e.email = "Please enter a valid email address, e.g. name@example.com.";
+    const phone = v.phone.trim();
+    const digits = phone.replace(/\D/g, "");
+    if (!phone) e.phone = "Please enter your phone or WhatsApp number.";
+    else if (!PHONE_RE.test(phone) || digits.length < 7 || digits.length > 15)
+      e.phone = "Please enter a valid number, e.g. +250 783 482 368.";
+    if (!v.nationality) e.nationality = "Please select your nationality.";
+  }
+  if (step === 1) {
+    if (!v.interests.length)
+      e.interests = "Please select at least one interest.";
+    else if (v.interests.includes(OTHER) && !v.otherActivity.trim())
+      e.otherActivity = "Please tell us which activity you have in mind.";
+    const latest = today && addYears(today, 3);
+    if (!v.arrivalDate) e.arrivalDate = "Please choose your arrival date.";
+    else if (!DATE_RE.test(v.arrivalDate))
+      e.arrivalDate = "Please choose a valid date.";
+    else if (today && v.arrivalDate < today)
+      e.arrivalDate = "Arrival date cannot be in the past.";
+    else if (latest && v.arrivalDate > latest)
+      e.arrivalDate = "Please choose a date within the next 3 years.";
+    if (!v.departureDate)
+      e.departureDate = "Please choose your departure date.";
+    else if (!DATE_RE.test(v.departureDate))
+      e.departureDate = "Please choose a valid date.";
+    else if (v.arrivalDate && v.departureDate < v.arrivalDate)
+      e.departureDate = "Departure date cannot be before arrival date.";
+    else if (v.arrivalDate && v.departureDate > addYears(v.arrivalDate, 1))
+      e.departureDate = "Please choose a departure within a year of arrival.";
+    const adults = Number(v.adults);
+    if (v.adults === "" || !Number.isInteger(adults) || adults < 1)
+      e.adults = "Please enter at least 1 adult.";
+    else if (adults > 50)
+      e.adults = "For more than 50 adults, please contact us.";
+    const children = Number(v.children || 0);
+    if (children > 20)
+      e.children = "For more than 20 children, please contact us.";
+  }
+  return e;
+}
 
-export default Booking;
+export default function Booking() {
+  const location = useLocation();
+  const picked = location.state?.packageName;
+  const today = useSyncExternalStore(noSubscribe, todayIso, () => undefined);
+  const latest = today && addYears(today, 3);
+  const [values, setValues] = useState(() => ({
+    ...EMPTY,
+    trip: picked ?? "",
+  }));
+  const [step, setStep] = useState(0);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [termsAgreed, setTermsAgreed] = useState(false);
+  const formRef = useRef(null);
+  const cardRef = useRef(null);
+  const headingRef = useRef(null);
+  const alertRef = useRef(null);
+  const honeypot = useRef(null);
+  const sending = useRef(false);
+  const moved = useRef(false);
+  const id = useId();
+  const sent = status === "sent";
+
+  useEffect(() => {
+    if (document.querySelector(`link[href="${FONT_HREF}"]`)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = FONT_HREF;
+    document.head.appendChild(link);
+  }, []);
+  // A trip chosen on another page after this one was already open
+  useEffect(() => {
+    if (picked)
+      setValues((v) => (v.trip === picked ? v : { ...v, trip: picked }));
+  }, [picked]);
+  useEffect(() => {
+    if (status === "error") alertRef.current?.focus();
+  }, [status]);
+  // After Continue / Back / sending: bring the card into view and focus the new heading.
+  useEffect(() => {
+    if (!moved.current) return;
+    const card = cardRef.current;
+    if (card && card.getBoundingClientRect().top < 0)
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    headingRef.current?.focus({ preventScroll: true });
+  }, [step, sent]);
+
+  const tripGroups = useMemo(
+    () =>
+      values.trip && !ALL_TRIPS.has(values.trip)
+        ? [{ label: "Your choice", options: [values.trip] }, ...TRIP_GROUPS]
+        : TRIP_GROUPS,
+    [values.trip],
+  );
+
+  const set = (name, value) => {
+    setValues((v) => ({ ...v, [name]: value }));
+    setErrors((prev) => (prev[name] ? { ...prev, [name]: undefined } : prev));
+    if (status === "error") setStatus("idle");
+  };
+  const onChange = (e) => set(e.target.name, e.target.value);
+  const field = (name) => ({
+    id: `${id}-${name}`,
+    name,
+    value: values[name],
+    onChange,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${id}-${name}-err` : undefined,
+  });
+  const toggleInterest = (name) =>
+    set(
+      "interests",
+      values.interests.includes(name)
+        ? values.interests.filter((i) => i !== name)
+        : [...values.interests, name],
+    );
+
+  const goTo = (n) => {
+    moved.current = true;
+    setErrors({});
+    setStep(n);
+  };
+  const showErrors = (found) => {
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    requestAnimationFrame(() =>
+      formRef.current?.querySelector(`[name="${first}"]`)?.focus(),
+    );
+  };
+  const next = () => {
+    const found = validateStep(step, values, today);
+    if (Object.keys(found).length) return showErrors(found);
+    goTo(Math.min(step + 1, LAST));
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    // Enter in an earlier step means "Continue", never "send".
+    if (step < LAST) return next();
+    if (sending.current) return;
+    for (const s of [0, 1]) {
+      const found = validateStep(s, values, today);
+      if (Object.keys(found).length) {
+        goTo(s);
+        return showErrors(found);
+      }
+    }
+    sending.current = true;
+    setStatus("sending");
+    const v = values;
+    const activities = [
+      ...v.interests.filter((i) => i !== OTHER),
+      ...(v.interests.includes(OTHER) ? [v.otherActivity.trim()] : []),
+    ].join(", ");
+    const timer = new AbortController();
+    const timeout = setTimeout(() => timer.abort(), SEND_TIMEOUT_MS);
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        signal: timer.signal,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `Booking request from ${v.title} ${v.name.trim()}`,
+          title: v.title,
+          name: v.name.trim(),
+          email: v.email.trim(),
+          phone: v.phone.trim(),
+          nationality: v.nationality,
+          trip: v.trip || "Not sure yet",
+          activities,
+          arrivalDate: v.arrivalDate,
+          departureDate: v.departureDate,
+          adults: Number(v.adults),
+          children: Number(v.children || 0),
+          budget: v.budget || "Not given",
+          similarExperience: v.similarExperience,
+          experienceDetails:
+            v.similarExperience === "Yes" ? v.experienceDetails.trim() : "",
+          specialRequests: v.specialRequests.trim(),
+          preferredContact: v.preferredContact,
+          _gotcha: honeypot.current?.value || "",
+        }),
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      trackBookingSubmit({
+        packageType: v.trip || activities,
+        dates: `${v.arrivalDate} to ${v.departureDate}`,
+      });
+      moved.current = true;
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    } finally {
+      clearTimeout(timeout);
+      sending.current = false;
+    }
+  };
+
+  const current = STEPS[step];
+
+  return (
+    <section className="bk-page" aria-labelledby={`${id}-heading`}>
+      <div className="bk-container">
+        <h1 id={`${id}-heading`} className="bk-title">
+          Book Your Journey
+        </h1>
+
+        <Progress step={sent ? STEPS.length : step} />
+
+        <div className="bk-panel" ref={cardRef}>
+          {sent ? (
+            <div className="bk-sent" role="status">
+              <span className="bk-sent__icon" aria-hidden="true">
+                <Check size={26} strokeWidth={2.5} />
+              </span>
+              <h2 ref={headingRef} tabIndex={-1}>
+                Thank you, {values.name.trim().split(/\s+/)[0]}!
+              </h2>
+              <p>
+                Your booking request has been sent. We’ll contact you by{" "}
+                {values.preferredContact === "WhatsApp"
+                  ? "WhatsApp"
+                  : values.preferredContact.toLowerCase()}
+                .
+              </p>
+              <AnimatedButton to="/" className={`bk-btn ${BTN}`}>
+                Back to Home
+              </AnimatedButton>
+            </div>
+          ) : (
+            <form
+              ref={formRef}
+              className="bk-form"
+              onSubmit={submit}
+              noValidate
+            >
+              <div className="bk-hp" aria-hidden="true">
+                <label htmlFor={`${id}-gotcha`}>Leave this field empty</label>
+                <input
+                  id={`${id}-gotcha`}
+                  ref={honeypot}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
+              <header className="bk-step-head">
+                <h2 ref={headingRef} tabIndex={-1}>
+                  <span className="bk-sr">
+                    Step {step + 1} of {STEPS.length}:{" "}
+                  </span>
+                  {current.label}
+                </h2>
+              </header>
+
+              <div className="bk-step" key={step}>
+                {step === 0 ? (
+                  <div className="bk-fields">
+                    <div className="bk-pair bk-pair--title">
+                      <Field
+                        id={id}
+                        name="title"
+                        label="Title"
+                        required
+                        error={errors.title}
+                      >
+                        <select
+                          {...field("title")}
+                          data-empty={!values.title || undefined}
+                          autoComplete="honorific-prefix"
+                        >
+                          <option value="" disabled hidden>
+                            Select
+                          </option>
+                          {TITLES.map((t) => (
+                            <option key={t}>{t}</option>
+                          ))}
+                        </select>
+                      </Field>
+                      <Field
+                        id={id}
+                        name="name"
+                        label="Full name"
+                        required
+                        error={errors.name}
+                      >
+                        <input
+                          {...field("name")}
+                          maxLength={100}
+                          autoComplete="name"
+                          autoCapitalize="words"
+                          spellCheck={false}
+                        />
+                      </Field>
+                    </div>
+                    <div className="bk-pair">
+                      <Field
+                        id={id}
+                        name="email"
+                        label="Email"
+                        required
+                        error={errors.email}
+                      >
+                        <input
+                          {...field("email")}
+                          type="email"
+                          maxLength={120}
+                          autoComplete="email"
+                          inputMode="email"
+                          autoCapitalize="off"
+                          spellCheck={false}
+                        />
+                      </Field>
+                      <Field
+                        id={id}
+                        name="phone"
+                        label="Phone / WhatsApp"
+                        required
+                        error={errors.phone}
+                      >
+                        <input
+                          {...field("phone")}
+                          type="tel"
+                          maxLength={30}
+                          autoComplete="tel"
+                          inputMode="tel"
+                          placeholder="+250 783 482 368"
+                        />
+                      </Field>
+                    </div>
+                    <Field
+                      id={id}
+                      name="nationality"
+                      label="Nationality"
+                      required
+                      error={errors.nationality}
+                    >
+                      <select
+                        {...field("nationality")}
+                        data-empty={!values.nationality || undefined}
+                        autoComplete="country-name"
+                      >
+                        <option value="" disabled hidden>
+                          Select your country
+                        </option>
+                        {COUNTRIES.map((c) => (
+                          <option key={c}>{c}</option>
+                        ))}
+                      </select>
+                    </Field>
+                  </div>
+                ) : null}
+
+                {step === 1 ? (
+                  <div className="bk-fields">
+                    <Field id={id} name="trip" label="Preferred trip" optional>
+                      <select {...field("trip")}>
+                        <option value="">Not sure yet</option>
+                        {tripGroups.map((g) => (
+                          <optgroup key={g.label} label={g.label}>
+                            {g.options.map((o) => (
+                              <option key={o}>{o}</option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
+                    </Field>
+
+                    <fieldset
+                      className="bk-field bk-choice"
+                      aria-describedby={
+                        errors.interests ? `${id}-interests-err` : undefined
+                      }
+                    >
+                      <legend>
+                        Interests
+                        <Req />
+                        <span className="bk-opt"> (select all that apply)</span>
+                      </legend>
+                      <div className="bk-checks">
+                        {INTERESTS.map((name) => (
+                          <label key={name} className="bk-check">
+                            <input
+                              type="checkbox"
+                              name="interests"
+                              value={name}
+                              checked={values.interests.includes(name)}
+                              onChange={() => toggleInterest(name)}
+                              aria-invalid={errors.interests ? true : undefined}
+                            />
+                            <span className="bk-check__box" aria-hidden="true">
+                              <Check size={13} strokeWidth={3} />
+                            </span>
+                            <span>{name}</span>
+                          </label>
+                        ))}
+                      </div>
+                      <ErrorText
+                        id={id}
+                        name="interests"
+                        error={errors.interests}
+                      />
+                    </fieldset>
+
+                    {values.interests.includes(OTHER) ? (
+                      <Field
+                        id={id}
+                        name="otherActivity"
+                        label="Other activity"
+                        required
+                        error={errors.otherActivity}
+                      >
+                        <input
+                          {...field("otherActivity")}
+                          maxLength={200}
+                          placeholder="e.g. Bird watching"
+                        />
+                      </Field>
+                    ) : null}
+
+                    <div className="bk-pair">
+                      <Field
+                        id={id}
+                        name="arrivalDate"
+                        label="Arrival date"
+                        required
+                        error={errors.arrivalDate}
+                      >
+                        <DatePicker
+                          id={`${id}-arrivalDate`}
+                          name="arrivalDate"
+                          label="Arrival date"
+                          value={values.arrivalDate}
+                          min={today}
+                          rangeEnd={values.departureDate}
+                          max={latest}
+                          today={today}
+                          onChange={(iso) => set("arrivalDate", iso)}
+                          invalid={!!errors.arrivalDate}
+                          describedBy={
+                            errors.arrivalDate
+                              ? `${id}-arrivalDate-err`
+                              : undefined
+                          }
+                        />
+                      </Field>
+                      <Field
+                        id={id}
+                        name="departureDate"
+                        label="Departure date"
+                        required
+                        error={errors.departureDate}
+                      >
+                        <DatePicker
+                          id={`${id}-departureDate`}
+                          name="departureDate"
+                          label="Departure date"
+                          value={values.departureDate}
+                          min={values.arrivalDate || today}
+                          rangeStart={values.arrivalDate}
+                          align="end"
+                          max={latest}
+                          today={today}
+                          onChange={(iso) => set("departureDate", iso)}
+                          invalid={!!errors.departureDate}
+                          describedBy={
+                            errors.departureDate
+                              ? `${id}-departureDate-err`
+                              : undefined
+                          }
+                        />
+                      </Field>
+                    </div>
+
+                    <div className="bk-pair">
+                      <Field
+                        id={id}
+                        name="adults"
+                        label="Adults"
+                        required
+                        error={errors.adults}
+                      >
+                        <Counter
+                          {...field("adults")}
+                          min={1}
+                          max={50}
+                          unit="adult"
+                          onSet={(n) => set("adults", n)}
+                        />
+                      </Field>
+                      <Field
+                        id={id}
+                        name="children"
+                        label="Children"
+                        optional
+                        error={errors.children}
+                      >
+                        <Counter
+                          {...field("children")}
+                          min={0}
+                          max={20}
+                          unit="child"
+                          onSet={(n) => set("children", n)}
+                        />
+                      </Field>
+                    </div>
+
+                    <Field id={id} name="budget" label="Budget range" optional>
+                      <select
+                        {...field("budget")}
+                        data-empty={!values.budget || undefined}
+                      >
+                        <option value="" disabled hidden>
+                          Select a range
+                        </option>
+                        {BUDGETS.map((b) => (
+                          <option key={b}>{b}</option>
+                        ))}
+                      </select>
+                    </Field>
+
+                    <Choice
+                      id={id}
+                      name="similarExperience"
+                      label="Have you taken a similar trip before?"
+                      options={["No", "Yes"]}
+                      value={values.similarExperience}
+                      onChange={set}
+                    />
+                    {values.similarExperience === "Yes" ? (
+                      <Field
+                        id={id}
+                        name="experienceDetails"
+                        label="Where and when?"
+                        optional
+                      >
+                        <input
+                          {...field("experienceDetails")}
+                          maxLength={200}
+                          placeholder="e.g. Safari in Kenya, 2023"
+                        />
+                      </Field>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {step === 2 ? (
+                  <div className="bk-fields">
+                    <Summary values={values} onEdit={goTo} />
+                    <Choice
+                      id={id}
+                      name="preferredContact"
+                      label="Preferred contact method"
+                      required
+                      options={CONTACTS}
+                      value={values.preferredContact}
+                      onChange={set}
+                    />
+                    <Field
+                      id={id}
+                      name="specialRequests"
+                      label="Special requests"
+                      optional
+                      top
+                    >
+                      <textarea
+                        {...field("specialRequests")}
+                        rows={4}
+                        maxLength={1500}
+                        placeholder="Dietary needs, accessibility, celebrations…"
+                      />
+                    </Field>
+
+                    {status === "error" ? (
+                      <p
+                        ref={alertRef}
+                        tabIndex={-1}
+                        className="bk-alert"
+                        role="alert"
+                      >
+                        <AlertCircle size={18} aria-hidden="true" />
+                        <span>
+                          We couldn’t send your request. Your details are saved:
+                          please try again, or message us on WhatsApp.
+                        </span>
+                      </p>
+                    ) : null}
+
+                    <p className="bk-consent">
+                      By submitting, you agree to our{" "}
+                      <button
+                        type="button"
+                        className="bk-consent__link"
+                        aria-haspopup="dialog"
+                        onClick={() => setTermsOpen(true)}
+                      >
+                        Terms &amp; Conditions
+                      </button>{" "}
+                      and <Link to="/privacy-policy">Privacy Policy</Link>.
+                    </p>
+                    {termsAgreed ? (
+                      <p className="bk-consent bk-consent--agreed">
+                        <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+                        Terms &amp; Conditions accepted.
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="bk-nav">
+                {step > 0 ? (
+                  <AnimatedButton
+                    variant="outline"
+                    showArrow={false}
+                    className={`bk-back border ${BTN}`}
+                    onClick={() => goTo(step - 1)}
+                    disabled={status === "sending"}
+                  >
+                    Back
+                  </AnimatedButton>
+                ) : null}
+                <AnimatedButton
+                  type="submit"
+                  className={`bk-btn bk-next ${BTN}`}
+                  disabled={status === "sending"}
+                  aria-disabled={status === "sending" ? "true" : undefined}
+                >
+                  {step < LAST
+                    ? "Continue"
+                    : status === "sending"
+                      ? "Sending…"
+                      : "Submit Booking"}
+                </AnimatedButton>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+
+      <TermsModal
+        open={termsOpen}
+        onClose={() => setTermsOpen(false)}
+        onAgree={() => {
+          setTermsAgreed(true);
+          setTermsOpen(false);
+        }}
+      />
+    </section>
+  );
+}
+
+function Progress({ step }) {
+  return (
+    <ol className="bk-progress" aria-label="Booking steps">
+      {STEPS.map((s, i) => {
+        const state = i < step ? "done" : i === step ? "current" : "next";
+        return (
+          <li
+            key={s.label}
+            className={`bk-progress__item is-${state}`}
+            aria-current={i === step ? "step" : undefined}
+          >
+            <span className="bk-progress__dot" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className="bk-progress__label">
+              {s.label}
+              {i < step ? <span className="bk-sr"> (completed)</span> : null}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function Req() {
+  return (
+    <>
+      <span className="bk-req" aria-hidden="true">
+        {" "}
+        *
+      </span>
+      <span className="bk-sr"> (required)</span>
+    </>
+  );
+}
+
+function ErrorText({ id, name, error }) {
+  return error ? (
+    <p id={`${id}-${name}-err`} className="bk-error">
+      <AlertCircle size={15} aria-hidden="true" />
+      {error}
+    </p>
+  ) : null;
+}
+
+/** A single field. Its label sits under the box; with `top` it is a bold heading above it. */
+function Field({ id, name, label, required, optional, top, error, children }) {
+  const caption = (
+    <label htmlFor={`${id}-${name}`}>
+      {label}
+      {required ? <Req /> : null}
+      {optional ? <span className="bk-opt"> (optional)</span> : null}
+    </label>
+  );
+  return (
+    <div className={`bk-field${top ? " bk-field--top" : ""}`}>
+      {top ? caption : null}
+      {children}
+      {top ? null : caption}
+      <ErrorText id={id} name={name} error={error} />
+    </div>
+  );
+}
+
+/** A whole-number box with − and + buttons; typing keeps digits only. */
+function Counter({ min, max, unit, onSet, value, onChange, ...input }) {
+  const n = Number(value || 0);
+  const units = unit === "child" ? "children" : `${unit}s`;
+  return (
+    <div className="bk-stepper">
+      <button
+        type="button"
+        aria-label={`Fewer ${units}`}
+        disabled={n <= min}
+        onClick={() => onSet(String(Math.max(min, n - 1)))}
+      >
+        <Minus size={16} aria-hidden="true" />
+      </button>
+      <input
+        {...input}
+        value={value}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]*"
+        maxLength={2}
+        autoComplete="off"
+        onChange={(e) =>
+          onChange({
+            target: {
+              name: input.name,
+              value: e.target.value.replace(/\D/g, "").slice(0, 2),
+            },
+          })
+        }
+      />
+      <button
+        type="button"
+        aria-label={`More ${units}`}
+        disabled={n >= max}
+        onClick={() => onSet(String(Math.min(max, n + 1)))}
+      >
+        <Plus size={16} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+/** A short set of options as radio buttons in a row. */
+function Choice({ id, name, label, required, options, value, onChange }) {
+  return (
+    <fieldset className="bk-field bk-choice">
+      <legend>
+        {label}
+        {required ? <Req /> : null}
+      </legend>
+      <div className="bk-radios">
+        {options.map((o) => (
+          <label key={o} className="bk-radio">
+            <input
+              type="radio"
+              name={name}
+              id={`${id}-${name}-${o}`}
+              value={o}
+              checked={value === o}
+              onChange={() => onChange(name, o)}
+            />
+            <span className="bk-radio__dot" aria-hidden="true" />
+            <span>{o}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function Summary({ values: v, onEdit }) {
+  const nights = nightsBetween(v.arrivalDate, v.departureDate);
+  const interests = [
+    ...v.interests.filter((i) => i !== OTHER),
+    ...(v.interests.includes(OTHER) ? [v.otherActivity.trim()] : []),
+  ].join(", ");
+  const groups = [
+    {
+      step: 0,
+      heading: "Guest",
+      items: [
+        ["Name", `${v.title} ${v.name.trim()}`],
+        ["Email", v.email.trim()],
+        ["Phone / WhatsApp", v.phone.trim()],
+        ["Nationality", v.nationality],
+      ],
+    },
+    {
+      step: 1,
+      heading: "Trip",
+      items: [
+        ["Preferred trip", v.trip || "Not sure yet"],
+        ["Interests", interests],
+        [
+          "Dates",
+          `${nice(v.arrivalDate)} – ${nice(v.departureDate)}${nights > 0 ? ` (${plural(nights, "night", "nights")})` : ""}`,
+        ],
+        [
+          "Travellers",
+          [
+            plural(v.adults, "adult", "adults"),
+            Number(v.children) > 0
+              ? plural(v.children, "child", "children")
+              : "",
+          ]
+            .filter(Boolean)
+            .join(", "),
+        ],
+        ["Budget", v.budget || "Not given"],
+        [
+          "Similar trip before",
+          v.similarExperience === "Yes" && v.experienceDetails.trim()
+            ? `Yes: ${v.experienceDetails.trim()}`
+            : v.similarExperience,
+        ],
+      ],
+    },
+  ];
+  return (
+    <section className="bk-summary" aria-label="Your booking">
+      {groups.map((g) => (
+        <div key={g.heading} className="bk-summary__group">
+          <div className="bk-summary__head">
+            <h3>{g.heading}</h3>
+            <button type="button" onClick={() => onEdit(g.step)}>
+              Edit
+              <span className="bk-sr"> {g.heading.toLowerCase()} details</span>
+            </button>
+          </div>
+          <dl>
+            {g.items.map(([k, val]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{val || "—"}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </section>
+  );
+}

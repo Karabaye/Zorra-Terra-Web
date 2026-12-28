@@ -1,0 +1,214 @@
+/* The site's popup (Dialog.jsx): header bar, scrolling body, footer. Navy, gold, Georgia. Classes start with dlg-. */
+
+.dlg-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.dlg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(1, 10, 26, 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.dlg-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(760px, calc(100dvh - 48px));
+  overflow: hidden;
+  background: linear-gradient(180deg, #03214a 0%, #021732 120px);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.75);
+  color: #f7f1e8;
+  font-family: var(--body-font);
+}
+.dlg-panel:focus {
+  outline: none;
+}
+.dlg-panel--md {
+  max-width: 520px;
+}
+.dlg-panel--lg {
+  max-width: 680px;
+}
+
+/* ---------- Header ---------- */
+.dlg-header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 18px 16px 26px;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.16);
+}
+.dlg-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dlg-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: #d4a574;
+}
+.dlg-title {
+  margin: 0;
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: clamp(19px, calc(16px + 0.5vw), 22px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.dlg-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(247, 241, 232, 0.65);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.dlg-close:hover {
+  color: #ffffff;
+  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(212, 165, 116, 0.35);
+}
+.dlg-close:focus-visible {
+  outline: 2px solid #d4a574;
+  outline-offset: 2px;
+}
+
+/* ---------- Body ---------- */
+.dlg-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 26px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 165, 116, 0.45) transparent;
+}
+.dlg-body:focus {
+  outline: none;
+}
+.dlg-body:focus-visible {
+  outline: 2px solid rgba(212, 165, 116, 0.6);
+  outline-offset: -4px;
+}
+
+/* ---------- Footer ---------- */
+.dlg-footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px 16px 26px;
+  border-top: 1px solid rgba(212, 165, 116, 0.16);
+  background: rgba(1, 10, 26, 0.35);
+}
+.dlg-footer--end {
+  justify-content: flex-end;
+}
+.dlg-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--desc-small);
+  line-height: 1.4;
+  color: rgba(247, 241, 232, 0.6);
+}
+.dlg-note svg {
+  flex-shrink: 0;
+  color: #d4a574;
+}
+.dlg-note a {
+  color: #d4a574;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+.dlg-note a:hover {
+  color: #e2b98d;
+}
+.dlg-note a:focus-visible {
+  outline: 2px solid #d4a574;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.dlg-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+.dlg-btn {
+  min-width: 120px;
+  justify-content: center;
+  padding: 11px 22px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.dlg-btn:disabled {
+  opacity: 0.4;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+  .dlg-root {
+    padding: 12px;
+  }
+  .dlg-panel {
+    max-height: calc(100dvh - 24px);
+    border-radius: 12px;
+  }
+  .dlg-header {
+    padding: 14px 10px 12px 18px;
+  }
+  .dlg-body {
+    padding: 16px 18px 18px;
+  }
+  .dlg-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px 16px;
+  }
+  .dlg-note {
+    justify-content: center;
+    text-align: center;
+  }
+  .dlg-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+  .dlg-btn {
+    min-width: 0;
+    width: 100%;
+  }
+}

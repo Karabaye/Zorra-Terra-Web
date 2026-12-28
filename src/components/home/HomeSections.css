@@ -1,0 +1,974 @@
+/* ==========================================================================
+   Home sections 2–4 (Explore, Popular trips, How to Book).
+   Site look: midnight navy, lighter-navy panels, gold #d4a574, cream #f7f1e8,
+   Georgia body, the Momo Trust Display script for the gold script labels (as in the hero).
+   Square corners, thin gold lines – inspired by wildagain.africa and visitrwanda.com.
+   ========================================================================== */
+
+.hx-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Shared section heading ---------- */
+.hx-head {
+  max-width: 720px;
+}
+.hx-head--center {
+  margin: 0 auto;
+  text-align: center;
+}
+.hx-head--left {
+  margin: 0;
+  text-align: left;
+}
+
+.hx-script {
+  margin: 0 0 6px;
+  font-family: var(--title-font);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--hm-gold, #d4a574);
+}
+
+.hx-head__sub {
+  margin: 14px 0 0;
+  color: rgba(247, 241, 232, 0.78);
+}
+.hx-head--center .hx-head__sub {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Square buttons used in the section headers */
+.hx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid var(--hm-gold, #d4a574);
+  font-family: var(--body-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.hx-btn svg {
+  transition: transform 0.35s ease;
+}
+.hx-btn:hover svg {
+  transform: translateX(4px);
+}
+.hx-btn--ghost {
+  background: transparent;
+  color: var(--hm-gold, #d4a574);
+}
+.hx-btn--ghost:hover,
+.hx-btn--ghost:focus-visible {
+  background: var(--hm-gold, #d4a574);
+  color: var(--midnight-blue, #021732);
+}
+
+/* ==========================================================================
+   2. Choose your Rwanda experience – icon-led category showcase
+   ========================================================================== */
+.hx-explore {
+  padding: clamp(56px, 6vw, 72px) 0 clamp(56px, 6vw, 72px);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 165, 116, 0.06), transparent 58%),
+    var(--midnight-blue, #021732);
+}
+.hx-explore .hx-head {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.hx-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(28px, 5vw, 72px);
+  row-gap: clamp(28px, 4vw, 48px);
+  width: min(100% - 48px, 1180px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.hx-experience-item {
+  display: flex;
+}
+.hx-experience {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 240px;
+  padding: 8px 12px;
+  color: var(--desc-color, #f7f1e8);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 350ms ease;
+}
+.hx-experience__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 26px;
+  color: var(--hm-gold, #d4a574);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hx-experience__icon svg {
+  display: block;
+  width: 68px;
+  height: 68px;
+}
+.hx-experience__title {
+  font-family: var(--body-font);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--hm-cream, #f7f1e8);
+  text-wrap: balance;
+}
+.hx-experience__text {
+  max-width: 36ch;
+  margin-top: 14px;
+  color: rgba(247, 241, 232, 0.86);
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.hx-experience__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--hm-gold, #d4a574);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.hx-experience__link svg {
+  flex: none;
+  transition: transform 350ms ease;
+}
+
+.hx-experience:hover,
+.hx-experience:focus-visible {
+  color: var(--hm-gold, #d4a574);
+}
+.hx-experience:hover .hx-experience__icon,
+.hx-experience:focus-visible .hx-experience__icon {
+  transform: translateY(-5px);
+}
+.hx-experience:hover .hx-experience__link svg,
+.hx-experience:focus-visible .hx-experience__link svg {
+  transform: translateX(4px);
+}
+.hx-experience:focus-visible {
+  outline: 2px solid var(--hm-gold, #d4a574);
+  outline-offset: 6px;
+}
+.hx-explore__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+/* ==========================================================================
+   3. Popular trips – consistent image-and-information catalogue cards.
+   ========================================================================== */
+.pt {
+  background: var(--midnight-blue, #021732);
+}
+
+/* Heading block */
+.pt__head {
+  padding: 64px 24px 40px;
+  text-align: center;
+}
+.pt__title {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(36px, 3.8vw, 54px);
+}
+.pt__rule {
+  display: block;
+  width: 120px;
+  height: 1px;
+  margin: 30px auto 0;
+  background: var(--hm-gold, #d4a574);
+}
+
+/* Two columns when each card has room for its information hierarchy. */
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.pt-grid__item {
+  min-width: 0;
+}
+.pt-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  min-height: 336px;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(212, 165, 116, 0.2);
+  border-radius: 14px;
+  background: var(--navy-light, #031d3d);
+  color: var(--hm-cream, #f7f1e8);
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+.pt-card__media {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: #061f3c;
+}
+.pt-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pt-card__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 26px 26px 24px;
+  text-align: left;
+}
+.pt-card__title {
+  display: -webkit-box;
+  margin: 0;
+  min-height: calc(2 * 1.26em);
+  overflow: hidden;
+  font-family: var(--body-font);
+  font-size: clamp(19px, 1.35vw, 22px);
+  font-weight: 500;
+  line-height: 1.26;
+  color: #f7f1e8;
+  text-align: left;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pt-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.pt-card__title a:hover,
+.pt-card__title a:focus-visible {
+  color: var(--hm-gold, #d4a574);
+}
+.pt-card__description {
+  display: -webkit-box;
+  margin-top: 12px;
+  min-height: calc(4 * 1.6em);
+  overflow: hidden;
+  color: rgba(247, 241, 232, 0.78);
+  font-family: var(--body-font);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.6;
+  text-align: left;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.pt-card__divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 18px 0 14px;
+  background: rgba(212, 165, 116, 0.2);
+}
+.pt-card__details {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.pt-card__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: rgba(247, 241, 232, 0.74);
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+.pt-card__detail svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--hm-gold, #d4a574);
+}
+.pt-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.pt-card__cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 134px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--hm-gold, #d4a574);
+  border-radius: 6px;
+  background: var(--hm-gold, #d4a574);
+  color: var(--hm-navy, #021732);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 350ms ease,
+    color 350ms ease,
+    border-color 350ms ease;
+}
+.pt-card__cta svg {
+  flex: none;
+  transition: transform 300ms ease;
+}
+.pt-card:hover,
+.pt-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(212, 165, 116, 0.58);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+.pt-card:hover .pt-card__media img,
+.pt-card:focus-visible .pt-card__media img {
+  transform: scale(1.045);
+}
+.pt-card:hover .pt-card__cta,
+.pt-card:focus-visible .pt-card__cta {
+  background: var(--hm-navy, #021732);
+  color: #f7f1e8;
+  border-color: var(--hm-gold, #d4a574);
+}
+.pt-card:hover .pt-card__cta svg,
+.pt-card:focus-visible .pt-card__cta svg {
+  transform: translateX(3px);
+}
+/* One card width per row, so every photo keeps the same crop and proportions. */
+@media (min-width: 1100px) {
+  .pt-grid__item {
+    display: flex;
+  }
+  .pt-card {
+    width: 100%;
+  }
+}
+.pt-card:focus-visible {
+  outline: 2px solid var(--hm-gold, #d4a574);
+  outline-offset: 4px;
+}
+.pt__all {
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px 56px;
+}
+
+/* Shared testimonial carousel controls. */
+.pt-slider__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 44px;
+}
+.pt-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(212, 165, 116, 0.45);
+  border-radius: 50%;
+  background: rgba(2, 23, 50, 0.6);
+  color: #f7f1e8;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.pt-arrow:hover {
+  border-color: var(--hm-gold, #d4a574);
+  background: var(--hm-gold, #d4a574);
+  color: #021732;
+}
+.pt-arrow:focus-visible {
+  outline: 2px solid var(--hm-gold, #d4a574);
+  outline-offset: 3px;
+}
+.pt-slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.pt-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.pt-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(212, 165, 116, 0.32);
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+.pt-dot:hover::before {
+  background: rgba(212, 165, 116, 0.65);
+}
+.pt-dot.is-active::before {
+  background: var(--hm-gold, #d4a574);
+  transform: scale(1.15);
+}
+.pt-dot:focus-visible {
+  outline: 2px solid var(--hm-gold, #d4a574);
+  outline-offset: 1px;
+}
+
+@media (max-width: 1099px) {
+  .pt-grid {
+    grid-template-columns: 1fr;
+    max-width: 760px;
+  }
+  .pt-card {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .pt__head {
+    padding: 48px 20px 32px;
+  }
+  .pt__rule {
+    margin-top: 22px;
+  }
+  .pt-grid {
+    width: calc(100% - 32px);
+    gap: 16px;
+  }
+  .pt-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .pt-card__media {
+    aspect-ratio: 16 / 10;
+  }
+  .pt-card__content {
+    padding: 20px 18px 18px;
+  }
+  .pt-card__title {
+    min-height: 0;
+    font-size: clamp(19px, 5vw, 22px);
+    -webkit-line-clamp: 3;
+  }
+  .pt-card__description {
+    min-height: 0;
+    -webkit-line-clamp: 5;
+  }
+  .pt-card__divider {
+    margin: 16px 0 13px;
+  }
+  .pt-card__footer {
+    gap: 14px;
+    padding-top: 18px;
+    align-items: center;
+  }
+  .pt-card__cta {
+    min-width: 0;
+    padding: 0 14px;
+  }
+  .pt__all {
+    padding: 24px 16px 48px;
+  }
+}
+
+/* Smallest phones: keep the request button compact. */
+@media (max-width: 389px) {
+  .pt-card__footer {
+    gap: 12px;
+  }
+  .pt-card__cta {
+    padding: 0 13px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-card,
+  .pt-card__media img,
+  .pt-card__cta,
+  .pt-card__cta svg,
+  .pt-arrow,
+  .pt-dot::before {
+    transition: none;
+  }
+  .pt-card:hover,
+  .pt-card:focus-visible {
+    transform: none;
+  }
+  .pt-card:hover .pt-card__media img,
+  .pt-card:focus-visible .pt-card__media img {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   4. How to Book – stacking cards (after the StackingCards template):
+   620px sticky items, each card 70% of its item, 11/12 wide, rounded, text left and
+   rounded photo right, a little lower than the card before; earlier cards shrink as
+   you scroll. Colours: the approved trust-panel palette.
+   ========================================================================== */
+.bk {
+  padding: 72px 0 72px;
+  background: var(--midnight-blue, #021732);
+}
+.bk__head {
+  margin-bottom: 16px;
+}
+
+.bk__list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* the template's StackingCardItem: a 620px sticky item (shorter on short windows, so a
+   whole card always fits and the stacking always runs) */
+.bk-item {
+  position: sticky;
+  top: 0;
+  height: 520px;
+  height: min(520px, 100vh);
+}
+/* the template's card: 70% of the item, 11/12 wide, rounded, a little lower each time
+   (below our fixed navbar) */
+.bk-card {
+  --card-ink: #f7f1e8;
+  --card-soft: rgba(247, 241, 232, 0.86);
+  --card-step: var(--hm-gold, #d4a574);
+  position: relative;
+  top: calc(64px + var(--i) * 16px);
+  display: flex;
+  align-items: stretch;
+  gap: 40px;
+  width: calc(100% * 11 / 12);
+  height: 70%;
+  margin: 0 auto;
+  padding: 40px 32px;
+  border-radius: 24px;
+  color: var(--card-ink);
+  box-shadow: 0 -10px 40px -18px rgba(0, 0, 0, 0.55), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  transform-origin: top center;
+}
+.bk-card--1 {
+  background: var(--brand-green, #064a1b);
+}
+.bk-card--2 {
+  background: #062b55;
+}
+.bk-card--3 {
+  --card-ink: var(--midnight-blue, #021732);
+  --card-soft: rgba(2, 23, 50, 0.85);
+  --card-step: var(--midnight-blue, #021732);
+  background: var(--hm-gold, #d4a574);
+}
+.bk-card--4 {
+  background: var(--brand-green-hover, #053b15);
+}
+
+/* text on the left */
+.bk-card__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding-left: 8px;
+}
+.bk-card__title {
+  margin: 0 0 20px;
+  font-family: var(--body-font);
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  color: var(--card-ink);
+}
+.bk-card__text {
+  margin: 0;
+  max-width: 30em;
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: var(--desc-size, 17px);
+  line-height: var(--desc-leading, 1.6);
+  color: var(--card-soft);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* rounded photo on the right */
+.bk-card__media {
+  position: relative;
+  flex: none;
+  width: 50%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.bk-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Phones: text above the photo (the template's flex-col) ---------- */
+@media (max-width: 639px) {
+  .bk {
+    padding: 52px 0 48px;
+  }
+  .bk-item {
+    height: auto;
+    padding-bottom: calc(52px + var(--i) * 12px + 24px);
+  }
+  .bk-card {
+    flex-direction: column;
+    gap: 22px;
+    height: auto;
+    padding: 30px 22px 24px;
+  }
+  .bk-card__copy {
+    padding-left: 0;
+  }
+  .bk-card__title {
+    margin-bottom: 14px;
+  }
+  .bk-card__media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hx-experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  .hx-experience {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hx-explore {
+    padding: 52px 0 48px;
+  }
+  .hx-explore .hx-head {
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hx-experience-grid {
+    width: min(100% - 32px, 420px);
+    column-gap: 20px;
+    row-gap: 28px;
+  }
+  .hx-experience {
+    min-height: 270px;
+    padding: 0 4px;
+  }
+  .hx-experience__icon {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+  }
+  .hx-experience__icon svg {
+    width: 58px;
+    height: 58px;
+  }
+  .hx-experience__title {
+    font-size: 20px;
+  }
+  .hx-experience__text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 360px) {
+  .hx-experience-grid {
+    grid-template-columns: 1fr;
+  }
+  .hx-experience {
+    min-height: 240px;
+  }
+  .hx-experience__icon svg {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-experience,
+  .hx-experience__icon,
+  .hx-experience__link svg {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   5. Testimonials – genuine, approved guest reviews only, in the place of the old
+   closing call to action. One large quote at a time; a short message until there are any.
+   Lighter-navy band with a gold hairline on top, so it reads as its own section between
+   How to Book (navy) and the footer.
+   ========================================================================== */
+.ts {
+  padding: 72px 0 72px;
+  border-top: 1px solid rgba(212, 165, 116, 0.18);
+  background: var(--navy-light, #031d3d);
+}
+.ts .hx-head {
+  margin-bottom: 32px;
+}
+.ts-panel {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 72px 80px 44px;
+  border: 1px solid rgba(212, 165, 116, 0.22);
+  border-top: 2px solid var(--hm-gold, #d4a574);
+  background: var(--midnight-blue, #021732);
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9);
+  text-align: center;
+  touch-action: pan-y;
+}
+.ts-mark {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--hm-gold, #d4a574);
+  font-family: var(--body-font);
+  font-size: 64px;
+  line-height: 1;
+  padding-top: 22px;
+  color: var(--midnight-blue, #021732);
+}
+/* all reviews share one cell, so the panel never jumps in height */
+.ts-stack {
+  display: grid;
+}
+.ts-item {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear 0.7s;
+}
+.ts-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.9s ease 0.15s,
+    visibility 0s;
+}
+.ts-stars {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 18px;
+  color: rgba(212, 165, 116, 0.35);
+}
+.ts-stars .is-on {
+  color: var(--hm-gold, #d4a574);
+  fill: var(--hm-gold, #d4a574);
+}
+.ts-quote {
+  margin: 0;
+}
+.ts-quote p {
+  max-width: 36em;
+  margin: 0;
+  font-family: var(--body-font);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.65;
+  color: #f7f1e8;
+  text-align: left;
+  text-wrap: pretty;
+}
+.ts-who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(212, 165, 116, 0.2);
+  text-align: left;
+}
+.ts-photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--hm-gold, #d4a574);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ts-who__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ts-who__text:only-child {
+  align-items: center;
+  text-align: center;
+}
+.ts-name {
+  font-family: var(--body-font);
+  font-size: 17px;
+  font-weight: 700;
+  color: #f7f1e8;
+}
+.ts-meta {
+  font-size: 14px;
+  color: rgba(247, 241, 232, 0.7);
+}
+.ts-source {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hm-gold, #d4a574);
+  text-decoration: none;
+}
+a.ts-source:hover,
+a.ts-source:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ts-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 14px;
+}
+.ts-empty__text {
+  margin: 0;
+  font-family: var(--body-font);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.5;
+  color: #f7f1e8;
+}
+.ts-empty__invite {
+  max-width: 30em;
+  margin: 14px 0 0;
+}
+.ts-empty__cta {
+  margin-top: 30px;
+}
+.ts-nav {
+  margin-top: 36px;
+}
+
+@media (max-width: 639px) {
+  .ts {
+    padding: 52px 0 56px;
+  }
+  .ts .hx-head {
+    margin-bottom: 52px;
+  }
+  .ts-panel {
+    padding: 56px 22px 30px;
+  }
+  .ts-mark {
+    width: 60px;
+    height: 60px;
+    font-size: 54px;
+    padding-top: 18px;
+  }
+  .ts-who {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+  .ts-who__text {
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-item,
+  .ts-item.is-active {
+    transition: none;
+  }
+}

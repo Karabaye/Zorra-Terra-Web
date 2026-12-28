@@ -1,303 +1,568 @@
-import React from "react";
-import { useParams, Link } from "react-router-dom";
-import { motion as Motion } from "framer-motion";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, CalendarCheck, ChevronDown, Compass, FileText, MapPin } from "lucide-react";
+import AnimatedButton from "../components/ui/AnimatedButton";
+import { galleryPhotos, getGalleryImageProps } from "../components/gallery/galleryImageSources";
+import { getTourImageProps } from "../components/tours/tourImage";
+import { BOOKING_STEPS, durationLabelOf, getTour } from "../utilities/tours";
 import {
-  Calendar,
-  MapPin,
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle2,
-  X,
-  Info,
-  Sparkles,
-  Clock,
-  ShieldCheck,
-} from "lucide-react";
-import { shortEscapeTours } from "../utilities/shortEscapeTours";
+  GROUP_TABLE_NOTE,
+  PLACEHOLDER_NOTE,
+  RESIDENT_NOTE,
+  formatUsd,
+  getTourPrice,
+} from "../utilities/tourPrices";
+import "../components/tours/TourDetail.css";
 
-export default function TourDetail({ tourSlug }) {
-  const params = useParams();
-  const slug = tourSlug || params.slug;
-  const tour = shortEscapeTours.find((t) => t.id === slug);
+/*
+  Tour page, one shared template for every tour in utilities/tours.js:
+  plain title header → dropdown rows → (Plan Your Journey card + How to Book),
+  with one large image above the card on desktop. Tags, tagline and summary stay in tour data
+  for cards, search and SEO; photos stay in data/files for other pages.
+*/
 
-  if (!tour) {
-    return (
-      <div className="min-h-screen bg-[#021732] text-white flex flex-col items-center justify-center px-6 py-24 text-center">
-        <h1 className="text-4xl md:text-5xl font-light text-white mb-4">Tour Not Found</h1>
-        <p className="text-white/60 text-base max-w-md mb-8">
-          The short escape tour you are looking for does not exist or may have been updated.
-        </p>
-        <Link
-          to="/short-escapes"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D4A574] text-[#021732] font-semibold text-xs uppercase tracking-widest hover:bg-[#D4A574]/90 transition-all"
-        >
-          <ArrowLeft size={16} />
-          Back to Short Escapes
-        </Link>
-      </div>
-    );
-  }
+const photoById = new Map(galleryPhotos.map((p) => [p.id, p]));
+// Plan Your Journey card button: the site's button, full width.
+const SIDE_BTN = "w-full gap-2 rounded-lg px-4 py-3.5 text-[11px] font-bold tracking-[0.2em] uppercase";
+const SIDE_TEXT = "Choose a ready-made trip, or ask us to adjust it. Every trip can be private.";
+const groupLabel = (n) => `${n} ${n === 1 ? "person" : "people"}`;
+const each = (total, people) => Math.round(total / people);
+// 1x1 transparent GIF: <source media="(min-width: 1101px)"> provides the real photo on desktop only,
+// so tablets and phones never download the hidden large image.
+const PLACEHOLDER_PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const DESKTOP_IMG_MEDIA = "(min-width: 1101px)";
+
+export default function TourDetail() {
+  const { slug } = useParams();
+  const tour = getTour(slug);
+  if (!tour) return <TourNotFound />;
+  // `key` resets accordion state when moving to another tour.
+  return <TourPage key={tour.slug} tour={tour} />;
+}
+
+function TourPage({ tour }) {
+  const price = getTourPrice(tour.slug);
+  const duration = durationLabelOf(tour);
+  const heroPhoto = tour.heroPhoto ? photoById.get(tour.heroPhoto) : null;
+  const photos = tour.photos
+    .filter((id) => id !== tour.heroPhoto)
+    .map((id) => photoById.get(id))
+    .filter(Boolean);
+  // Single large image: the same right-column photo as before, shown on desktop only.
+  const sidePhoto = heroPhoto ? null : (photos[photos.length - 1] ?? null);
+  const rows = tour.sections
+    ? tour.sections.map((section) => ({ label: section.label, body: sectionBody(section) }))
+    : detailRows(tour, duration, price);
 
   return (
-    <div className="min-h-screen bg-[#021732] text-white selection:bg-[#D4A574]/30 selection:text-white pb-24">
-      {/* Breadcrumb & Hero Header */}
-      <section className="relative z-20 pt-6 md:pt-12 pb-6 md:pb-8 border-b border-white/[0.06]">
-        <div className="container mx-auto px-4 sm:px-6 md:px-10 lg:px-16 max-w-7xl">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6 flex items-center gap-2 text-xs text-white/40 font-light flex-wrap">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
-            <Link to="/short-escapes" className="hover:text-white transition-colors">Short Escape Tours</Link>
-            <span>/</span>
-            <span className="text-[#D4A574] truncate max-w-xs">{tour.title}</span>
-          </nav>
+    <div className="ztd">
+      <Hero tour={tour} />
 
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded bg-white/5 border border-white/10 text-white text-[9px] font-semibold uppercase tracking-wider">
-                {tour.category || "Experience"}
-              </span>
-              <span className="px-3 py-1 rounded bg-[#D4A574] text-black text-[9px] font-bold uppercase tracking-wider">
-                Curated
-              </span>
-            </div>
+      <div className="ztd-layout">
+        <article className="ztd-article">
+          <JourneyAccordion rows={rows} />
+        </article>
 
-            {/* Semantic H1 */}
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white leading-tight">
-              {tour.title}
-            </h1>
-
-            {tour.tagline && (
-              <p className="text-sm sm:text-base md:text-lg text-white/60 font-light max-w-3xl leading-relaxed">
-                {tour.tagline}
-              </p>
-            )}
-
-            <div className="flex items-center gap-6 pt-2 text-xs text-white/50">
-              <div className="flex items-center gap-2">
-                <Calendar size={15} className="text-[#D4A574]" />
-                <span>{tour.duration}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin size={15} className="text-[#D4A574]" />
-                <span>{tour.location}</span>
-              </div>
-            </div>
+        <aside className="ztd-aside" aria-label="Tour image and planning">
+          <div className="ztd-aside__media">
+            <TourFeatureImage tour={tour} photo={sidePhoto || heroPhoto || photos[0] || null} />
           </div>
-        </div>
-      </section>
-
-      {/* Main Tour Content */}
-      <section className="container mx-auto px-4 sm:px-6 md:px-10 lg:px-16 max-w-7xl py-8 sm:py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          {/* Left Column: Media + Overview */}
-          <div className="lg:col-span-6 space-y-6 sm:space-y-8">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-white/[0.02]">
-              <img
-                src={tour.image}
-                alt={tour.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#021732] via-transparent to-transparent opacity-60" />
-
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
-                <div className="p-3.5 sm:p-5 md:p-6 rounded-xl bg-[#021732]/85 backdrop-blur-2xl border border-white/10">
-                  <p className="text-[9px] font-medium uppercase tracking-[0.15em] text-[#D4A574] mb-1">
-                    Investment
-                  </p>
-                  <p className="text-xl md:text-2xl font-light text-white">{tour.price}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Tour Story / Description */}
-            <div className="space-y-4 rounded-xl bg-white/[0.02] border border-white/5 p-5 sm:p-6 md:p-8">
-              <h2 className="text-xl md:text-2xl font-light text-white tracking-wide">
-                Experience Overview
-              </h2>
-              <div className="h-px w-16 bg-[#D4A574]" />
-              <p className="text-sm md:text-base text-white/60 font-light leading-relaxed whitespace-pre-line">
-                {tour.description}
-              </p>
-            </div>
+          <div className="ztd-aside__panel">
+            <PlanYourJourneyCard tour={tour} duration={duration} />
           </div>
+        </aside>
+      </div>
 
-          {/* Right Column: Key Facts, Itinerary, Inclusions */}
-          <div className="lg:col-span-6 space-y-8 sm:space-y-10">
-            {/* Quick Metrics */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="p-3.5 sm:p-5 md:p-6 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
-                <p className="text-[9px] font-medium text-white/40 uppercase tracking-[0.1em]">Duration</p>
-                <p className="text-base sm:text-lg md:text-xl font-light text-white">{tour.duration}</p>
-              </div>
-              <div className="p-3.5 sm:p-5 md:p-6 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
-                <p className="text-[9px] font-medium text-white/40 uppercase tracking-[0.1em]">Style</p>
-                <p className="text-base sm:text-lg md:text-xl font-light text-white">Private & Curated</p>
-              </div>
-            </div>
+      <HowToBook />
+    </div>
+  );
+}
 
-            {/* Quick Facts */}
-            {tour.quickFacts && (
-              <div className="p-6 md:p-8 rounded-xl bg-white/[0.02] border border-white/5 space-y-5">
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4A574]">
-                  Key Travel Facts
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {tour.quickFacts.pickup && (
-                    <div className="space-y-1">
-                      <p className="text-[9px] font-medium text-white/40 uppercase tracking-wider">Pickup</p>
-                      <p className="text-xs text-white/70">{tour.quickFacts.pickup}</p>
-                    </div>
-                  )}
-                  {tour.quickFacts.travelStyle && (
-                    <div className="space-y-1">
-                      <p className="text-[9px] font-medium text-white/40 uppercase tracking-wider">Travel Style</p>
-                      <p className="text-xs text-white/70">{tour.quickFacts.travelStyle}</p>
-                    </div>
-                  )}
-                  {tour.quickFacts.groupSize && (
-                    <div className="space-y-1">
-                      <p className="text-[9px] font-medium text-white/40 uppercase tracking-wider">Group Size</p>
-                      <p className="text-xs text-white/70">{tour.quickFacts.groupSize}</p>
-                    </div>
-                  )}
-                  {tour.quickFacts.activityLevel && (
-                    <div className="space-y-1">
-                      <p className="text-[9px] font-medium text-white/40 uppercase tracking-wider">Activity Level</p>
-                      <p className="text-xs text-white/70">{tour.quickFacts.activityLevel}</p>
-                    </div>
-                  )}
-                  {tour.quickFacts.availability && (
-                    <div className="space-y-1 sm:col-span-2">
-                      <p className="text-[9px] font-medium text-white/40 uppercase tracking-wider">Availability</p>
-                      <p className="text-xs text-white/70">{tour.quickFacts.availability}</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
+/* ───────────── Title header ───────────── */
 
-            {/* Itinerary */}
-            {tour.itinerary && tour.itinerary.length > 0 && (
-              <div className="space-y-6">
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4A574]">
-                  Journey Itinerary
-                </h3>
-                <div className="space-y-4 relative pl-2">
-                  <div className="absolute left-6 top-3 bottom-3 w-px bg-white/10" />
-                  {tour.itinerary.map((item, i) => (
-                    <div key={i} className="flex gap-4 sm:gap-6 relative">
-                      <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center flex-shrink-0 z-10">
-                        <span className="text-[10px] font-medium text-[#D4A574]">
-                          {item.time ? String(i + 1).padStart(2, "0") : `D${item.Day}`}
-                        </span>
-                      </div>
-                      <div className="flex-1 border-b border-white/5 pb-4">
-                        {item.time && (
-                          <div className="text-[10px] text-[#D4A574] font-medium uppercase tracking-wider mb-1">
-                            {item.time}
-                          </div>
-                        )}
-                        <p className="text-sm text-white/80 font-light leading-relaxed">
-                          {item.activity}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+function Hero({ tour }) {
+  return (
+    <header className="ztd-hero ztd-hero--plain">
+      <h1>{tour.title}</h1>
+    </header>
+  );
+}
 
-            {/* Expectations */}
-            {tour.expectations && tour.expectations.length > 0 && (
-              <div className="space-y-4 rounded-xl bg-white/[0.02] border border-white/5 p-6">
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
-                  What To Expect
-                </h3>
-                <ul className="space-y-2.5">
-                  {tour.expectations.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-xs text-white/60 font-light">
-                      <Sparkles size={14} className="text-[#D4A574] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+/* ───────────── Dropdown rows ───────────── */
 
-            {/* Included & Excluded */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {tour.inclusions && (
-                <div className="p-5 rounded-xl bg-white/[0.02] border border-white/5 space-y-3">
-                  <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#D4A574]">
-                    Included
-                  </h4>
-                  <ul className="space-y-2">
-                    {tour.inclusions.map((inc, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-white/60 font-light">
-                        <CheckCircle2 size={13} className="text-[#D4A574] shrink-0 mt-0.5" />
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+function Points({ items }) {
+  return (
+    <ul className="ztd-rhythm">
+      {items.map((item, i) => (
+        <li key={`${item}-${i}`}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
-              {tour.exclusions && (
-                <div className="p-5 rounded-xl bg-white/[0.02] border border-white/5 space-y-3">
-                  <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/40">
-                    Not Included
-                  </h4>
-                  <ul className="space-y-2">
-                    {tour.exclusions.map((exc, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-white/40 font-light">
-                        <X size={13} className="text-white/30 shrink-0 mt-0.5" />
-                        <span>{exc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+function AccordionItem({ title, isOpen, onToggle, children, idBase }) {
+  const contentId = `${idBase}-content`;
+  const buttonId = `${idBase}-button`;
+  return (
+    <div className={`ztd-acc-item${isOpen ? " is-open" : ""}`}>
+      <h2 className="ztd-acc-heading">
+        <button
+          id={buttonId}
+          type="button"
+          className="ztd-acc-trigger"
+          aria-expanded={isOpen}
+          aria-controls={contentId}
+          onClick={onToggle}
+        >
+          <span className="ztd-acc-title">{title}</span>
+          <ChevronDown className="ztd-acc-chevron" aria-hidden="true" />
+        </button>
+      </h2>
+      <div
+        id={contentId}
+        role="region"
+        aria-labelledby={buttonId}
+        className="ztd-acc-panel"
+        hidden={!isOpen}
+      >
+        <div className="ztd-acc-inner">{children}</div>
+      </div>
+    </div>
+  );
+}
 
-            {/* Optional Add-Ons & Good to Know */}
-            {tour.goodToKnow && (
-              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/5 space-y-3">
-                <h4 className="text-[11px] font-bold uppercase tracking-[0.15em] text-white/70">
-                  Good To Know
-                </h4>
-                <ul className="space-y-2">
-                  {tour.goodToKnow.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-white/50 font-light">
-                      <Info size={13} className="text-white/40 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+function JourneyAccordion({ rows }) {
+  const [openIndex, setOpenIndex] = useState(0);
+  const uid = useId().replace(/:/g, "");
 
-            {/* Call To Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
-              <Link
-                to="/booking"
-                state={{ packageName: tour.title }}
-                className="flex-1 min-h-[44px] py-3.5 sm:py-4 px-4 rounded-xl bg-[#D4A574] text-[#021732] text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center hover:bg-[#D4A574]/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#D4A574]/15"
-              >
-                <span>Request This Journey</span>
-                <ArrowRight size={14} />
-              </Link>
-              <Link
-                to="/short-escapes"
-                className="min-h-[44px] py-3.5 sm:py-4 px-5 sm:px-6 rounded-xl border border-white/15 text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.15em] hover:bg-white/5 transition-all text-white text-center flex items-center justify-center gap-2"
-              >
-                <ArrowLeft size={14} />
-                <span>All Escapes</span>
-              </Link>
-            </div>
+  return (
+    <div className="ztd-accordion" aria-label="Tour details">
+      {rows.map((row, index) => (
+        <AccordionItem
+          key={`${row.label}-${index}`}
+          idBase={`ztd-${uid}-${index}`}
+          title={row.label}
+          isOpen={openIndex === index}
+          onToggle={() => setOpenIndex((i) => (i === index ? -1 : index))}
+        >
+          {row.body}
+        </AccordionItem>
+      ))}
+    </div>
+  );
+}
+
+/** Text and clean bullets only (no photos or captions) for tours with authored `sections`. */
+function sectionBody(section) {
+  return (
+    <>
+      {section.text ? <p>{section.text}</p> : null}
+      {section.note ? <p className="ztd-note">{section.note}</p> : null}
+      {section.list ? <Points items={section.list} /> : null}
+      {section.items?.length
+        ? section.items.map((item) => (
+            <section key={item.title} className="ztd-exp">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </section>
+          ))
+        : null}
+      {section.groups?.length
+        ? section.groups.map((group) => (
+            <section key={group.title} className="ztd-exp">
+              <h3>{group.title}</h3>
+              {group.subtitle ? <p className="ztd-exp__sub">{group.subtitle}</p> : null}
+              {group.items ? <Points items={group.items} /> : null}
+              {group.footer ? <p className="ztd-note">{group.footer}</p> : null}
+            </section>
+          ))
+        : null}
+      {section.routes?.length ? (
+        <ul className="ztd-rhythm" aria-label="Drive times">
+          {section.routes.map((r) => (
+            <li key={r.route}>
+              {r.route} — {r.time}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {section.footnote ? <p className="ztd-note">{section.footnote}</p> : null}
+      {section.footer ? <p className="ztd-note">{section.footer}</p> : null}
+    </>
+  );
+}
+
+/* "Day 1 · Kigali" -> "Day 1 - Kigali"; plain "Day 1" stays "Day 1". */
+function dayRowLabel(when) {
+  const m = String(when).match(/^(Day\s+\d+)\s*[·•:|–—-]\s*(.+)$/i);
+  return m ? `${m[1]} - ${m[2]}` : String(when);
+}
+
+function tripDetailsBody(tour, duration) {
+  if (tour.keyFacts?.length) {
+    const facts =
+      duration && !tour.keyFacts.some((f) => f.icon === "duration" || /^duration$/i.test(f.label))
+        ? [{ label: "Duration", value: duration }, ...tour.keyFacts]
+        : tour.keyFacts;
+    return (
+      <ul className="ztd-rhythm">
+        {facts.map((f) => (
+          <li key={f.label}>
+            <b>{f.label}:</b> {f.value}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <ul className="ztd-rhythm">
+      {duration ? (
+        <li>
+          <b>Duration:</b> {duration}
+        </li>
+      ) : null}
+      {tour.category ? (
+        <li>
+          <b>Trip type:</b> {tour.category}
+        </li>
+      ) : null}
+      {tour.idealFor ? <li>{tour.idealFor}</li> : null}
+    </ul>
+  );
+}
+
+function priceRowBody(tour, price) {
+  if (!price) {
+    return (
+      <>
+        <p>Request a personalised quote</p>
+        {tour.priceNote ? <p className="ztd-note">{tour.priceNote}</p> : null}
+      </>
+    );
+  }
+  if (price.groupTable) {
+    return (
+      <>
+        <ul className="ztd-rhythm">
+          {price.groupTable.rows.map((r) => (
+            <li key={r.people}>
+              <b>{groupLabel(r.people)}:</b>{" "}
+              {price.groupTable.columns
+                .map(
+                  (c) =>
+                    `${c.label} ${formatUsd(r[c.id])}${r.people > 1 ? ` (${formatUsd(each(r[c.id], r.people))} each)` : ""}`,
+                )
+                .join(" · ")}
+            </li>
+          ))}
+        </ul>
+        <p className="ztd-note">{GROUP_TABLE_NOTE}</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <ul className="ztd-rhythm">
+        <li>From {formatUsd(price.from)} per person · international visitors, 2 people sharing</li>
+      </ul>
+      <p className="ztd-note">
+        {price.isPlaceholder ? `${PLACEHOLDER_NOTE} ` : ""}
+        {RESIDENT_NOTE}
+      </p>
+    </>
+  );
+}
+
+/**
+ * Dropdown rows for tours without authored `sections`:
+ * 1. Trip Details (facts: duration, pickup, hotels, minimum age, etc.)
+ * 2+. One row per day for day-by-day itineraries (replacing the "Itinerary" heading),
+ *     then the tour's remaining sections one row each. First row opens by default.
+ */
+function detailRows(tour, duration, price) {
+  const rows = [{ label: "Trip Details", body: tripDetailsBody(tour, duration) }];
+
+  if (tour.itinerary?.length) {
+    if (tour.itinerary.some((s) => s.points)) {
+      for (const step of tour.itinerary) {
+        rows.push({
+          label: dayRowLabel(step.when),
+          body: <Points items={step.points ?? []} />,
+        });
+      }
+    } else {
+      // Timed schedule of a 1-day trip (e.g. 05:30 Pickup...): keep it in the Day 1 row, no "Itinerary" row.
+      rows.push({
+        label: "Day 1",
+        body: (
+          <ul className="ztd-rhythm">
+            {tour.itinerary.map((step, i) => (
+              <li key={`${step.when}-${i}`}>
+                <b>{step.when}</b> — {step.text}
+              </li>
+            ))}
+          </ul>
+        ),
+      });
+    }
+  }
+
+  if (tour.included?.length || tour.notIncluded?.length) {
+    rows.push({
+      label: "What’s Included",
+      body: (
+        <>
+          {tour.included?.length ? (
+            <section className="ztd-exp">
+              <h3>Included</h3>
+              <Points items={tour.included} />
+            </section>
+          ) : null}
+          {tour.notIncluded?.length ? (
+            <section className="ztd-exp">
+              <h3>Not included</h3>
+              <Points items={tour.notIncluded} />
+            </section>
+          ) : null}
+        </>
+      ),
+    });
+  }
+
+  if (tour.goodToKnow?.length) {
+    rows.push({ label: "Good to Know", body: <Points items={tour.goodToKnow} /> });
+  }
+
+  rows.push({ label: "Price", body: priceRowBody(tour, price) });
+  return rows;
+}
+
+/* ───────────── Right column: image + Plan Your Journey card ───────────── */
+
+function TourFeatureImage({ tour, photo }) {
+  const sizes = "(min-width: 1101px) 44vw, 100vw";
+  const img = photo ? getGalleryImageProps(photo, sizes) : getTourImageProps(tour, sizes);
+  return (
+    <picture>
+      <source
+        media={DESKTOP_IMG_MEDIA}
+        srcSet={img.srcSet || img.src}
+        sizes={img.srcSet ? img.sizes : undefined}
+      />
+      <img
+        src={PLACEHOLDER_PIXEL}
+        alt={photo?.alt || tour.imageAlt || tour.title}
+        style={img.style}
+        className="ztd-aside__img"
+        decoding="async"
+      />
+    </picture>
+  );
+}
+
+function PlanYourJourneyCard({ tour, duration }) {
+  return (
+    <div className="ztd-side" aria-label="Plan your journey">
+      <div className="ztd-side__body">
+        <p className="ztd-side__kicker">Plan your journey</p>
+        <p className="ztd-side__text">{SIDE_TEXT}</p>
+        {duration ? (
+          <div className="ztd-side__meta">
+            <span>Duration</span>
+            <b>{duration}</b>
           </div>
-        </div>
-      </section>
+        ) : null}
+      </div>
+      <div className="ztd-side__actions">
+        <AnimatedButton to="/booking" state={{ packageName: tour.title }} className={SIDE_BTN}>
+          Book This Trip
+        </AnimatedButton>
+      </div>
+    </div>
+  );
+}
+
+/* ───────────── After the reading column ───────────── */
+
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// Fallback positions (4 equal columns in a 1200px row, 74px circles, 45px stagger)
+// so prerendered HTML already has sensible curves before client measurement runs.
+const FALLBACK_ICON_CENTERS = [
+  { cx: 139.5, cy: 37, r: 37 },
+  { cx: 446.5, cy: 82, r: 37 },
+  { cx: 753.5, cy: 37, r: 37 },
+  { cx: 1060.5, cy: 82, r: 37 },
+];
+
+/**
+ * Curved dashed links between adjacent icon circles, alternating down / up / down.
+ * Each curve starts/ends 12px outside a circle with a horizontal tangent, so with a
+ * 45px stagger every point stays within y in [37, 82]: outside both circles and
+ * strictly above the step titles (which start at y = 94 and y = 139).
+ */
+function buildConnectorPaths(centers) {
+  const gap = 12;
+  const paths = [];
+  for (let i = 0; i < centers.length - 1; i += 1) {
+    const a = centers[i];
+    const b = centers[i + 1];
+    if (!a || !b) continue;
+    const x1 = a.cx + a.r + gap;
+    const y1 = a.cy;
+    const x2 = b.cx - b.r - gap;
+    const y2 = b.cy;
+    const dx = Math.max(0, x2 - x1);
+    const c1x = x1 + dx * 0.5;
+    const c2x = x2 - dx * 0.5;
+    paths.push(
+      `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${c1x.toFixed(1)} ${y1.toFixed(1)}, ${c2x.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`,
+    );
+  }
+  return paths;
+}
+
+// One icon family (lucide) and one line style for all four steps:
+// compass, document, calendar with check, location pin.
+const STEP_ICONS = [Compass, FileText, CalendarCheck, MapPin];
+
+function HowToBook() {
+  const flowRef = useRef(null);
+  const iconRefs = useRef([]);
+  const [geometry, setGeometry] = useState(() => ({
+    width: 1200,
+    height: 300,
+    paths: buildConnectorPaths(FALLBACK_ICON_CENTERS),
+  }));
+
+  useIsoLayoutEffect(() => {
+    const flow = flowRef.current;
+    if (!flow) return undefined;
+
+    const update = () => {
+      // Desktop flow is display:none on tablet/mobile; nothing to draw there.
+      if (flow.offsetWidth === 0 || flow.offsetHeight === 0) return;
+      const flowRect = flow.getBoundingClientRect();
+      const centers = iconRefs.current.map((el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          cx: r.left - flowRect.left + r.width / 2,
+          cy: r.top - flowRect.top + r.height / 2,
+          r: r.width / 2,
+        };
+      });
+      if (centers.some((c) => !c)) return;
+      const next = {
+        width: flowRect.width,
+        height: flowRect.height,
+        paths: buildConnectorPaths(centers),
+      };
+      setGeometry((prev) =>
+        prev.width === next.width && prev.height === next.height && prev.paths.join("|") === next.paths.join("|")
+          ? prev
+          : next,
+      );
+    };
+
+    update();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    ro?.observe(flow);
+    window.addEventListener("resize", update);
+    document.fonts?.ready?.then(update).catch(() => {});
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <section className="ztd-steps" aria-labelledby="ztd-how-to-book">
+      <div className="ztd-steps__head">
+        <span className="ztd-steps__accent" aria-hidden="true"></span>
+        <h2 id="ztd-how-to-book">How to Book</h2>
+      </div>
+
+      <div className="ztd-steps__flow" aria-label="Booking steps" ref={flowRef}>
+        <svg
+          className="ztd-steps__lines"
+          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {geometry.paths.map((d, i) => (
+            <path key={i} d={d} />
+          ))}
+        </svg>
+
+        <ol className="ztd-steps__list">
+          {BOOKING_STEPS.map((step, i) => {
+            const Icon = STEP_ICONS[i] || Compass;
+            const stagger = i % 2 === 1 ? " is-lower" : "";
+            return (
+              <li key={step.title} className={`ztd-step${stagger}`}>
+                <div
+                  className="ztd-step__icon"
+                  aria-hidden="true"
+                  ref={(el) => {
+                    iconRefs.current[i] = el;
+                  }}
+                >
+                  <Icon strokeWidth={1.6} />
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div className="ztd-steps__flow ztd-steps__flow--mobile" aria-label="Booking steps">
+        <ol className="ztd-steps__list ztd-steps__list--mobile">
+          {BOOKING_STEPS.map((step, i) => {
+            const Icon = STEP_ICONS[i] || Compass;
+            return (
+              <li key={step.title} className="ztd-step ztd-step--mobile">
+                <div className="ztd-step__rail" aria-hidden="true">
+                  <div className="ztd-step__icon">
+                    <Icon strokeWidth={1.6} />
+                  </div>
+                  {i < BOOKING_STEPS.length - 1 ? <span className="ztd-step__line"></span> : null}
+                </div>
+                <div className="ztd-step__body">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <p className="ztd-steps__note">
+        Gorilla trekking and other permits are non-refundable once purchased. See our{" "}
+        <Link to="/cancellation-policy">Cancellation Policy</Link>.
+      </p>
+    </section>
+  );
+}
+
+function TourNotFound() {
+  return (
+    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#021732] px-6 pt-32 pb-24 text-center text-white">
+      <h1 className="mb-4 text-4xl font-light md:text-5xl">Tour Not Found</h1>
+      <p className="zt-desc mb-8 max-w-xl">
+        The tour you are looking for does not exist or may have been updated.
+      </p>
+      <AnimatedButton
+        to="/tours"
+        showArrow={false}
+        className="gap-2 rounded-lg px-6 py-3 text-xs font-semibold tracking-widest uppercase"
+      >
+        <ArrowLeft size={16} aria-hidden="true" />
+        Back to Tours
+      </AnimatedButton>
     </div>
   );
 }
