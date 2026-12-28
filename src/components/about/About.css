@@ -63,7 +63,7 @@
 /* ---------- 1. Our Story: editorial two columns – heading left, the story right ----------
    One grid for this section only; the right column keeps the page's shared .ab-desc type. */
 .ab-story {
-  padding: clamp(78px, 8.5vw, 118px) 0;
+  padding: 48px 0 clamp(78px, 8.5vw, 118px);
 }
 .ab-story__inner {
   display: grid;
@@ -445,7 +445,7 @@
 @media (max-width: 899px) {
   /* Our Story and the promises: the heading stacks above its text */
   .ab-story {
-    padding: 72px 0 84px;
+    padding: 48px 0 84px;
   }
   .ab-story__inner,
   .ab-pr__inner {
@@ -500,7 +500,7 @@
     padding: 80px 16px;
   }
   .ab-story {
-    padding: 56px 0 72px;
+    padding: 48px 0 72px;
   }
   .ab-pr {
     padding: 56px 0 72px;

@@ -19,7 +19,6 @@ import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsConditions from "./pages/TermsConditions";
 import CancellationPolicy from "./pages/CancellationPolicy";
-import Faq from "./pages/Faq";
 import HoneymoonFamily from "./pages/HoneymoonFamily";
 import Reviews from "./pages/Reviews";
 
@@ -59,7 +58,7 @@ export const AppRoutes = () => {
           <Route path="booking" element={<Booking />} />
           <Route path="get-in-touch" element={<ContactPage />} />
           {/* Placeholder pages: content is coming */}
-          <Route path="faq" element={<Faq />} />
+          <Route path="faq" element={<Navigate to="/get-in-touch" replace />} />
           <Route path="honeymoon-family" element={<HoneymoonFamily />} />
           <Route path="reviews" element={<Reviews />} />
           {/* Old URLs: the server sends a 301 redirect (.htaccess); these are the in-app fallback */}

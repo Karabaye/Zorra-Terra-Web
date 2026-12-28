@@ -1,7 +1,6 @@
 import { TOURS } from "../utilities/tours.js";
 import { ALL_GROUP_EXPERIENCES } from "../utilities/groupTrips.js";
 import { TOUR_PRICES } from "../utilities/tourPrices.js";
-import { FAQ_ITEMS } from "../utilities/faqData.js";
 
 const SITE_URL = "https://www.zoraviaterrajourneys.com";
 const DEFAULT_IMAGE = `${SITE_URL}/assets/images/zoravia-logo.png`;
@@ -100,25 +99,6 @@ export const staticRoutesMeta = {
     ogImage: DEFAULT_IMAGE,
     ogType: "website",
     twitterCard: "summary_large_image",
-  },
-  "/faq": {
-    path: "/faq",
-    title: "Rwanda Travel FAQ - Zoravia",
-    description: "Visas, permits, best time, safety, payments and cancellations.",
-    canonical: `${SITE_URL}/faq`,
-    ogImage: DEFAULT_IMAGE,
-    ogType: "website",
-    twitterCard: "summary_large_image",
-    // Lets Google show the questions and answers in search results.
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQ_ITEMS.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
   },
   // Placeholder pages: content is coming. Remove `robots` from each one when its
   // real content is added (and add it to public/sitemap.xml), so Google can list it.

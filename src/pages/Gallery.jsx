@@ -61,13 +61,14 @@ export default function Gallery() {
           mobilePosition: "50% 55%",
           overlay: 0.26,
         }}
+        plain
       />
 
       {/* Filters + grid on a light background so the photos stand out */}
       <section
         id="gallery"
         aria-label="Photo gallery"
-        className="bg-[#021732] px-8 pt-12 pb-20 text-white selection:bg-[#D4A574]/30 md:px-12 md:pt-16 md:pb-24 lg:px-24 lg:pt-[72px] lg:pb-28"
+        className="bg-[#021732] px-8 pt-12 pb-20 text-white selection:bg-[#D4A574]/30 md:px-12 md:pt-12 md:pb-24 lg:px-24 lg:pt-12 lg:pb-28"
       >
         <div className="mx-auto max-w-[1200px]">
           <FilterTabs active={activeCategory} onChange={setActiveCategory} />

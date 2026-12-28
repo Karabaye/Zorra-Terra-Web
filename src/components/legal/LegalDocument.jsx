@@ -10,7 +10,7 @@ import "./Legal.css";
 export default function LegalDocument({ title, description, image, children }) {
   return (
     <div className="ld-page">
-      <PageHero image={image} size="medium" title={title} description={description} />
+      <PageHero image={image} size="medium" title={title} description={description} plain />
       <div className="ld-content">
         <article className="ld-article">{children}</article>
       </div>

@@ -34,7 +34,7 @@ const reveal = (i = 0) => ({
 export default function GroupTrips() {
   return (
     <div className="gt">
-      <PageHero size="medium" title={GROUP_HERO.title} image="group-trips" />
+      <PageHero size="medium" title={GROUP_HERO.title} image="group-trips" plain />
 
       {/* The brief’s intro: a statement, the two group sizes as big figures, then the dates */}
       <section className="gt-intro" aria-label="About group trips">

@@ -17,7 +17,6 @@ const NAV_LINKS = [
   { to: "/tours", label: "Tours" },
   { to: "/group-trips", label: "Group Trips" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/faq", label: "FAQ" },
   { to: "/get-in-touch", label: "Get in Touch" },
 ];
 

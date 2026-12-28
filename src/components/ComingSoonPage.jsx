@@ -14,9 +14,9 @@ export default function ComingSoonPage({
 }) {
   return (
     <div className="min-h-screen bg-[#021732] pb-24 text-white selection:bg-[#D4A574]/30 selection:text-white">
-      <PageHero size="medium" title={title} description={description} image={image} />
+      <PageHero size="medium" title={title} description={description} image={image} plain />
 
-      <section className="px-6 py-16 sm:py-20">
+      <section className="px-6 pt-12 pb-16 sm:pb-20">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <div className="h-px w-20 bg-[#D4A574]" aria-hidden="true" />
           <p className="zt-desc-title mt-8 text-white">

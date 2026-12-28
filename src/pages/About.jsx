@@ -118,7 +118,7 @@ export default function About() {
 
   return (
     <div className="ab">
-      <PageHero size="medium" title={ABOUT_HEADLINE} image="about" />
+      <PageHero size="medium" title={ABOUT_HEADLINE} image="about" plain />
 
       {/* 1. Our Story: editorial two-column – the heading on the left, the story on the right */}
       <section className="ab-story" aria-labelledby="ab-story">

@@ -16,7 +16,6 @@ const routes = [
   { path: "/privacy-policy", file: "privacy-policy/index.html", expectedTitle: "Privacy Policy", hasBreadcrumbs: false },
   { path: "/terms-and-conditions", file: "terms-and-conditions/index.html", expectedTitle: "Terms", hasBreadcrumbs: false },
   { path: "/cancellation-policy", file: "cancellation-policy/index.html", expectedTitle: "Cancellation", hasBreadcrumbs: false },
-  { path: "/faq", file: "faq/index.html", expectedTitle: "Rwanda Travel FAQ", hasBreadcrumbs: false },
   { path: "/honeymoon-family", file: "honeymoon-family/index.html", expectedTitle: "Rwanda Honeymoon", hasBreadcrumbs: false },
   { path: "/reviews", file: "reviews/index.html", expectedTitle: "Reviews", hasBreadcrumbs: false },
   { path: "/tours/akagera-1day-bigfive-safari", file: "tours/akagera-1day-bigfive-safari/index.html", expectedTitle: "1-Day Akagera Big Five Safari", hasBreadcrumbs: true },
@@ -105,8 +104,8 @@ const sitemapPath = path.resolve(distDir, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
   const sitemapXml = fs.readFileSync(sitemapPath, "utf-8");
   const locCount = (sitemapXml.match(/<loc>/g) || []).length;
-  console.log(`✅ [PASS] sitemap.xml contains ${locCount} canonical URLs (Expected: 41)`);
-  if (locCount === 41) totalPassed++; else totalFailed++;
+  console.log(`✅ [PASS] sitemap.xml contains ${locCount} canonical URLs (Expected: 40)`);
+  if (locCount === 40) totalPassed++; else totalFailed++;
 } else {
   console.error("❌ Missing sitemap.xml");
   totalFailed++;

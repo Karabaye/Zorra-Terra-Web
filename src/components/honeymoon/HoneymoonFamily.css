@@ -13,8 +13,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 70vh;
-  padding: 96px 24px;
+  min-height: 0;
+  padding: 48px 24px;
   text-align: center;
 }
 .hf-intro p {
@@ -215,8 +215,8 @@
 /* ---------- Phones and small tablets: text, then the photo ---------- */
 @media (max-width: 767px) {
   .hf-intro {
-    min-height: 60vh;
-    padding: 72px 16px;
+    min-height: 0;
+    padding: 48px 16px;
   }
   .hf-row,
   .hf-row--reverse {

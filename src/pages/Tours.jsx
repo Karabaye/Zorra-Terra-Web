@@ -11,6 +11,7 @@ export default function Tours() {
         title="Tours"
         description="Choose a ready-made trip, or ask us to adjust it. Every trip can be private."
         image="tours"
+        plain
       />
 
       <TourCards />

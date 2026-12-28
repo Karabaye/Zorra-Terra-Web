@@ -75,13 +75,9 @@ function ExperiencePage({ exp }) {
     { id: "book", label: "How to book" },
   ];
   const more = useMemo(() => moreGroupExperiences(exp.slug), [exp.slug]);
-  const heroPhoto = exp.heroPhoto ?? exp.photo;
-  const hero = groupPhotoProps(heroPhoto, "100vw");
-
   return (
     <div className="ztd gx">
-      <header className="ztd-hero gx-hero">
-        <img {...hero} alt="" fetchPriority="high" />
+      <header className="ztd-hero ztd-hero--plain gx-hero">
         <div className="ztd-hero__inner">
           <Link to="/group-trips" className="ztd-back">
             <Arrow left /> Back to group trips
@@ -89,19 +85,6 @@ function ExperiencePage({ exp }) {
           {exp.label ? <p className="ztd-hero__eyebrow">{exp.label}</p> : null}
           <h1>{exp.title}</h1>
         </div>
-        {heroPhoto.credit ? (
-          // Required by the photo's licence (Wikimedia Commons)
-          <p className="gx-credit">
-            Photo:{" "}
-            <a href={heroPhoto.credit.page} target="_blank" rel="noopener noreferrer">
-              {heroPhoto.credit.author}
-            </a>
-            ,{" "}
-            <a href={heroPhoto.credit.licenseUrl} target="_blank" rel="noopener noreferrer license">
-              {heroPhoto.credit.license}
-            </a>
-          </p>
-        ) : null}
       </header>
 
       {/* Group sizes and dates (the brief’s intro facts) */}

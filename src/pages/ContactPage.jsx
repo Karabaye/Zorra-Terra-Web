@@ -192,7 +192,7 @@ export default function ContactPage() {
             <h1 className="font-display mt-3 text-4xl font-normal leading-tight text-white sm:text-5xl">
               Contact Zoravia
             </h1>
-            <p className="zt-desc mx-auto mt-4 max-w-2xl text-white/80">
+            <p className="zt-desc mx-auto mt-4 max-w-2xl text-white/80 !text-center">
               Reach out to our on-ground team in Rwanda to start crafting your
               bespoke safari, primate trek, or personalized journey.
             </p>
@@ -204,14 +204,14 @@ export default function ContactPage() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="grid overflow-hidden border border-white/10 bg-[#031d3d] lg:grid-cols-[1.1fr_0.95fr] lg:gap-10 lg:pr-10"
           >
-            <div className="relative h-[224px] overflow-hidden bg-[#021732] sm:h-[288px] lg:h-full lg:min-h-[680px]">
+            <div className="bg-[#021732]">
               <img
                 src={PHOTO_SRC}
                 width={650}
                 height={975}
                 decoding="async"
                 alt="Zoravia Terra Journeys group sharing an adventure together."
-                className="absolute inset-0 h-full w-full object-cover"
+                className="block h-auto w-full object-contain"
               />
             </div>
 

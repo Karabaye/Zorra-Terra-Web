@@ -38,7 +38,7 @@ export default function HoneymoonFamily() {
 
   return (
     <div className="hf">
-      <PageHero size="medium" title={HF_HEADLINE} image="honeymoon-family" />
+      <PageHero size="medium" title={HF_HEADLINE} image="honeymoon-family" plain />
 
       <section className="hf-intro" aria-label="Honeymoon and family trips">
         <Motion.p

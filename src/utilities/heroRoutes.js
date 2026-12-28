@@ -13,7 +13,6 @@ const PAGES_WITH_HERO = new Set([
   "/privacy-policy",
   "/terms-and-conditions",
   "/cancellation-policy",
-  "/faq",
   "/honeymoon-family",
   "/reviews",
 ]);

@@ -12,9 +12,10 @@ export default function CancellationPolicy() {
         size="medium"
         title="Cancellation & Refund Framework"
         description="Understanding our approach to cancellations, itinerary modifications, and government-regulated park permits for Rwanda travel."
+        plain
       />
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-10 lg:px-16 max-w-5xl py-8 sm:py-12 md:py-16 space-y-8 sm:space-y-12">
+      <div className="container mx-auto max-w-5xl space-y-8 px-4 pt-12 pb-8 sm:space-y-12 sm:px-6 sm:pb-12 md:px-10 md:pb-16 lg:px-16">
         {/* Overview Card */}
         <div className="p-4 sm:p-6 md:p-8 rounded-2xl bg-white/[0.02] border border-white/5 space-y-4">
           <div className="flex items-center gap-3 text-[#D4A574]">
