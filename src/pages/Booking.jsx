@@ -25,14 +25,9 @@ const BTN = "gap-2 rounded-lg px-8 py-3.5 text-[15px] font-bold tracking-wide";
 const SEND_TIMEOUT_MS = 20000;
 
 const STEPS = [
-  { label: "Guest" },
-  { label: "Trip" },
-  { label: "Finish" },
-];
-const STEP_DETAILS = [
-  { title: "Guest Information", subtitle: "Primary Traveler Details" },
-  { title: "Adventure Details", subtitle: "Journey Preferences" },
-  { title: "Final Details", subtitle: "Review & Preferences" },
+  { label: "Guest", heading: "Guest Information" },
+  { label: "Trip", heading: "Adventure Details" },
+  { label: "Finish", heading: "Final Details" },
 ];
 const LAST = STEPS.length - 1;
 
@@ -296,14 +291,9 @@ export default function Booking() {
   return (
     <section className="bk-page" aria-labelledby={`${id}-heading`}>
       <div className="bk-container">
-        <p className="bk-eyebrow">Begin Your Journey</p>
         <h1 id={`${id}-heading`} className="bk-title">
           Book Your Journey
         </h1>
-        <p className="bk-intro">
-          Tell us about your dream trip, and we'll craft a personalized
-          itinerary just for you.
-        </p>
 
         <Progress step={sent ? STEPS.length : step} />
 
@@ -342,13 +332,9 @@ export default function Booking() {
               </div>
 
               <header className="bk-step-head">
-                <h2 ref={headingRef} tabIndex={-1}>
-                  <span className="bk-sr">
-                    Step {step + 1} of {STEPS.length}:{" "}
-                  </span>
-                  {STEP_DETAILS[step].title}
+                <h2 ref={headingRef} className="bk-sr" tabIndex={-1}>
+                  Step {step + 1} of {STEPS.length}: {STEPS[step].heading}
                 </h2>
-                <p>{STEP_DETAILS[step].subtitle}</p>
               </header>
 
               <div className="bk-step" key={step}>

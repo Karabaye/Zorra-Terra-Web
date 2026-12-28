@@ -1,6 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import {
+  AnimatePresence,
+  motion as Motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import "./Header.css";
 
@@ -32,7 +37,11 @@ export default function Header() {
   const path = pathname.replace(/\/+$/, "") || "/";
   const isHome = path === "/";
   const isSolid = SOLID_NAV_ROUTES.includes(path);
-  const [open, setOpen] = useState(false);
+  const [menuState, setMenuState] = useState({ path: null, open: false });
+  const open = menuState.path === pathname && menuState.open;
+  const [navHidden, setNavHidden] = useState(false);
+  const navRef = useRef(null);
+  const previousScrollY = useRef(0);
 
   const { scrollY } = useScroll();
   const background = useTransform(scrollY, FADE, ["rgba(2, 23, 50, 0)", "rgba(2, 23, 50, 0.97)"]);
@@ -45,26 +54,53 @@ export default function Header() {
   const logoScale = useTransform(scrollY, FADE, [1, 0.84]);
   const videoY = useTransform(scrollY, [0, 800], [0, 300]);
 
-  // Close the mobile menu after navigating.
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    previousScrollY.current = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY <= 0) {
+        previousScrollY.current = currentY;
+        setNavHidden(false);
+        return;
+      }
+      if (Math.abs(currentY - previousScrollY.current) < 8) return;
+
+      const scrollingDown = currentY > previousScrollY.current;
+      previousScrollY.current = currentY;
+      if (open || navRef.current?.contains(document.activeElement)) {
+        setNavHidden(false);
+        return;
+      }
+      setNavHidden(scrollingDown);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
+  const closeMenu = () => setMenuState({ path: pathname, open: false });
 
   // Lock page scroll and allow Escape while the mobile menu is open.
   useEffect(() => {
     if (!open) return undefined;
     const previous = document.body.style.overflow;
-    const onKeyDown = (event) => event.key === "Escape" && setOpen(false);
+    const onKeyDown = (event) =>
+      event.key === "Escape" &&
+      setMenuState({ path: pathname, open: false });
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, pathname]);
 
   return (
     <>
-      <motion.nav
-        className="zt-nav"
+      <Motion.nav
+        ref={navRef}
+        className={`zt-nav${navHidden && !open ? " is-hidden" : ""}`}
+        onFocusCapture={() => setNavHidden(false)}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -78,7 +114,7 @@ export default function Header() {
       >
         <div className="zt-nav__inner">
           <Link to="/" className="zt-nav__logo" aria-label="Zoravia Terra Journeys, home">
-            <motion.img
+            <Motion.img
               src={LOGO}
               alt="Zoravia Terra Journeys"
               style={{ scale: isSolid ? 0.84 : logoScale }}
@@ -103,9 +139,9 @@ export default function Header() {
             <Link to="/booking" className="zt-nav__cta">
               Book Now
             </Link>
-            <motion.button
+            <Motion.button
               type="button"
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => setMenuState({ path: pathname, open: !open })}
               className="zt-nav__burger"
               whileTap={{ scale: 0.92 }}
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -113,18 +149,18 @@ export default function Header() {
               aria-controls="mobile-navigation-sidebar"
             >
               {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </motion.button>
+            </Motion.button>
           </div>
         </div>
-      </motion.nav>
+      </Motion.nav>
 
       <AnimatePresence>
-        {open && <MobileMenu path={path} onClose={() => setOpen(false)} />}
+        {open && <MobileMenu path={path} onClose={closeMenu} />}
       </AnimatePresence>
 
       {isHome && (
         <header className="zt-hero">
-          <motion.div className="zt-hero__media zt-hero__media--parallax" style={{ y: videoY }}>
+          <Motion.div className="zt-hero__media zt-hero__media--parallax" style={{ y: videoY }}>
             <video
               className="zt-hero__video"
               autoPlay
@@ -136,7 +172,7 @@ export default function Header() {
             >
               <source src="/assets/videos/hero2.mp4" type="video/mp4" />
             </video>
-          </motion.div>
+          </Motion.div>
           <div className="zt-hero__shade" aria-hidden="true" />
           <div className="zt-hero__inner">
             <h1 className="zt-hero__title zt-rise" style={{ "--d": 0 }}>
@@ -156,7 +192,7 @@ export default function Header() {
 
 function MobileMenu({ path, onClose }) {
   return (
-    <motion.div
+    <Motion.div
       className="fixed inset-0 z-[60] lg:hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -168,7 +204,7 @@ function MobileMenu({ path, onClose }) {
         style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)" }}
         onClick={onClose}
       />
-      <motion.div
+      <Motion.div
         id="mobile-navigation-sidebar"
         role="dialog"
         aria-modal="true"
@@ -253,7 +289,7 @@ function MobileMenu({ path, onClose }) {
             </span>
           </Link>
         </div>
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   );
 }

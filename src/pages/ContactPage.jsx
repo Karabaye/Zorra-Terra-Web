@@ -14,9 +14,15 @@ import {
 } from "react-icons/fa";
 import {
   trackContactSubmit,
+  trackEmailClick,
+  trackPhoneClick,
 } from "../utilities/analytics";
 import {
+  ADDRESS,
   CONTACT_FORM_ENDPOINT,
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_LINK,
   SOCIAL_LINKS,
 } from "../utilities/contactInfo";
 import AnimatedButton from "../components/ui/AnimatedButton";
@@ -177,7 +183,7 @@ export default function ContactPage() {
 
   return (
     <div className="overflow-x-hidden bg-[#021732] text-white selection:bg-[#D4A574]/30 selection:text-white">
-      <section className="px-4 pt-14 pb-20 sm:px-6 md:pt-16 md:pb-24">
+      <section className="px-4 pt-14 pb-16 sm:px-6 md:pt-16 md:pb-16">
         <div className="mx-auto max-w-[1152px]">
           <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
             <p className="text-[11px] font-semibold tracking-[0.24em] text-[#D4A574] uppercase">
@@ -408,6 +414,25 @@ export default function ContactPage() {
               </div>
             </div>
           </Motion.div>
+          <address className="mt-8 flex flex-wrap justify-center gap-x-2 gap-y-1 text-center text-xs leading-relaxed not-italic text-white/65 sm:text-sm">
+            <a
+              href={PHONE_LINK}
+              onClick={() => trackPhoneClick()}
+              className="transition-colors hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none"
+            >
+              {PHONE_DISPLAY}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={`mailto:${EMAIL}`}
+              onClick={() => trackEmailClick()}
+              className="break-all transition-colors hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none"
+            >
+              {EMAIL}
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>{ADDRESS}</span>
+          </address>
         </div>
       </section>
     </div>
