@@ -14,15 +14,9 @@ import {
 } from "react-icons/fa";
 import {
   trackContactSubmit,
-  trackEmailClick,
-  trackPhoneClick,
 } from "../utilities/analytics";
 import {
-  ADDRESS,
   CONTACT_FORM_ENDPOINT,
-  EMAIL,
-  PHONE_DISPLAY,
-  PHONE_LINK,
   SOCIAL_LINKS,
 } from "../utilities/contactInfo";
 import AnimatedButton from "../components/ui/AnimatedButton";
@@ -30,7 +24,7 @@ import AnimatedButton from "../components/ui/AnimatedButton";
 const EMPTY_FORM = { name: "", email: "", whatsapp: "", message: "" };
 const FIELD_ORDER = ["name", "email", "whatsapp", "message"];
 
-const PHOTO_SRC = "/assets/images/nature.jpeg";
+const PHOTO_SRC = "/assets/Akagera/DSC09361.jpeg";
 
 const SOCIALS = [
   {
@@ -183,40 +177,71 @@ export default function ContactPage() {
 
   return (
     <div className="overflow-x-hidden bg-[#021732] text-white selection:bg-[#D4A574]/30 selection:text-white">
-      <section className="px-4 pt-14 pb-24 sm:px-8 md:pt-12 md:pb-24">
-        <div className="mx-auto max-w-[1344px]">
-          {/* ───────────── Card: photo | form panel ───────────── */}
+      <section className="px-4 pt-14 pb-20 sm:px-6 md:pt-16 md:pb-24">
+        <div className="mx-auto max-w-[1152px]">
+          <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+            <p className="text-[11px] font-semibold tracking-[0.24em] text-[#D4A574] uppercase">
+              Direct Line to Kigali
+            </p>
+            <h1 className="font-display mt-3 text-4xl font-normal leading-tight text-white sm:text-5xl">
+              Contact Zoravia
+            </h1>
+            <p className="zt-desc mx-auto mt-4 max-w-2xl text-white/80">
+              Reach out to our on-ground team in Rwanda to start crafting your
+              bespoke safari, primate trek, or personalized journey.
+            </p>
+          </header>
+
           <Motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="grid overflow-hidden lg:grid-cols-2"
+            className="grid overflow-hidden border border-white/10 bg-[#031d3d] lg:grid-cols-[1.1fr_0.95fr] lg:gap-10 lg:pr-10"
           >
-            {/* The photo shows on tablets and computers only; phones go straight to the form. */}
-            <div className="relative hidden overflow-hidden bg-[#021732] md:block md:h-96 lg:h-auto">
+            <div className="relative h-[224px] overflow-hidden bg-[#021732] sm:h-[288px] lg:h-full lg:min-h-[680px]">
               <img
                 src={PHOTO_SRC}
-                alt=""
-                aria-hidden="true"
+                width={650}
+                height={975}
                 decoding="async"
-                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"
-              />
-              <img
-                src={PHOTO_SRC}
-                width={810}
-                height={1080}
-                decoding="async"
-                alt="A rainforest canopy walkway surrounded by lush green forest."
-                className="absolute inset-0 h-full w-full object-contain"
+                alt="Zoravia Terra Journeys group sharing an adventure together."
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
 
-            <div className="flex flex-col items-center bg-[#031d3d] px-5 py-12 sm:px-12 md:py-16 lg:px-16 lg:py-20 xl:px-24">
-              <h1 className="font-display text-center text-[2.1rem] leading-tight font-light text-white italic sm:text-[2.6rem]">
-                Talk to our team in Kigali.
-              </h1>
+            <div className="flex flex-col bg-[#031d3d] px-5 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-16">
+              <div className="mb-8 border-b border-white/10 pb-6">
+                <div className="flex flex-wrap items-start justify-between gap-5">
+                  <div>
+                    <h2 className="font-display text-3xl font-normal text-white">
+                      Direct Details
+                    </h2>
+                    <p className="mt-1 text-sm tracking-[0.12em] text-white/60">
+                      Connect with Zoravia.
+                    </p>
+                  </div>
+                  <ul
+                    className="flex items-center gap-2"
+                    aria-label="Social media"
+                  >
+                    {SOCIALS.map(({ href, label, icon }) => (
+                      <li key={href}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Zoravia Terra Journeys on ${label}`}
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[#D4A574] hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none"
+                        >
+                          {icon}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-              <div className="mt-9 w-full max-w-[480px] sm:mt-10">
+              <div className="w-full">
                 <AnimatePresence mode="wait" initial={false}>
                   {status === "success" ? (
                     <SuccessPanel
@@ -254,10 +279,10 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <div className="space-y-3.5">
+                      <div className="space-y-4">
                         <Field
                           id="contact-name"
-                          label="Full name"
+                          label="Full Name *"
                           error={errors.name}
                         >
                           <input
@@ -266,12 +291,12 @@ export default function ContactPage() {
                             required
                             aria-required="true"
                             className={FIELD}
-                            {...fieldProps("name", "Full name")}
+                            {...fieldProps("name", "Identity")}
                           />
                         </Field>
                         <Field
                           id="contact-email"
-                          label="Email"
+                          label="Email *"
                           error={errors.email}
                         >
                           <input
@@ -281,35 +306,35 @@ export default function ContactPage() {
                             required
                             aria-required="true"
                             className={FIELD}
-                            {...fieldProps("email", "Email")}
+                            {...fieldProps("email", "Connection")}
                           />
                         </Field>
                         <Field
                           id="contact-whatsapp"
-                          label="WhatsApp number (optional)"
+                          label="Phone Number"
                           error={errors.whatsapp}
                         >
                           <input
                             type="tel"
                             autoComplete="tel"
                             className={FIELD}
-                            {...fieldProps(
-                              "whatsapp",
-                              "WhatsApp number (optional)",
-                            )}
+                            {...fieldProps("whatsapp", "Reach")}
                           />
                         </Field>
                         <Field
                           id="contact-message"
-                          label="Your message"
+                          label="Your Message *"
                           error={errors.message}
                         >
                           <textarea
                             rows={5}
                             required
                             aria-required="true"
-                            className={`${FIELD} h-[140px] resize-y py-3.5`}
-                            {...fieldProps("message", "Your message…")}
+                            className={`${FIELD} h-[120px] resize-y py-3.5`}
+                            {...fieldProps(
+                              "message",
+                              "Share your travel intentions...",
+                            )}
                           />
                         </Field>
                       </div>
@@ -367,10 +392,13 @@ export default function ContactPage() {
                             Sending…
                           </>
                         ) : (
-                          "Send message"
+                          "Send Message"
                         )}
                       </AnimatedButton>
 
+                      <p className="mt-4 text-center text-[12px] font-semibold tracking-[0.16em] text-[#D4A574] uppercase">
+                        Typical response time: Under 2 Hours
+                      </p>
                       <p className="sr-only" aria-live="polite">
                         {status === "sending" ? "Sending your message…" : ""}
                       </p>
@@ -380,56 +408,6 @@ export default function ContactPage() {
               </div>
             </div>
           </Motion.div>
-
-          {/* ───────────── Contact details, centred under the card ───────────── */}
-          <Motion.address
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-14 flex flex-col items-center gap-2.5 text-center text-lg not-italic sm:text-xl md:mt-16"
-          >
-            <p className="text-white/85">
-              <a
-                href={PHONE_LINK}
-                onClick={() => trackPhoneClick()}
-                className={DETAIL_LINK}
-              >
-                {PHONE_DISPLAY}
-              </a>
-            </p>
-            <p>
-              <a
-                href={`mailto:${EMAIL}`}
-                onClick={() => trackEmailClick()}
-                className={`${DETAIL_LINK} text-[15px] break-all uppercase min-[400px]:text-lg sm:text-xl`}
-              >
-                {EMAIL}
-              </a>
-            </p>
-            <p className="text-white/85 uppercase">{ADDRESS}</p>
-            <p className="mt-1 text-sm tracking-[0.16em] text-[#D4A574] uppercase">
-              Typical reply: under 2 hours
-            </p>
-            <ul
-              className="mt-5 flex items-center gap-3"
-              aria-label="Social media"
-            >
-              {SOCIALS.map(({ href, label, icon }) => (
-                <li key={href}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Zoravia Terra Journeys on ${label}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-[#D4A574] hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none"
-                  >
-                    {icon}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Motion.address>
         </div>
       </section>
     </div>
@@ -438,18 +416,17 @@ export default function ContactPage() {
 
 /* ───────────── Pieces ───────────── */
 
-// Reference-style field: pale solid fill, square corners, the label shown inside in small capitals.
+// Reference-style field: pale solid fill and a visible label above it.
 const FIELD =
-  "block h-[46px] w-full rounded-none border-0 bg-[#f3f0ea] px-3.5 text-[15px] text-[#021732] shadow-[inset_0_-2px_0_transparent] transition-shadow duration-300 outline-none placeholder:text-[12px] placeholder:tracking-[0.16em] placeholder:text-[#021732]/70 placeholder:uppercase focus:shadow-[inset_0_-2px_0_#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:ring-offset-2 focus-visible:ring-offset-[#031d3d] aria-[invalid=true]:shadow-[inset_0_-2px_0_#e07a5f]";
-
-const DETAIL_LINK =
-  "text-white/85 transition-colors hover:text-[#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:outline-none rounded-sm";
+  "block h-[46px] w-full rounded-none border-0 bg-[#f3f0ea] px-3.5 text-[15px] text-[#021732] shadow-[inset_0_-2px_0_transparent] transition-shadow duration-300 outline-none placeholder:text-[12px] placeholder:tracking-[0.16em] placeholder:text-[#021732]/70 focus:shadow-[inset_0_-2px_0_#D4A574] focus-visible:ring-2 focus-visible:ring-[#D4A574] focus-visible:ring-offset-2 focus-visible:ring-offset-[#031d3d] aria-[invalid=true]:shadow-[inset_0_-2px_0_#e07a5f]";
 
 function Field({ id, label, error, children }) {
   return (
     <div>
-      {/* The label is read by screen readers; sighted visitors see it inside the field. */}
-      <label htmlFor={id} className="sr-only">
+      <label
+        htmlFor={id}
+        className="mb-2 block text-[13px] font-semibold tracking-[0.12em] text-white/85 uppercase"
+      >
         {label}
       </label>
       {children}

@@ -1,6 +1,4 @@
-/* Book Now: a three-step form in the site's colours (navy #021732 / #031d3d, gold #d4a574,
-   warm white #f7f1e8): filled fields with labels under them, a divider and centred site buttons.
-   Sans-serif type (Inter, the site's --sans-font). Classes start with bk-. */
+/* Book Now: a three-step form in the site's colours, typography, and shared button style. */
 
 .bk-page {
   --bk-bg: var(--midnight-blue, #021732);
@@ -22,14 +20,14 @@
   min-height: 100dvh;
   background: var(--bk-bg);
   color: var(--bk-ink);
-  font-family: var(--sans-font);
+  font-family: var(--body-font);
   -webkit-font-smoothing: antialiased;
 }
 .bk-page :is(h1, h2, h3, h4, legend, button, input, select, textarea) {
-  font-family: var(--sans-font);
+  font-family: var(--body-font);
 }
 .bk-container {
-  max-width: 784px;
+  max-width: 620px;
   margin: 0 auto;
   padding: 120px 22px 112px;
 }
@@ -43,15 +41,31 @@
 }
 
 /* ---------- Page title ---------- */
-.bk-title {
-  margin: 0 0 32px;
-  font-family: var(--sans-font);
-  font-weight: 600;
-  font-size: clamp(30px, 4vw, 38px);
+.bk-page .bk-title {
+  margin: 0 auto 10px;
+  font-family: var(--display-font);
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 52px);
   line-height: 1.2;
-  letter-spacing: -0.01em;
   text-align: center;
   color: var(--bk-ink);
+}
+.bk-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--bk-gold);
+}
+.bk-intro {
+  max-width: 620px;
+  margin: 0 auto 32px;
+  font-size: var(--desc-size);
+  line-height: var(--desc-leading);
+  text-align: center;
+  color: var(--desc-color);
 }
 
 /* ---------- Progress: numbered circles joined by a line ---------- */
@@ -134,11 +148,19 @@
 }
 .bk-step-head h2 {
   margin: 0;
-  font-family: var(--sans-font);
+  font-family: var(--display-font);
   font-weight: 600;
-  font-size: 18px;
-  line-height: 22px;
+  font-size: 26px;
+  line-height: 1.2;
   color: var(--bk-ink);
+}
+.bk-step-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bk-gold);
 }
 .bk-step-head h2:focus,
 .bk-sent h2:focus {
@@ -156,7 +178,7 @@
   }
 }
 
-/* ---------- Fields: box, then a small label 8px under it, 27px to the next row ---------- */
+/* ---------- Fields: visible labels above each control ---------- */
 .bk-fields {
   display: grid;
   gap: 27px;
@@ -211,7 +233,7 @@
   border: 1px solid var(--bk-fill-edge);
   border-radius: var(--bk-radius);
   background: var(--bk-fill);
-  font-family: var(--sans-font);
+  font-family: var(--body-font);
   font-size: 15px;
   line-height: 1.4;
   color: var(--bk-ink);
@@ -247,6 +269,51 @@
 }
 .bk-field select[data-empty] {
   color: var(--bk-hint);
+}
+.bk-country {
+  position: relative;
+}
+.bk-country__options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--bk-fill-edge);
+  border-radius: var(--bk-radius);
+  background: var(--bk-fill);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+.bk-country__options [role="option"] {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--bk-ink);
+  cursor: pointer;
+}
+.bk-country__options [role="option"]:hover,
+.bk-country__options [role="option"][aria-selected="true"] {
+  background: rgba(212, 165, 116, 0.16);
+  color: var(--bk-gold);
+}
+.bk-country__options [role="option"]:focus-visible {
+  outline: 2px solid var(--bk-focus);
+}
+.bk-country__empty {
+  margin: 0;
+  padding: 12px 10px;
+  font-size: 14px;
+  color: var(--bk-muted);
 }
 .bk-field input::placeholder,
 .bk-field textarea::placeholder {
@@ -338,7 +405,7 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4a574' stroke-width='1.6' fill='none'/%3E%3C/svg%3E")
     no-repeat right 8px center;
   appearance: none;
-  font-family: var(--sans-font);
+  font-family: var(--body-font);
   font-size: 14px;
   color: var(--bk-ink);
   color-scheme: dark;
@@ -389,7 +456,7 @@
   border: 1px solid transparent;
   border-radius: var(--bk-radius);
   background: transparent;
-  font-family: var(--sans-font);
+  font-family: var(--body-font);
   font-size: 14px;
   color: var(--bk-ink);
   cursor: pointer;
@@ -635,17 +702,42 @@
   display: grid;
   grid-template-columns: 170px minmax(0, 1fr);
   gap: 12px;
+  align-items: start;
 }
 .bk-summary dt {
   font-size: 14px;
   color: var(--bk-muted);
 }
 .bk-summary dd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0;
   font-size: 14.5px;
   line-height: 1.45;
   color: var(--bk-ink);
   overflow-wrap: anywhere;
+}
+.bk-summary dd > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bk-summary dd button {
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--bk-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bk-summary dl button:focus-visible {
+  outline: 2px solid var(--bk-focus);
+  outline-offset: 2px;
 }
 
 /* ---------- Consent, alert ---------- */
@@ -779,10 +871,13 @@
 /* ---------- Phones: one column, 16px text so iOS does not zoom ---------- */
 @media (max-width: 560px) {
   .bk-container {
-    padding: 100px 16px 56px;
+    padding: 100px 32px 56px;
   }
   .bk-title {
-    margin-bottom: 26px;
+    font-size: clamp(36px, 9vw, 44px);
+  }
+  .bk-intro {
+    margin-bottom: 28px;
   }
   .bk-progress {
     margin-bottom: 30px;
@@ -815,6 +910,12 @@
   .bk-summary dl > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
+  }
+  .bk-summary dd {
+    flex-wrap: wrap;
+  }
+  .bk-summary dd button {
+    justify-self: start;
   }
   .bk-nav {
     margin: 6px -16px 0;

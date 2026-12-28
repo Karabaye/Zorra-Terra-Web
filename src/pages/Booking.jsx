@@ -1,7 +1,6 @@
 import React, {
   useEffect,
   useId,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -12,60 +11,33 @@ import AnimatedButton from "../components/ui/AnimatedButton";
 import TermsModal from "../components/TermsModal";
 import DatePicker from "../components/booking/DatePicker";
 import { COUNTRIES } from "../utilities/countries";
-import { TOURS } from "../utilities/tours";
-import { ALL_GROUP_EXPERIENCES } from "../utilities/groupTrips";
 import { trackBookingSubmit } from "../utilities/analytics";
 import "../components/booking/Booking.css";
 
 /*
-  Book Now (/booking): the live site's three-step form (Guest → Trip → Finish) on one navy card.
-  Posts to the same Formspree form as the live site, keeping its field names (title, name, email,
-  phone, nationality, activities, arrivalDate, departureDate, adults, similarExperience,
-  experienceDetails, specialRequests, preferredContact) and adding trip, children and budget.
-  A trip chosen elsewhere on the site (state.packageName) is preselected.
+  Book Now (/booking): a three-step request form that preserves the existing Formspree
+  endpoint, field names, honeypot, and date validation.
 */
 
 const FORM_ENDPOINT = "https://formspree.io/f/xbdzkrwn";
 // The site's button sizing (as on the other pages); colours come from AnimatedButton.
 const BTN = "gap-2 rounded-lg px-8 py-3.5 text-[15px] font-bold tracking-wide";
-// The form's sans face (Inter, the site's --sans-font), loaded on this page only.
-const FONT_HREF =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap";
 const SEND_TIMEOUT_MS = 20000;
 
 const STEPS = [
-  { label: "Guest Information" },
-  { label: "Trip Details" },
+  { label: "Guest" },
+  { label: "Trip" },
   { label: "Finish" },
+];
+const STEP_DETAILS = [
+  { title: "Guest Information", subtitle: "Primary Traveler Details" },
+  { title: "Adventure Details", subtitle: "Journey Preferences" },
+  { title: "Final Details", subtitle: "Review & Preferences" },
 ];
 const LAST = STEPS.length - 1;
 
 const TITLES = ["Mr", "Mrs", "Miss", "Ms", "Other"];
 const CONTACTS = ["Email", "Phone", "WhatsApp"];
-const OTHER = "Other";
-const INTERESTS = [
-  "Gorilla Trekking",
-  "Chimpanzee Tracking",
-  "Safari",
-  "Hiking",
-  "City Tours",
-  "Culture",
-  "Honeymoon",
-  OTHER,
-];
-const BUDGETS = [
-  "Under $1,000 per person",
-  "$1,000 – $2,500 per person",
-  "$2,500 – $5,000 per person",
-  "Over $5,000 per person",
-  "Not sure yet",
-];
-const TRIP_GROUPS = [
-  { label: "Tours", options: TOURS.map((t) => t.title) },
-  { label: "Group trips", options: ALL_GROUP_EXPERIENCES.map((e) => e.title) },
-  { label: "Honeymoon & Family", options: ["Honeymoon", "Family trip"] },
-];
-const ALL_TRIPS = new Set(TRIP_GROUPS.flatMap((g) => g.options));
 
 // Today and the latest bookable date, filled in by the browser (prerendered HTML has neither).
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -76,17 +48,6 @@ const addYears = (value, n) => {
   return `${Number(y) + n}-${m}-${d}`;
 };
 // "2027-03-10" → "10 March 2027"
-const nice = (value) => {
-  if (!value) return "";
-  const [y, m, d] = value.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-};
-const nightsBetween = (a, b) =>
-  a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 86400000) : 0;
 const plural = (n, one, many) => `${n} ${Number(n) === 1 ? one : many}`;
 
 const NAME_RE = /^[\p{L}\p{M}]+(?:[ '’.-]+[\p{L}\p{M}]+)*\.?$/u;
@@ -101,14 +62,10 @@ const EMPTY = {
   email: "",
   phone: "",
   nationality: "",
-  trip: "",
-  interests: [],
-  otherActivity: "",
+  activities: "",
   arrivalDate: "",
   departureDate: "",
-  adults: "2",
-  children: "0",
-  budget: "",
+  adults: "1",
   similarExperience: "No",
   experienceDetails: "",
   specialRequests: "",
@@ -137,10 +94,8 @@ function validateStep(step, v, today) {
     if (!v.nationality) e.nationality = "Please select your nationality.";
   }
   if (step === 1) {
-    if (!v.interests.length)
-      e.interests = "Please select at least one interest.";
-    else if (v.interests.includes(OTHER) && !v.otherActivity.trim())
-      e.otherActivity = "Please tell us which activity you have in mind.";
+    if (!v.activities.trim())
+      e.activities = "Please tell us which activities interest you.";
     const latest = today && addYears(today, 3);
     if (!v.arrivalDate) e.arrivalDate = "Please choose your arrival date.";
     else if (!DATE_RE.test(v.arrivalDate))
@@ -162,9 +117,6 @@ function validateStep(step, v, today) {
       e.adults = "Please enter at least 1 adult.";
     else if (adults > 50)
       e.adults = "For more than 50 adults, please contact us.";
-    const children = Number(v.children || 0);
-    if (children > 20)
-      e.children = "For more than 20 children, please contact us.";
   }
   return e;
 }
@@ -176,13 +128,16 @@ export default function Booking() {
   const latest = today && addYears(today, 3);
   const [values, setValues] = useState(() => ({
     ...EMPTY,
-    trip: picked ?? "",
+    activities: picked ?? "",
   }));
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [termsOpen, setTermsOpen] = useState(false);
   const [termsAgreed, setTermsAgreed] = useState(false);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countryActive, setCountryActive] = useState(-1);
   const formRef = useRef(null);
   const cardRef = useRef(null);
   const headingRef = useRef(null);
@@ -193,17 +148,12 @@ export default function Booking() {
   const id = useId();
   const sent = status === "sent";
 
-  useEffect(() => {
-    if (document.querySelector(`link[href="${FONT_HREF}"]`)) return;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = FONT_HREF;
-    document.head.appendChild(link);
-  }, []);
   // A trip chosen on another page after this one was already open
   useEffect(() => {
     if (picked)
-      setValues((v) => (v.trip === picked ? v : { ...v, trip: picked }));
+      setValues((v) =>
+        v.activities === picked ? v : { ...v, activities: picked },
+      );
   }, [picked]);
   useEffect(() => {
     if (status === "error") alertRef.current?.focus();
@@ -216,14 +166,6 @@ export default function Booking() {
       card.scrollIntoView({ behavior: "smooth", block: "start" });
     headingRef.current?.focus({ preventScroll: true });
   }, [step, sent]);
-
-  const tripGroups = useMemo(
-    () =>
-      values.trip && !ALL_TRIPS.has(values.trip)
-        ? [{ label: "Your choice", options: [values.trip] }, ...TRIP_GROUPS]
-        : TRIP_GROUPS,
-    [values.trip],
-  );
 
   const set = (name, value) => {
     setValues((v) => ({ ...v, [name]: value }));
@@ -239,13 +181,39 @@ export default function Booking() {
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? `${id}-${name}-err` : undefined,
   });
-  const toggleInterest = (name) =>
-    set(
-      "interests",
-      values.interests.includes(name)
-        ? values.interests.filter((i) => i !== name)
-        : [...values.interests, name],
-    );
+  const filteredCountries = COUNTRIES.filter((country) =>
+    country.toLowerCase().includes(countrySearch.trim().toLowerCase()),
+  );
+  const chooseCountry = (country) => {
+    set("nationality", country);
+    setCountrySearch("");
+    setCountryOpen(false);
+    setCountryActive(-1);
+  };
+  const handleCountryKeyDown = (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setCountryOpen(true);
+      setCountryActive((index) =>
+        Math.min(index + 1, filteredCountries.length - 1),
+      );
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setCountryActive((index) =>
+        index < 0
+          ? filteredCountries.length - 1
+          : Math.max(index - 1, 0),
+      );
+    } else if (e.key === "Enter" && countryOpen && filteredCountries.length) {
+      e.preventDefault();
+      chooseCountry(
+        filteredCountries[countryActive] || filteredCountries[0],
+      );
+    } else if (e.key === "Escape") {
+      setCountryOpen(false);
+      setCountrySearch("");
+    }
+  };
 
   const goTo = (n) => {
     moved.current = true;
@@ -280,10 +248,7 @@ export default function Booking() {
     sending.current = true;
     setStatus("sending");
     const v = values;
-    const activities = [
-      ...v.interests.filter((i) => i !== OTHER),
-      ...(v.interests.includes(OTHER) ? [v.otherActivity.trim()] : []),
-    ].join(", ");
+    const activities = v.activities.trim();
     const timer = new AbortController();
     const timeout = setTimeout(() => timer.abort(), SEND_TIMEOUT_MS);
     try {
@@ -301,13 +266,10 @@ export default function Booking() {
           email: v.email.trim(),
           phone: v.phone.trim(),
           nationality: v.nationality,
-          trip: v.trip || "Not sure yet",
           activities,
           arrivalDate: v.arrivalDate,
           departureDate: v.departureDate,
           adults: Number(v.adults),
-          children: Number(v.children || 0),
-          budget: v.budget || "Not given",
           similarExperience: v.similarExperience,
           experienceDetails:
             v.similarExperience === "Yes" ? v.experienceDetails.trim() : "",
@@ -318,7 +280,7 @@ export default function Booking() {
       });
       if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
       trackBookingSubmit({
-        packageType: v.trip || activities,
+        packageType: activities,
         dates: `${v.arrivalDate} to ${v.departureDate}`,
       });
       moved.current = true;
@@ -331,14 +293,17 @@ export default function Booking() {
     }
   };
 
-  const current = STEPS[step];
-
   return (
     <section className="bk-page" aria-labelledby={`${id}-heading`}>
       <div className="bk-container">
+        <p className="bk-eyebrow">Begin Your Journey</p>
         <h1 id={`${id}-heading`} className="bk-title">
           Book Your Journey
         </h1>
+        <p className="bk-intro">
+          Tell us about your dream trip, and we'll craft a personalized
+          itinerary just for you.
+        </p>
 
         <Progress step={sent ? STEPS.length : step} />
 
@@ -349,14 +314,11 @@ export default function Booking() {
                 <Check size={26} strokeWidth={2.5} />
               </span>
               <h2 ref={headingRef} tabIndex={-1}>
-                Thank you, {values.name.trim().split(/\s+/)[0]}!
+                Submission Successful.
               </h2>
               <p>
-                Your booking request has been sent. We’ll contact you by{" "}
-                {values.preferredContact === "WhatsApp"
-                  ? "WhatsApp"
-                  : values.preferredContact.toLowerCase()}
-                .
+                Thank you, {values.name.trim()}! Your journey request has
+                been sent to our inbox.
               </p>
               <AnimatedButton to="/" className={`bk-btn ${BTN}`}>
                 Back to Home
@@ -384,8 +346,9 @@ export default function Booking() {
                   <span className="bk-sr">
                     Step {step + 1} of {STEPS.length}:{" "}
                   </span>
-                  {current.label}
+                  {STEP_DETAILS[step].title}
                 </h2>
+                <p>{STEP_DETAILS[step].subtitle}</p>
               </header>
 
               <div className="bk-step" key={step}>
@@ -415,7 +378,7 @@ export default function Booking() {
                       <Field
                         id={id}
                         name="name"
-                        label="Full name"
+                        label="Full Name"
                         required
                         error={errors.name}
                       >
@@ -470,94 +433,112 @@ export default function Booking() {
                       required
                       error={errors.nationality}
                     >
-                      <select
-                        {...field("nationality")}
-                        data-empty={!values.nationality || undefined}
-                        autoComplete="country-name"
+                      <div
+                        className="bk-country"
+                        onBlur={(e) => {
+                          if (!e.currentTarget.contains(e.relatedTarget)) {
+                            setCountryOpen(false);
+                            setCountrySearch("");
+                            setCountryActive(-1);
+                          }
+                        }}
                       >
-                        <option value="" disabled hidden>
-                          Select your country
-                        </option>
-                        {COUNTRIES.map((c) => (
-                          <option key={c}>{c}</option>
-                        ))}
-                      </select>
+                        <input
+                          id={`${id}-nationality`}
+                          name="nationality"
+                          type="text"
+                          role="combobox"
+                          value={
+                            countryOpen ? countrySearch : values.nationality
+                          }
+                          placeholder="Search or select your country"
+                          autoComplete="country-name"
+                          aria-autocomplete="list"
+                          aria-expanded={countryOpen}
+                          aria-controls={`${id}-country-options`}
+                          aria-activedescendant={
+                            countryActive >= 0
+                              ? `${id}-country-option-${countryActive}`
+                              : undefined
+                          }
+                          aria-invalid={
+                            errors.nationality ? true : undefined
+                          }
+                          aria-describedby={
+                            errors.nationality
+                              ? `${id}-nationality-err`
+                              : undefined
+                          }
+                          required
+                          onFocus={() => {
+                            setCountrySearch("");
+                            setCountryActive(-1);
+                            setCountryOpen(true);
+                          }}
+                          onChange={(e) => {
+                            setCountrySearch(e.target.value);
+                            setCountryActive(-1);
+                            setCountryOpen(true);
+                            set("nationality", "");
+                          }}
+                          onKeyDown={handleCountryKeyDown}
+                        />
+                        {countryOpen ? (
+                          <div
+                            id={`${id}-country-options`}
+                            className="bk-country__options"
+                            role="listbox"
+                            aria-label="Countries"
+                          >
+                            {filteredCountries.length ? (
+                              filteredCountries.map((country, index) => (
+                                <button
+                                  key={country}
+                                  type="button"
+                                  id={`${id}-country-option-${index}`}
+                                  role="option"
+                                  aria-selected={index === countryActive}
+                                  tabIndex={-1}
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => chooseCountry(country)}
+                                >
+                                  {country}
+                                </button>
+                              ))
+                            ) : (
+                              <p className="bk-country__empty" role="status">
+                                No countries found matching your search
+                              </p>
+                            )}
+                          </div>
+                        ) : null}
+                      </div>
                     </Field>
                   </div>
                 ) : null}
 
                 {step === 1 ? (
                   <div className="bk-fields">
-                    <Field id={id} name="trip" label="Preferred trip" optional>
-                      <select {...field("trip")}>
-                        <option value="">Not sure yet</option>
-                        {tripGroups.map((g) => (
-                          <optgroup key={g.label} label={g.label}>
-                            {g.options.map((o) => (
-                              <option key={o}>{o}</option>
-                            ))}
-                          </optgroup>
-                        ))}
-                      </select>
-                    </Field>
-
-                    <fieldset
-                      className="bk-field bk-choice"
-                      aria-describedby={
-                        errors.interests ? `${id}-interests-err` : undefined
-                      }
+                    <Field
+                      id={id}
+                      name="activities"
+                      label="Activities You're Interested In"
+                      required
+                      error={errors.activities}
                     >
-                      <legend>
-                        Interests
-                        <Req />
-                        <span className="bk-opt"> (select all that apply)</span>
-                      </legend>
-                      <div className="bk-checks">
-                        {INTERESTS.map((name) => (
-                          <label key={name} className="bk-check">
-                            <input
-                              type="checkbox"
-                              name="interests"
-                              value={name}
-                              checked={values.interests.includes(name)}
-                              onChange={() => toggleInterest(name)}
-                              aria-invalid={errors.interests ? true : undefined}
-                            />
-                            <span className="bk-check__box" aria-hidden="true">
-                              <Check size={13} strokeWidth={3} />
-                            </span>
-                            <span>{name}</span>
-                          </label>
-                        ))}
-                      </div>
-                      <ErrorText
-                        id={id}
-                        name="interests"
-                        error={errors.interests}
+                      <textarea
+                        {...field("activities")}
+                        maxLength={1500}
+                        placeholder="e.g. Gorilla Trekking, Safari, City Tours..."
+                        rows={3}
                       />
-                    </fieldset>
-
-                    {values.interests.includes(OTHER) ? (
-                      <Field
-                        id={id}
-                        name="otherActivity"
-                        label="Other activity"
-                        required
-                        error={errors.otherActivity}
-                      >
-                        <input
-                          {...field("otherActivity")}
-                          maxLength={200}
-                          placeholder="e.g. Bird watching"
-                        />
-                      </Field>
-                    ) : null}
+                    </Field>
 
                     <div className="bk-pair">
                       <Field
                         id={id}
                         name="arrivalDate"
-                        label="Arrival date"
+                        label="Arrival Date"
                         required
                         error={errors.arrivalDate}
                       >
@@ -582,7 +563,7 @@ export default function Booking() {
                       <Field
                         id={id}
                         name="departureDate"
-                        label="Departure date"
+                        label="Departure Date"
                         required
                         error={errors.departureDate}
                       >
@@ -611,7 +592,7 @@ export default function Booking() {
                       <Field
                         id={id}
                         name="adults"
-                        label="Adults"
+                        label="Number of Adults"
                         required
                         error={errors.adults}
                       >
@@ -623,41 +604,12 @@ export default function Booking() {
                           onSet={(n) => set("adults", n)}
                         />
                       </Field>
-                      <Field
-                        id={id}
-                        name="children"
-                        label="Children"
-                        optional
-                        error={errors.children}
-                      >
-                        <Counter
-                          {...field("children")}
-                          min={0}
-                          max={20}
-                          unit="child"
-                          onSet={(n) => set("children", n)}
-                        />
-                      </Field>
                     </div>
-
-                    <Field id={id} name="budget" label="Budget range" optional>
-                      <select
-                        {...field("budget")}
-                        data-empty={!values.budget || undefined}
-                      >
-                        <option value="" disabled hidden>
-                          Select a range
-                        </option>
-                        {BUDGETS.map((b) => (
-                          <option key={b}>{b}</option>
-                        ))}
-                      </select>
-                    </Field>
 
                     <Choice
                       id={id}
                       name="similarExperience"
-                      label="Have you taken a similar trip before?"
+                      label="Prior Similar Travels?"
                       options={["No", "Yes"]}
                       value={values.similarExperience}
                       onChange={set}
@@ -666,13 +618,13 @@ export default function Booking() {
                       <Field
                         id={id}
                         name="experienceDetails"
-                        label="Where and when?"
+                        label="Short Experience Details"
                         optional
                       >
                         <input
                           {...field("experienceDetails")}
                           maxLength={200}
-                          placeholder="e.g. Safari in Kenya, 2023"
+                          placeholder="e.g. Previous Safaris in Kenya..."
                         />
                       </Field>
                     ) : null}
@@ -681,11 +633,10 @@ export default function Booking() {
 
                 {step === 2 ? (
                   <div className="bk-fields">
-                    <Summary values={values} onEdit={goTo} />
                     <Choice
                       id={id}
                       name="preferredContact"
-                      label="Preferred contact method"
+                      label="Preferred Contact Method"
                       required
                       options={CONTACTS}
                       value={values.preferredContact}
@@ -694,7 +645,7 @@ export default function Booking() {
                     <Field
                       id={id}
                       name="specialRequests"
-                      label="Special requests"
+                      label="Special Requests"
                       optional
                       top
                     >
@@ -702,9 +653,10 @@ export default function Booking() {
                         {...field("specialRequests")}
                         rows={4}
                         maxLength={1500}
-                        placeholder="Dietary needs, accessibility, celebrations…"
+                        placeholder="Dietary needs, preferences, or questions..."
                       />
                     </Field>
+                    <Summary values={values} onEdit={goTo} />
 
                     {status === "error" ? (
                       <p
@@ -765,7 +717,7 @@ export default function Booking() {
                     ? "Continue"
                     : status === "sending"
                       ? "Sending…"
-                      : "Submit Booking"}
+                      : "Submit Request"}
                 </AnimatedButton>
               </div>
             </form>
@@ -831,7 +783,7 @@ function ErrorText({ id, name, error }) {
   ) : null;
 }
 
-/** A single field. Its label sits under the box; with `top` it is a bold heading above it. */
+/** A single field with its label above the control. */
 function Field({ id, name, label, required, optional, top, error, children }) {
   const caption = (
     <label htmlFor={`${id}-${name}`}>
@@ -842,9 +794,8 @@ function Field({ id, name, label, required, optional, top, error, children }) {
   );
   return (
     <div className={`bk-field${top ? " bk-field--top" : ""}`}>
-      {top ? caption : null}
+      {caption}
       {children}
-      {top ? null : caption}
       <ErrorText id={id} name={name} error={error} />
     </div>
   );
@@ -922,74 +873,40 @@ function Choice({ id, name, label, required, options, value, onChange }) {
 }
 
 function Summary({ values: v, onEdit }) {
-  const nights = nightsBetween(v.arrivalDate, v.departureDate);
-  const interests = [
-    ...v.interests.filter((i) => i !== OTHER),
-    ...(v.interests.includes(OTHER) ? [v.otherActivity.trim()] : []),
-  ].join(", ");
-  const groups = [
-    {
-      step: 0,
-      heading: "Guest",
-      items: [
-        ["Name", `${v.title} ${v.name.trim()}`],
-        ["Email", v.email.trim()],
-        ["Phone / WhatsApp", v.phone.trim()],
-        ["Nationality", v.nationality],
-      ],
-    },
-    {
-      step: 1,
-      heading: "Trip",
-      items: [
-        ["Preferred trip", v.trip || "Not sure yet"],
-        ["Interests", interests],
-        [
-          "Dates",
-          `${nice(v.arrivalDate)} – ${nice(v.departureDate)}${nights > 0 ? ` (${plural(nights, "night", "nights")})` : ""}`,
-        ],
-        [
-          "Travellers",
-          [
-            plural(v.adults, "adult", "adults"),
-            Number(v.children) > 0
-              ? plural(v.children, "child", "children")
-              : "",
-          ]
-            .filter(Boolean)
-            .join(", "),
-        ],
-        ["Budget", v.budget || "Not given"],
-        [
-          "Similar trip before",
-          v.similarExperience === "Yes" && v.experienceDetails.trim()
-            ? `Yes: ${v.experienceDetails.trim()}`
-            : v.similarExperience,
-        ],
-      ],
-    },
-  ];
   return (
-    <section className="bk-summary" aria-label="Your booking">
-      {groups.map((g) => (
-        <div key={g.heading} className="bk-summary__group">
-          <div className="bk-summary__head">
-            <h3>{g.heading}</h3>
-            <button type="button" onClick={() => onEdit(g.step)}>
-              Edit
-              <span className="bk-sr"> {g.heading.toLowerCase()} details</span>
+    <section className="bk-summary" aria-label="Journey Summary">
+      <div className="bk-summary__head">
+        <h3>Journey Summary</h3>
+      </div>
+      <dl>
+        <div>
+          <dt>Lead Guest</dt>
+          <dd>
+            <span>{`${v.title} ${v.name.trim()}`}</span>
+            <button type="button" onClick={() => onEdit(0)}>
+              Edit<span className="bk-sr"> guest details</span>
             </button>
-          </div>
-          <dl>
-            {g.items.map(([k, val]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{val || "—"}</dd>
-              </div>
-            ))}
-          </dl>
+          </dd>
         </div>
-      ))}
+        <div>
+          <dt>Group Size</dt>
+          <dd>
+            <span>{plural(v.adults, "adult", "adults")}</span>
+            <button type="button" onClick={() => onEdit(1)}>
+              Edit<span className="bk-sr"> group size</span>
+            </button>
+          </dd>
+        </div>
+        <div>
+          <dt>Selected Experiences</dt>
+          <dd>
+            <span>{v.activities.trim() || "—"}</span>
+            <button type="button" onClick={() => onEdit(1)}>
+              Edit<span className="bk-sr"> selected experiences</span>
+            </button>
+          </dd>
+        </div>
+      </dl>
     </section>
   );
 }
