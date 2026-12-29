@@ -226,14 +226,7 @@
   font-size: 21px;
 }
 
-/* ---------- How to Book (steps) + closing ---------- */
-.gt-band {
-  margin-top: 80px;
-  padding-bottom: 64px;
-  background: var(--navy-light, #031d3d);
-  border-top: 1px solid rgba(212, 165, 116, 0.14);
-  border-bottom: 1px solid rgba(212, 165, 116, 0.14);
-}
+/* ---------- How to Book steps ---------- */
 .gt-steps {
   position: relative;
   display: grid;
@@ -321,10 +314,6 @@
   }
   .gt-tile__body {
     padding: 20px 18px 18px;
-  }
-  .gt-band {
-    margin-top: 56px;
-    padding-bottom: 48px;
   }
   .gt-steps {
     grid-template-columns: 1fr;

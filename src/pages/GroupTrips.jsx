@@ -1,16 +1,20 @@
 import React from "react";
 import { motion as Motion } from "framer-motion";
+import { Calendar, Compass, FileText, UsersRound } from "lucide-react";
 import PageHero from "../components/PageHero";
+import BookingStepsFlow from "../components/BookingStepsFlow";
 import GroupCoverflow from "../components/group/GroupCoverflow";
 import GroupTile from "../components/group/GroupTile";
 import UpcomingAdventures from "../components/group/UpcomingAdventures";
-import { FactIcon, GroupSteps, Highlight } from "../components/group/GroupParts";
+import { FactIcon, Highlight } from "../components/group/GroupParts";
+import "../components/tours/TourDetail.css";
 import {
   GROUP_EXPERIENCES,
   GROUP_EXTRAS,
   GROUP_FACTS,
   GROUP_HERO,
   GROUP_INTRO,
+  GROUP_STEPS,
   GROUP_STEPS_TITLE,
 } from "../utilities/groupTrips";
 
@@ -23,6 +27,11 @@ import {
 
 const SIZE_FACTS = GROUP_FACTS.filter((f) => f.figure);
 const DATE_FACT = GROUP_FACTS.find((f) => f.icon === "calendar");
+const GROUP_STEP_ICONS = [Compass, Calendar, UsersRound, FileText];
+const GROUP_BOOKING_STEPS = GROUP_STEPS.map((step, i) => ({
+  ...step,
+  icon: GROUP_STEP_ICONS[i],
+}));
 
 const reveal = (i = 0) => ({
   initial: { opacity: 0, y: 18 },
@@ -88,13 +97,12 @@ export default function GroupTrips() {
       <UpcomingAdventures />
 
       {/* How to Book */}
-      <section className="gt-band" aria-labelledby="gt-steps">
-        <div className="gt-section">
-          <h2 id="gt-steps" className="gt-h2">
-            {GROUP_STEPS_TITLE}
-          </h2>
-          <GroupSteps />
+      <section className="ztd ztd-steps" aria-labelledby="gt-steps">
+        <div className="ztd-steps__head">
+          <span className="ztd-steps__accent" aria-hidden="true" />
+          <h2 id="gt-steps">{GROUP_STEPS_TITLE}</h2>
         </div>
+        <BookingStepsFlow steps={GROUP_BOOKING_STEPS} />
       </section>
     </div>
   );

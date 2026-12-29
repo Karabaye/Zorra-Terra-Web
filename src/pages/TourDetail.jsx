@@ -1,7 +1,8 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, { useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarCheck, ChevronDown, Compass, FileText, MapPin } from "lucide-react";
 import AnimatedButton from "../components/ui/AnimatedButton";
+import BookingStepsFlow from "../components/BookingStepsFlow";
 import { galleryPhotos, getGalleryImageProps } from "../components/gallery/galleryImageSources";
 import { getTourImageProps } from "../components/tours/tourImage";
 import { BOOKING_STEPS, durationLabelOf, getTour } from "../utilities/tours";
@@ -384,161 +385,20 @@ function PlanYourJourneyCard({ tour, duration }) {
 
 /* ───────────── After the reading column ───────────── */
 
-const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-// Fallback positions (4 equal columns in a 1200px row, 74px circles, 45px stagger)
-// so prerendered HTML already has sensible curves before client measurement runs.
-const FALLBACK_ICON_CENTERS = [
-  { cx: 139.5, cy: 37, r: 37 },
-  { cx: 446.5, cy: 82, r: 37 },
-  { cx: 753.5, cy: 37, r: 37 },
-  { cx: 1060.5, cy: 82, r: 37 },
-];
-
-/**
- * Curved dashed links between adjacent icon circles, alternating down / up / down.
- * Each curve starts/ends 12px outside a circle with a horizontal tangent, so with a
- * 45px stagger every point stays within y in [37, 82]: outside both circles and
- * strictly above the step titles (which start at y = 94 and y = 139).
- */
-function buildConnectorPaths(centers) {
-  const gap = 12;
-  const paths = [];
-  for (let i = 0; i < centers.length - 1; i += 1) {
-    const a = centers[i];
-    const b = centers[i + 1];
-    if (!a || !b) continue;
-    const x1 = a.cx + a.r + gap;
-    const y1 = a.cy;
-    const x2 = b.cx - b.r - gap;
-    const y2 = b.cy;
-    const dx = Math.max(0, x2 - x1);
-    const c1x = x1 + dx * 0.5;
-    const c2x = x2 - dx * 0.5;
-    paths.push(
-      `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${c1x.toFixed(1)} ${y1.toFixed(1)}, ${c2x.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`,
-    );
-  }
-  return paths;
-}
-
-// One icon family (lucide) and one line style for all four steps:
-// compass, document, calendar with check, location pin.
 const STEP_ICONS = [Compass, FileText, CalendarCheck, MapPin];
+const TOUR_BOOKING_STEPS = BOOKING_STEPS.map((step, i) => ({
+  ...step,
+  icon: STEP_ICONS[i] || Compass,
+}));
 
 function HowToBook() {
-  const flowRef = useRef(null);
-  const iconRefs = useRef([]);
-  const [geometry, setGeometry] = useState(() => ({
-    width: 1200,
-    height: 300,
-    paths: buildConnectorPaths(FALLBACK_ICON_CENTERS),
-  }));
-
-  useIsoLayoutEffect(() => {
-    const flow = flowRef.current;
-    if (!flow) return undefined;
-
-    const update = () => {
-      // Desktop flow is display:none on tablet/mobile; nothing to draw there.
-      if (flow.offsetWidth === 0 || flow.offsetHeight === 0) return;
-      const flowRect = flow.getBoundingClientRect();
-      const centers = iconRefs.current.map((el) => {
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        return {
-          cx: r.left - flowRect.left + r.width / 2,
-          cy: r.top - flowRect.top + r.height / 2,
-          r: r.width / 2,
-        };
-      });
-      if (centers.some((c) => !c)) return;
-      const next = {
-        width: flowRect.width,
-        height: flowRect.height,
-        paths: buildConnectorPaths(centers),
-      };
-      setGeometry((prev) =>
-        prev.width === next.width && prev.height === next.height && prev.paths.join("|") === next.paths.join("|")
-          ? prev
-          : next,
-      );
-    };
-
-    update();
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
-    ro?.observe(flow);
-    window.addEventListener("resize", update);
-    document.fonts?.ready?.then(update).catch(() => {});
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
   return (
     <section className="ztd-steps" aria-labelledby="ztd-how-to-book">
       <div className="ztd-steps__head">
         <span className="ztd-steps__accent" aria-hidden="true"></span>
         <h2 id="ztd-how-to-book">How to Book</h2>
       </div>
-
-      <div className="ztd-steps__flow" aria-label="Booking steps" ref={flowRef}>
-        <svg
-          className="ztd-steps__lines"
-          viewBox={`0 0 ${geometry.width} ${geometry.height}`}
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          {geometry.paths.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-        </svg>
-
-        <ol className="ztd-steps__list">
-          {BOOKING_STEPS.map((step, i) => {
-            const Icon = STEP_ICONS[i] || Compass;
-            const stagger = i % 2 === 1 ? " is-lower" : "";
-            return (
-              <li key={step.title} className={`ztd-step${stagger}`}>
-                <div
-                  className="ztd-step__icon"
-                  aria-hidden="true"
-                  ref={(el) => {
-                    iconRefs.current[i] = el;
-                  }}
-                >
-                  <Icon strokeWidth={1.6} />
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-
-      <div className="ztd-steps__flow ztd-steps__flow--mobile" aria-label="Booking steps">
-        <ol className="ztd-steps__list ztd-steps__list--mobile">
-          {BOOKING_STEPS.map((step, i) => {
-            const Icon = STEP_ICONS[i] || Compass;
-            return (
-              <li key={step.title} className="ztd-step ztd-step--mobile">
-                <div className="ztd-step__rail" aria-hidden="true">
-                  <div className="ztd-step__icon">
-                    <Icon strokeWidth={1.6} />
-                  </div>
-                  {i < BOOKING_STEPS.length - 1 ? <span className="ztd-step__line"></span> : null}
-                </div>
-                <div className="ztd-step__body">
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+      <BookingStepsFlow steps={TOUR_BOOKING_STEPS} />
 
       <p className="ztd-steps__note">
         Gorilla trekking and other permits are non-refundable once purchased. See our{" "}
