@@ -227,6 +227,10 @@
 }
 
 /* ---------- How to Book steps ---------- */
+.gt .ztd-steps {
+  padding-top: 72px;
+}
+
 .gt-steps {
   position: relative;
   display: grid;
@@ -276,6 +280,9 @@
 @media (max-width: 767px) {
   .gt-section {
     padding: 48px 16px 0;
+  }
+  .gt .ztd-steps {
+    padding-top: 56px;
   }
   .gt-intro {
     padding: 48px 16px 0;

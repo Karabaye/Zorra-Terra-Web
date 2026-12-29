@@ -31,7 +31,7 @@ const HOME_HERO = {
 // Scroll distance (px) over which the navbar fades from transparent to navy.
 const FADE = [0, 380];
 
-export default function Header() {
+export default function Header({ onMenuOpenChange }) {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, "") || "/";
   const isHome = path === "/";
@@ -57,6 +57,10 @@ export default function Header() {
     previousScrollY.current = window.scrollY;
     setNavHidden(false);
   }, [pathname]);
+
+  useEffect(() => {
+    onMenuOpenChange(open);
+  }, [open, onMenuOpenChange]);
 
   useEffect(() => {
     previousScrollY.current = window.scrollY;
