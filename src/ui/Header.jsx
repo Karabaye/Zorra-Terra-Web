@@ -55,6 +55,11 @@ export default function Header() {
 
   useEffect(() => {
     previousScrollY.current = window.scrollY;
+    setNavHidden(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    previousScrollY.current = window.scrollY;
     const onScroll = () => {
       const currentY = window.scrollY;
       if (currentY <= 0) {
@@ -66,7 +71,9 @@ export default function Header() {
 
       const scrollingDown = currentY > previousScrollY.current;
       previousScrollY.current = currentY;
-      if (open || navRef.current?.contains(document.activeElement)) {
+      const active = document.activeElement;
+      const keyboardFocus = navRef.current?.contains(active) && active.matches(":focus-visible");
+      if (open || keyboardFocus) {
         setNavHidden(false);
         return;
       }
@@ -99,7 +106,9 @@ export default function Header() {
       <Motion.nav
         ref={navRef}
         className={`zt-nav${navHidden && !open ? " is-hidden" : ""}`}
-        onFocusCapture={() => setNavHidden(false)}
+        onFocusCapture={(event) => {
+          if (event.target.matches(":focus-visible")) setNavHidden(false);
+        }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
