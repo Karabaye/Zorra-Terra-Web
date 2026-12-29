@@ -50,7 +50,7 @@
 .gt-intro__lead {
   max-width: 860px;
   margin: 0 auto;
-  text-align: left;
+  text-align: center;
   text-wrap: pretty;
   font-family: var(--body-font);
   font-weight: 300;

@@ -49,7 +49,7 @@ const rise = {
 const shade = (overlay = 0.3) =>
   `linear-gradient(to bottom, rgba(2, 23, 50, ${Math.max(0.55, overlay)}) 0%, rgba(2, 23, 50, ${overlay}) 28%, rgba(2, 23, 50, ${overlay}) 62%, rgba(2, 23, 50, ${Math.max(0.42, overlay)}) 100%)`;
 
-export default function PageHero({ eyebrow, title, subtitle, description, image, size = "medium", plain = false, children }) {
+export default function PageHero({ eyebrow, title, subtitle, description, descriptionAlign = "left", image, size = "medium", plain = false, children }) {
   const sectionRef = useRef(null);
   const photo = plain || !image ? null : getHeroImage(image);
   const isCompact = plain || size === "small" || size === "short";
@@ -126,7 +126,12 @@ export default function PageHero({ eyebrow, title, subtitle, description, image,
           {title}
         </Motion.h1>
         {body && (
-          <Motion.p variants={rise} custom={2} className="zt-desc mt-5 max-w-2xl">
+          <Motion.p
+            variants={rise}
+            custom={2}
+            className="zt-desc mt-5 max-w-2xl"
+            style={{ textAlign: descriptionAlign }}
+          >
             {body}
           </Motion.p>
         )}

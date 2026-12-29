@@ -12,6 +12,7 @@ export default function CancellationPolicy() {
         size="medium"
         title="Cancellation & Refund Framework"
         description="Understanding our approach to cancellations, itinerary modifications, and government-regulated park permits for Rwanda travel."
+        descriptionAlign="center"
         plain
       />
 

@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { motion as Motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Check, Info } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import PageHero from "../components/PageHero";
 import AnimatedButton from "../components/ui/AnimatedButton";
 import {
@@ -16,7 +16,7 @@ import "../components/honeymoon/HoneymoonFamily.css";
 
 /*
   Honeymoon & Family (/honeymoon-family), a scroll story:
-  hero → intro (large, centred, "Scroll") → Honeymoon / Family / Itinerary rows, text and photo
+  hero → intro → Honeymoon / Family / Itinerary rows, text and photo
   on alternating sides; each photo wipes in and the text drifts up as the row scrolls into view →
   Request Quote. Text: utilities/honeymoonFamily.js (owner’s document).
 */
@@ -49,9 +49,6 @@ export default function HoneymoonFamily() {
         >
           {HF_INTRO}
         </Motion.p>
-        <span className="hf-scroll" aria-hidden="true">
-          Scroll <ArrowDown size={14} strokeWidth={1.8} />
-        </span>
       </section>
 
       <FeatureRow
