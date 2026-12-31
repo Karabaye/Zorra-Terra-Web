@@ -186,15 +186,11 @@ export default function ContactPage() {
       <section className="px-4 pt-14 pb-16 sm:px-6 md:pt-16 md:pb-16">
         <div className="mx-auto max-w-[1152px]">
           <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-            <p className="text-[11px] font-semibold tracking-[0.24em] text-[#D4A574] uppercase">
-              Direct Line to Kigali
-            </p>
-            <h1 className="font-display mt-3 text-4xl font-normal leading-tight text-white sm:text-5xl">
-              Contact Zoravia
+            <h1 className="font-display text-4xl font-normal leading-tight text-white sm:text-5xl">
+              Let's Plan Your Rwanda Journey
             </h1>
-            <p className="zt-desc mx-auto mt-4 max-w-2xl text-white/80 !text-center">
-              Reach out to our on-ground team in Rwanda to start crafting your
-              bespoke safari, primate trek, or personalized journey.
+            <p className="zt-desc mx-auto mt-4 max-w-[760px] text-white/80 !text-center">
+              Whether you're dreaming of a wildlife safari, a gorilla trekking adventure, a cultural escape or a tailor-made holiday, our team in Rwanda is here to help bring your journey to life. Get in touch and let's start planning an experience shaped around you.
             </p>
           </header>
 

@@ -5,7 +5,7 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
-import { Expand } from "lucide-react";
+import { Expand, Instagram } from "lucide-react";
 import { galleryCategories } from "../utilities/galleryData";
 import {
   galleryPhotos,
@@ -104,6 +104,40 @@ export default function Gallery() {
               ))}
             </Motion.div>
           </AnimatePresence>
+        </div>
+      </section>
+
+      <section className="bg-[#021732] px-6 py-[56px] text-center sm:px-8 sm:py-[72px]">
+        <div className="mx-auto max-w-2xl">
+          <span
+            className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A574]/65 bg-[#031d3d] text-[#D4A574]"
+            aria-hidden="true"
+          >
+            <Instagram size={24} strokeWidth={1.6} />
+          </span>
+          <h2 className="font-display mt-6 text-3xl font-light leading-tight text-white sm:text-4xl">
+            Follow Our Journeys on Instagram
+          </h2>
+          <p className="zt-desc mx-auto mt-4 max-w-xl text-white/80">
+            See more moments from the road, new trips and stories from Rwanda.
+          </p>
+          <a
+            href="https://www.instagram.com/zoraviajourneys.rw/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ab-btn ab-btn--primary mt-7 inline-flex gap-2 rounded-xl px-8 py-3.5 text-[15px] font-bold tracking-wide"
+          >
+            <span className="ab-label">@zoraviajourneys.rw</span>
+            <span className="ab-arrow" aria-hidden="true">
+              <svg className="ab-a1" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <svg className="ab-a2" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
       </section>
 
@@ -284,7 +318,7 @@ function GalleryCta() {
         <Motion.p
           variants={fadeUp}
           custom={2}
-          className="zt-desc mt-6 max-w-2xl"
+          className="zt-desc mx-auto mt-6 max-w-2xl text-center"
         >
           Tell us what you dream of seeing and we will plan every detail of the
           journey, so all you have to do is be there.
