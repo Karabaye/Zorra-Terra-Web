@@ -99,15 +99,17 @@
 }
 .hx-experience-item {
   display: flex;
+  flex-direction: column;
 }
 .hx-experience {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   min-width: 0;
   min-height: 240px;
-  padding: 8px 12px;
+  padding: 8px 12px 36px;
   color: var(--desc-color, #f7f1e8);
   text-align: center;
   text-decoration: none;
@@ -139,18 +141,23 @@
   text-wrap: balance;
 }
 .hx-experience__text {
+  flex: 1;
   max-width: 36ch;
   margin-top: 14px;
+  padding-bottom: 18px;
   color: rgba(247, 241, 232, 0.86);
   font-size: clamp(15px, 1.25vw, 17px);
   line-height: 1.75;
   text-wrap: pretty;
 }
 .hx-experience__link {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 18px;
+  transform: translateX(-50%);
   color: var(--hm-gold, #d4a574);
   font-size: 12px;
   font-weight: 700;

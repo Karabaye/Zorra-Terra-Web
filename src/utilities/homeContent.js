@@ -32,42 +32,42 @@ export const HOME_EXPLORE = {
     {
       icon: "primates",
       title: "Gorillas & Primates",
-      text: "Meet mountain gorillas and chimpanzees in their forest home.",
+      text: "Encounter Mountain Gorillas, Chimpanzees and Golden Monkeys in their natural habitats.",
       link: "Explore trips",
       to: "/tours?filter=gorillas",
     },
     {
       icon: "safari",
       title: "Safari",
-      text: "Spot Rwanda’s wildlife on a classic Akagera game drive.",
+      text: "Discover Africa's iconic wildlife, including the Big Five, on game drives in Akagera National Park.",
       link: "Explore trips",
       to: "/tours?filter=safari",
     },
     {
       icon: "outdoors",
       title: "Hiking & Outdoors",
-      text: "Hike volcanic trails, rainforest paths and the Thousand Hills.",
+      text: "Explore volcanic landscapes, national parks, natural forests and Rwanda's breathtaking trails across a thousand hills.",
       link: "Explore trips",
       to: "/tours?filter=hiking",
     },
     {
       icon: "culture",
       title: "Culture & City",
-      text: "Discover Kigali’s history, creative spirit and everyday life.",
+      text: "Discover Kigali through city tours, history, culture, economics, and authentic community experiences.",
       link: "Explore trips",
       to: "/tours?filter=culture",
     },
     {
       icon: "family",
       title: "Honeymoon & Family",
-      text: "Enjoy thoughtful private escapes and memorable family adventures.",
+      text: "Enjoy thoughtfully curated private escapes and unforgettable family adventures.",
       link: "Plan your trip",
       to: "/honeymoon-family",
     },
     {
       icon: "groups",
       title: "Group Trips",
-      text: "Share Rwanda’s best adventures with friends and fellow travellers.",
+      text: "Travel with friends or connect with fellow adventurers on memorable group journeys.",
       link: "See group trips",
       to: "/group-trips",
     },
@@ -200,7 +200,7 @@ export const HOME_BOOKING = {
  */
 export const HOME_TESTIMONIALS = {
   label: "",
-  heading: "Testimonials",
+  heading: "Guest Experiences",
   items: [],
   // Shown only while there is no approved review (no invented reviews, no placeholders).
   empty: {
