@@ -78,9 +78,12 @@ function tripCard(trip) {
   return {
     tour,
     title: trip.title ?? tour.title,
-    duration: durationLabelOf(tour),
+    duration: trip.duration ?? durationLabelOf(tour),
     text: trip.text ?? tour.cardSummary,
-    location: tour.location ?? "Rwanda",
+    location: trip.location ?? tour.location ?? "Rwanda",
+    minimumAge: trip.minimumAge,
+    buttonLabel: trip.buttonLabel,
+    note: trip.note,
   };
 }
 
@@ -168,20 +171,11 @@ function Explore() {
 
 function PopularTrips() {
   const bySlug = new Map(HOME_POPULAR.trips.map((trip) => [trip.slug, trip]));
-  const cards = [...HOME_POPULAR.slider, ...HOME_POPULAR.tiles].map((slug) =>
-    tripCard(bySlug.get(slug)),
+  const cards = HOME_POPULAR.cardOrder.map((slug) =>
+    slug === HOME_POPULAR.gorillaCard.slug
+      ? HOME_POPULAR.gorillaCard
+      : tripCard(bySlug.get(slug)),
   );
-  const gorillaCard = {
-    slug: "home-gorilla-trekking",
-    title: "1-Day Gorilla Trekking",
-    duration: "1 Day",
-    location: "Volcanoes National Park",
-    text: "Trek through the forest of Volcanoes National Park with a guide and spend one hour with a mountain gorilla family. Minimum age 15. Subject to gorilla permit availability.",
-    imageAlt: "Close portrait of a mountain gorilla looking to the side, surrounded by green leaves.",
-    photo: { gallery: "volcanoes-gorilla-portrait" },
-  };
-  const akageraIndex = cards.findIndex((card) => card.tour.slug === "akagera-1day-bigfive-safari");
-  cards.splice(akageraIndex + 1, 0, gorillaCard);
 
   return (
     <section className="pt" aria-labelledby="hm-popular">
@@ -227,16 +221,25 @@ function PopularTrips() {
                       {card.location}
                     </span>
                   ) : null}
+                  {card.minimumAge ? (
+                    <span className="pt-card__detail">
+                      <MapPin size={15} strokeWidth={1.7} aria-hidden="true" />
+                      {card.minimumAge}
+                    </span>
+                  ) : null}
                 </span>
-                <span className="pt-card__footer">
+                <span className={`pt-card__footer${card.note ? " pt-card__footer--special" : ""}`}>
                   <Link
                     to="/booking"
                     state={{ packageName: card.title }}
                     className="pt-card__cta"
                   >
-                    {HOME_POPULAR.button}
+                    {card.buttonLabel ?? HOME_POPULAR.button}
                     <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   </Link>
+                  {card.note ? (
+                    <small className="pt-card__note">{card.note}</small>
+                  ) : null}
                 </span>
               </span>
             </article>
