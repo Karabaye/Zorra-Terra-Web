@@ -1,19 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  motion as Motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import {
   ArrowRight,
   Clock3,
   ChevronLeft,
   ChevronRight,
+  CalendarCheck,
+  Compass,
+  FileText,
   MapPin,
   Star,
+  UserRound,
 } from "lucide-react";
 import AnimatedButton from "../components/ui/AnimatedButton";
+import BookingStepsFlow from "../components/BookingStepsFlow";
 import { EXPERIENCE_ICONS } from "../components/home/ExperienceIcons";
 import { groupPhotoProps } from "../components/group/groupPhotos";
 import { getTourImageProps } from "../components/tours/tourImage";
@@ -26,6 +27,7 @@ import {
 } from "../utilities/homeContent";
 import "../components/home/Home.css";
 import "../components/home/HomeSections.css";
+import "../components/tours/TourDetail.css";
 
 /*
   Home (/). The hero video and its text live in ui/Header.jsx. Below it:
@@ -223,12 +225,12 @@ function PopularTrips() {
                   ) : null}
                   {card.minimumAge ? (
                     <span className="pt-card__detail">
-                      <MapPin size={15} strokeWidth={1.7} aria-hidden="true" />
+                      <UserRound size={15} strokeWidth={1.7} aria-hidden="true" />
                       {card.minimumAge}
                     </span>
                   ) : null}
                 </span>
-                <span className={`pt-card__footer${card.note ? " pt-card__footer--special" : ""}`}>
+                <span className={`pt-card__footer${card.note ? " pt-card__footer--special" : ""}${index < 2 ? " pt-card__footer--reserve" : ""}`}>
                   <Link
                     to="/booking"
                     state={{ packageName: card.title }}
@@ -298,73 +300,24 @@ function SliderNav({ active, go, labels, prevLabel, nextLabel, className = "" })
 /* ---------- 4. How to Book with Us ---------- */
 
 /*
-  Stacking cards, after the StackingCards template the user chose: every step is a large
-  rounded card (text on the left, rounded photo on the right) in a sticky item, each one
-  sitting a little lower than the one before. As you scroll, the next card slides over and
-  the earlier ones shrink slightly from the top, so they stack.
-  Card colours: the approved trust-panel palette (brand green, navy, gold, dark green).
+  The shared booking-step flow used by the tour and Group Trips pages. Home adds its
+  step numbers to the circles; the icons and text remain the owner's exact copy.
 */
 
-const STACK_SCALE = 0.03; // the template’s scaleMultiplier
-
-/** One step: a sticky item whose card shrinks from the top as the following cards arrive. */
-function BookingCard({ step, index, total, progress }) {
-  const scaleTo = 1 - (total - index) * STACK_SCALE;
-  const scale = useTransform(progress, [index * (1 / total), 1], [1, scaleTo]);
-  return (
-    <li className="bk-item" style={{ "--i": index }}>
-      <Motion.article
-        className={`bk-card bk-card--${index + 1}`}
-        style={{ scale }}
-      >
-        <div className="bk-card__copy">
-          <h3 className="bk-card__title">{step.title}</h3>
-          <p className="bk-card__text">{step.text}</p>
-        </div>
-        <div className="bk-card__media">
-          <img
-            {...photoProps(step.photo, "(min-width: 640px) 520px, 90vw")}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            style={{ objectPosition: step.position }}
-          />
-        </div>
-      </Motion.article>
-    </li>
-  );
-}
-
 function HowToBook() {
-  const { steps } = HOME_BOOKING;
-  const listRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ["start start", "end end"],
-  });
+  const icons = [Compass, FileText, CalendarCheck, MapPin];
+  const steps = HOME_BOOKING.steps.map((step, i) => ({
+    ...step,
+    icon: icons[i],
+  }));
 
   return (
-    <section className="bk" aria-labelledby="hm-booking">
-      <div className="hx-wrap bk__head">
-        <ScriptHead
-          id="hm-booking"
-          heading={HOME_BOOKING.heading}
-          subline={HOME_BOOKING.subline}
-        />
+    <section className="ztd ztd-steps hm-booking" aria-labelledby="hm-booking">
+      <div className="ztd-steps__head">
+        <span className="ztd-steps__accent" aria-hidden="true" />
+        <h2 id="hm-booking">{HOME_BOOKING.heading}</h2>
       </div>
-
-      <ol ref={listRef} className="bk__list">
-        {steps.map((step, i) => (
-          <BookingCard
-            key={step.title}
-            step={step}
-            index={i}
-            total={steps.length}
-            progress={scrollYProgress}
-          />
-        ))}
-      </ol>
-
+      <BookingStepsFlow steps={steps} showNumbers />
     </section>
   );
 }

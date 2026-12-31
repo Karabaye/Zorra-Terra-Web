@@ -30,7 +30,7 @@ function buildConnectorPaths(centers) {
   return paths;
 }
 
-export default function BookingStepsFlow({ steps }) {
+export default function BookingStepsFlow({ steps, showNumbers = false }) {
   const flowRef = useRef(null);
   const iconRefs = useRef([]);
   const [geometry, setGeometry] = useState(() => ({
@@ -107,6 +107,11 @@ export default function BookingStepsFlow({ steps }) {
                   }}
                 >
                   <Icon strokeWidth={1.6} />
+                  {showNumbers ? (
+                    <span className="ztd-step__number" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                  ) : null}
                 </div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -125,6 +130,11 @@ export default function BookingStepsFlow({ steps }) {
                 <div className="ztd-step__rail" aria-hidden="true">
                   <div className="ztd-step__icon">
                     <Icon strokeWidth={1.6} />
+                    {showNumbers ? (
+                      <span className="ztd-step__number" aria-hidden="true">
+                        {i + 1}
+                      </span>
+                    ) : null}
                   </div>
                   {i < steps.length - 1 ? <span className="ztd-step__line" /> : null}
                 </div>
