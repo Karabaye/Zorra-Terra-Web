@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { motion as Motion, useScroll, useTransform } from "framer-motion";
-import { Compass, Heart, MapPin } from "lucide-react";
+import { Compass, Leaf, UsersRound } from "lucide-react";
 import PageHero from "../components/PageHero";
 import AnimatedButton from "../components/ui/AnimatedButton";
 import PromiseTimeline from "../components/about/PromiseTimeline";
@@ -84,7 +84,7 @@ const PHOTOS = {
     position: "62% 38%",
   },
 };
-const BEYOND_ICONS = [Heart, MapPin, Compass];
+const BEYOND_ICONS = [UsersRound, Compass, Leaf];
 
 function Photo({ photo, sizes, alt = "", className }) {
   const { position, ...props } = photo;
@@ -195,9 +195,17 @@ export default function About() {
             {ABOUT_BEYOND.title}
           </Motion.h2>
           <span className="ab-rule ab-rule--center" aria-hidden="true" />
-          <Motion.p className="ab-desc ab-beyond__intro" {...reveal(1)}>
-            {ABOUT_BEYOND.intro}
-          </Motion.p>
+          <div className="ab-beyond__intro">
+            {ABOUT_BEYOND.paragraphs.map((text, i) => (
+              <Motion.p
+                key={text}
+                className="ab-desc ab-beyond__paragraph"
+                {...reveal(i + 1)}
+              >
+                {text}
+              </Motion.p>
+            ))}
+          </div>
           <ul className="ab-points">
             {ABOUT_BEYOND.points.map((text, i) => {
               const Icon = BEYOND_ICONS[i];
@@ -211,6 +219,15 @@ export default function About() {
               );
             })}
           </ul>
+          <Motion.div className="ab-beyond__cta" {...reveal(5)}>
+            <p>{ABOUT_BEYOND.cta}</p>
+            <AnimatedButton
+              to="/tours"
+              className={`${BTN} border`}
+            >
+              Explore Our Experiences
+            </AnimatedButton>
+          </Motion.div>
         </div>
       </section>
 
