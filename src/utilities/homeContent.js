@@ -122,8 +122,6 @@ export const HOME_POPULAR = {
     duration: "1 Day",
     location: "Volcanoes National Park, Rwanda",
     minimumAge: "Minimum age: 15 years",
-    buttonLabel: "Check Availability & Book Now",
-    note: "Advance booking recommended. Gorilla permits are subject to availability.",
     imageAlt: "Close portrait of a mountain gorilla looking to the side, surrounded by green leaves.",
     photo: { gallery: "volcanoes-gorilla-portrait" },
   },

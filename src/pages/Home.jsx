@@ -230,7 +230,7 @@ function PopularTrips() {
                     </span>
                   ) : null}
                 </span>
-                <span className={`pt-card__footer${card.note ? " pt-card__footer--special" : ""}${index < 2 ? " pt-card__footer--reserve" : ""}`}>
+                <span className="pt-card__footer">
                   <Link
                     to="/booking"
                     state={{ packageName: card.title }}
@@ -239,9 +239,6 @@ function PopularTrips() {
                     {card.buttonLabel ?? HOME_POPULAR.button}
                     <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   </Link>
-                  {card.note ? (
-                    <small className="pt-card__note">{card.note}</small>
-                  ) : null}
                 </span>
               </span>
             </article>
