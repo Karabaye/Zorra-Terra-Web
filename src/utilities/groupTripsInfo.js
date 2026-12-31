@@ -28,7 +28,7 @@ const AKAGERA_HIGHLIGHTS = [
 const AKAGERA_TIPS = [
   // owner (1-Day Akagera tour)
   "Park payments are cashless.",
-  "Wear neutral colors (beige, green, brown). Avoid red, blue and bright colors.",
+  "Wear neutral colours (beige, green, brown). Avoid red, blue and bright colours.",
   "Bring sunscreen, insect repellent, and a light jacket for cold mornings.",
   "Bring a reusable bottle. The park discourages plastic.",
   // park

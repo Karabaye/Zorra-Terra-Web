@@ -666,8 +666,11 @@
 }
 
 /* ---------- Bigogwe sample: tour-page layout, page-only overrides ---------- */
-.gx-bigogwe .ztd-layout {
+.gx-redesign .ztd-layout {
   padding-top: 48px;
+}
+.gx-redesign .ztd-back {
+  font-size: 13px;
 }
 .gx-bigogwe__photo {
   width: 100%;
@@ -706,6 +709,39 @@
   font-size: 13px;
   color: var(--gold);
 }
+.gx-bigogwe__glance .gx-glance__row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.gx-bigogwe__glance .gx-glance dt {
+  margin: 0;
+}
+.gx-bigogwe__glance .gx-glance dd {
+  margin: 0;
+}
+.gx-redesign__volcano {
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.gx-redesign__volcano + .gx-redesign__volcano {
+  padding-top: 18px;
+}
+.gx-redesign__volcano:last-of-type {
+  border-bottom: 0;
+}
+.gx-redesign__volcano h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--gold);
+}
+.gx-redesign__volcano p {
+  margin: 0;
+}
 .gx-bigogwe__glance .gx-glance dd {
   font-size: 15.5px;
 }
@@ -723,6 +759,13 @@
 }
 .gx-bigogwe__steps {
   padding-top: 64px;
+}
+
+@media (max-width: 640px) {
+  .gx-bigogwe__glance .gx-glance__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
 /* ---------- More group experiences ---------- */

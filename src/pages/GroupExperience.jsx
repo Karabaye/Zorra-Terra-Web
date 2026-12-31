@@ -84,6 +84,7 @@ function ExperiencePage({ exp }) {
   const more = useMemo(() => moreGroupExperiences(exp.slug), [exp.slug]);
   if (exp.slug === "bigogwe-golden-monkey")
     return <BigogwePage exp={exp} info={info} more={more} />;
+  return <GenericGroupPage exp={exp} info={info} more={more} />;
   return (
     <div className="ztd gx">
       <header className="ztd-hero ztd-hero--plain gx-hero">
@@ -166,9 +167,213 @@ function SpecialPoints({ items }) {
   return (
     <ul className="ztd-rhythm">
       {items.map((item, i) => (
-        <li key={`${item}-${i}`}>{item}</li>
+        <li key={`${item}-${i}`}>
+          {item.charAt(0).toUpperCase() + item.slice(1)}
+        </li>
       ))}
     </ul>
+  );
+}
+
+function VolcanoPoints({ volcanoes, note }) {
+  return (
+    <>
+      {volcanoes.map((v) => (
+        <section key={v.name} className="gx-redesign__volcano">
+          <h3>{v.name} — {v.height}</h3>
+          <p>{v.text}</p>
+        </section>
+      ))}
+      {note ? <p className="ztd-note">{note}</p> : null}
+    </>
+  );
+}
+
+function GenericOverview({ exp, info }) {
+  const notes = exp.slug === "volcano-hiking" ? [] : (exp.notes ?? []);
+  return (
+    <>
+      <p>{exp.description}</p>
+      {notes.length ? <SpecialPoints items={notes} /> : null}
+      {exp.link ? (
+        <AnimatedButton
+          to={exp.link.to}
+          variant="outline"
+          className="gx-link gap-2 rounded-lg border px-6 py-3 text-[13px] font-bold tracking-[0.12em] uppercase"
+        >
+          {exp.link.label}
+        </AnimatedButton>
+      ) : null}
+    </>
+  );
+}
+
+function GenericGroupPage({ exp, info, more }) {
+  const rows = [
+    { label: "Overview", body: <GenericOverview exp={exp} info={info} /> },
+  ];
+  if (info.highlights?.length)
+    rows.push({ label: "Highlights", body: <SpecialPoints items={info.highlights} /> });
+  if (exp.includes?.length)
+    rows.push({ label: "What's Included", body: <SpecialPoints items={exp.includes} /> });
+  if (exp.optional?.length)
+    rows.push({ label: "Optional Extras", body: <SpecialPoints items={exp.optional} /> });
+  if (exp.slug === "volcano-hiking") {
+    rows.push({
+      label: "Choose Your Volcano",
+      body: (
+        <VolcanoPoints
+          volcanoes={info.volcanoes ?? []}
+          note={exp.notes?.[0]}
+        />
+      ),
+    });
+  }
+  if (info.about?.length) {
+    rows.push({
+      label: info.aboutTitle,
+      body: (
+        <>
+          {info.about.map((text) => (
+            <p key={text.slice(0, 40)}>{text}</p>
+          ))}
+        </>
+      ),
+    });
+  }
+  if (info.tips?.length)
+    rows.push({ label: "Good to Know", body: <SpecialPoints items={info.tips} /> });
+
+  const galleryPhoto = exp.photo?.gallery
+    ? photoById.get(exp.photo.gallery)
+    : null;
+  const photoProps = galleryPhoto
+    ? getGalleryImageProps(galleryPhoto, "(min-width: 1100px) 540px, 100vw")
+    : exp.photo
+      ? groupPhotoProps(exp.photo, "(min-width: 1100px) 540px, 100vw")
+      : null;
+  const photoAlt = galleryPhoto?.alt ?? exp.title;
+  const photoCredit = exp.photo?.credit;
+  const query = encodeURIComponent(info.map ?? "");
+
+  return (
+    <div className="ztd gx gx-redesign">
+      <header className="ztd-hero ztd-hero--plain">
+        <div className="ztd-hero__inner">
+          <Link to="/group-trips" className="ztd-back">
+            <Arrow left /> Back to group trips
+          </Link>
+          <h1>{exp.title}</h1>
+        </div>
+      </header>
+
+      <div className="ztd-layout">
+        <article className="ztd-article">
+          <JourneyAccordion rows={rows} />
+        </article>
+
+        <aside className="ztd-aside" aria-label={`${exp.title} photo and trip details`}>
+          <div className="ztd-aside__media">
+            {photoProps ? (
+              <img
+                {...photoProps}
+                alt={photoAlt}
+                className="gx-bigogwe__photo"
+                loading="eager"
+                decoding="async"
+              />
+            ) : null}
+            {photoCredit ? (
+              <p className="gx-bigogwe__credit">
+                Photo:{" "}
+                <a href={photoCredit.page} target="_blank" rel="noopener noreferrer">
+                  {photoCredit.author}
+                </a>
+                ,{" "}
+                <a href={photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer license">
+                  {photoCredit.license}
+                </a>
+              </p>
+            ) : null}
+          </div>
+          <GenericGlance exp={exp} info={info} query={query} />
+        </aside>
+      </div>
+
+      <GenericHowToBook />
+
+      <section className="gx-more" aria-labelledby="gx-more-title">
+        <h2 id="gx-more-title">More group experiences</h2>
+        <div className="gt-tiles gt-tiles--three">
+          {more.map((item) => (
+            <GroupTile key={item.slug} item={item} sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function GenericGlance({ exp, info, query }) {
+  const rows = [
+    ...(info.glance ?? []),
+    ...(info.bestTime ? [{ label: "Best time", value: info.bestTime }] : []),
+    { label: "Small group", value: GROUP_FACTS[0].short },
+    { label: "Large group", value: GROUP_FACTS[1].short },
+    { label: "Dates", value: GROUP_FACTS[2].short },
+  ];
+  return (
+    <div className="ztd-aside__panel">
+      <div className="ztd-side gx-bigogwe__glance">
+        <div className="ztd-side__body">
+          <h2 className="gx-bigogwe__glance-title">At a Glance</h2>
+          <dl className="gx-glance">
+            {rows.map((row) => (
+              <div key={row.label} className="gx-glance__row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="ztd-side__actions">
+          {info.map ? (
+            <a
+              className="gx-bigogwe__map-link"
+              href={`https://www.google.com/maps/search/?api=1&query=${query}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Google Maps
+            </a>
+          ) : null}
+          <AnimatedButton
+            to="/booking"
+            state={{ packageName: exp.title }}
+            className="gx-bigogwe__cta w-full gap-2 rounded-lg px-4 py-3.5 text-[13px] font-bold tracking-[0.12em] uppercase"
+          >
+            Request a Quote
+          </AnimatedButton>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GenericHowToBook() {
+  const icons = [Compass, Calendar, UsersRound, FileText];
+  const steps = GROUP_STEPS.map((step, i) => ({
+    ...step,
+    icon: icons[i],
+  }));
+  return (
+    <section className="ztd ztd-steps gx-bigogwe__steps" aria-labelledby="gx-redesign-book">
+      <div className="ztd-steps__head">
+        <span className="ztd-steps__accent" aria-hidden="true" />
+        <h2 id="gx-redesign-book">How to Book</h2>
+      </div>
+      <BookingStepsFlow steps={steps} />
+    </section>
   );
 }
 
@@ -196,7 +401,7 @@ function BigogwePage({ exp, info, more }) {
   const query = encodeURIComponent(info.map ?? "Kinigi, Musanze, Rwanda");
 
   return (
-    <div className="ztd gx gx-bigogwe">
+    <div className="ztd gx gx-bigogwe gx-redesign">
       <header className="ztd-hero ztd-hero--plain">
         <div className="ztd-hero__inner">
           <Link to="/group-trips" className="ztd-back">
