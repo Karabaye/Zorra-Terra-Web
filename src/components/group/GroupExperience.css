@@ -717,9 +717,12 @@
 }
 .gx-bigogwe__glance .gx-glance dt {
   margin: 0;
+  text-align: left;
+  white-space: nowrap;
 }
 .gx-bigogwe__glance .gx-glance dd {
   margin: 0;
+  text-align: right;
 }
 .gx-redesign__volcano {
   padding: 0 0 18px;
@@ -765,6 +768,13 @@
   .gx-bigogwe__glance .gx-glance__row {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+  .gx-bigogwe__glance .gx-glance dt,
+  .gx-bigogwe__glance .gx-glance dd {
+    text-align: left;
+  }
+  .gx-bigogwe__glance .gx-glance dt {
+    white-space: normal;
   }
 }
 
