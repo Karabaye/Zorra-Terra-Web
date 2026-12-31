@@ -132,7 +132,7 @@ function AccordionItem({ title, isOpen, onToggle, children, idBase }) {
   );
 }
 
-function JourneyAccordion({ rows }) {
+export function JourneyAccordion({ rows }) {
   const [openIndex, setOpenIndex] = useState(0);
   const uid = useId().replace(/:/g, "");
 

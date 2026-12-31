@@ -3,11 +3,14 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import {
   BedDouble,
+  Calendar,
   Car,
   Check,
   Clock,
+  Compass,
   Expand,
   Flag,
+  FileText,
   Lightbulb,
   MapPin,
   Mountain,
@@ -15,8 +18,10 @@ import {
   Sparkles,
   Sun,
   Users,
+  UsersRound,
 } from "lucide-react";
 import AnimatedButton from "../components/ui/AnimatedButton";
+import BookingStepsFlow from "../components/BookingStepsFlow";
 import GalleryLightbox from "../components/gallery/GalleryLightbox";
 import { galleryPhotos, getGalleryImageProps } from "../components/gallery/galleryImageSources";
 import { groupPhotoProps } from "../components/group/groupPhotos";
@@ -28,10 +33,12 @@ import {
   GROUP_BOOK_LABEL,
   GROUP_CLOSING,
   GROUP_FACTS,
+  GROUP_STEPS,
   getGroupExperience,
   moreGroupExperiences,
 } from "../utilities/groupTrips";
 import { getGroupInfo } from "../utilities/groupTripsInfo";
+import { JourneyAccordion } from "./TourDetail";
 import "../components/tours/TourDetail.css";
 import "../components/group/GroupExperience.css";
 
@@ -75,6 +82,8 @@ function ExperiencePage({ exp }) {
     { id: "book", label: "How to book" },
   ];
   const more = useMemo(() => moreGroupExperiences(exp.slug), [exp.slug]);
+  if (exp.slug === "bigogwe-golden-monkey")
+    return <BigogwePage exp={exp} info={info} more={more} />;
   return (
     <div className="ztd gx">
       <header className="ztd-hero ztd-hero--plain gx-hero">
@@ -150,6 +159,160 @@ function ExperiencePage({ exp }) {
         </div>
       </section>
     </div>
+  );
+}
+
+function SpecialPoints({ items }) {
+  return (
+    <ul className="ztd-rhythm">
+      {items.map((item, i) => (
+        <li key={`${item}-${i}`}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function BigogwePage({ exp, info, more }) {
+  const photo = exp.photos?.find((p) => p.file === "golden-monkey");
+  const rows = [
+    { label: "Overview", body: <p>{exp.description}</p> },
+    { label: "Highlights", body: <SpecialPoints items={info.highlights ?? []} /> },
+    { label: "What's Included", body: <SpecialPoints items={exp.includes ?? []} /> },
+    {
+      label: "About the Golden Monkeys and Bigogwe",
+      body: (
+        <>
+          {(info.about ?? []).map((text) => (
+            <p key={text.slice(0, 40)}>{text}</p>
+          ))}
+        </>
+      ),
+    },
+    { label: "Good to Know", body: <SpecialPoints items={info.tips ?? []} /> },
+  ];
+  const photoProps = photo
+    ? groupPhotoProps(photo, "(min-width: 1100px) 540px, 100vw")
+    : null;
+  const query = encodeURIComponent(info.map ?? "Kinigi, Musanze, Rwanda");
+
+  return (
+    <div className="ztd gx gx-bigogwe">
+      <header className="ztd-hero ztd-hero--plain">
+        <div className="ztd-hero__inner">
+          <Link to="/group-trips" className="ztd-back">
+            <Arrow left /> Back to group trips
+          </Link>
+          <h1>{exp.title}</h1>
+        </div>
+      </header>
+
+      <div className="ztd-layout">
+        <article className="ztd-article">
+          <JourneyAccordion rows={rows} />
+        </article>
+
+        <aside className="ztd-aside" aria-label="Golden monkey photo and trip details">
+          <div className="ztd-aside__media">
+            {photoProps ? (
+              <img
+                {...photoProps}
+                alt={photo.alt ?? ""}
+                className="gx-bigogwe__photo"
+                loading="eager"
+                decoding="async"
+              />
+            ) : null}
+            {photo?.credit ? (
+              <p className="gx-bigogwe__credit">
+                Golden monkey photo:{" "}
+                <a href={photo.credit.page} target="_blank" rel="noopener noreferrer">
+                  {photo.credit.author}
+                </a>
+                ,{" "}
+                <a href={photo.credit.licenseUrl} target="_blank" rel="noopener noreferrer license">
+                  {photo.credit.license}
+                </a>
+              </p>
+            ) : null}
+          </div>
+          <BigogweGlance exp={exp} info={info} query={query} />
+        </aside>
+      </div>
+
+      <BigogweHowToBook />
+
+      <section className="gx-more" aria-labelledby="gx-more-title">
+        <h2 id="gx-more-title">More group experiences</h2>
+        <div className="gt-tiles gt-tiles--three">
+          {more.map((item) => (
+            <GroupTile key={item.slug} item={item} sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function BigogweGlance({ exp, info, query }) {
+  const where = info.glance?.find((row) => row.label === "Where")?.value;
+  const trekStarts = info.glance?.find((row) => row.label === "Trek starts")?.value;
+  const rows = [
+    { label: "Where", value: where },
+    { label: "Trek starts", value: trekStarts },
+    { label: "Small group", value: GROUP_FACTS[0].short },
+    { label: "Large group", value: GROUP_FACTS[1].short },
+    { label: "Dates", value: GROUP_FACTS[2].short },
+  ];
+  return (
+    <div className="ztd-aside__panel">
+      <div className="ztd-side gx-bigogwe__glance">
+        <div className="ztd-side__body">
+          <h2 className="gx-bigogwe__glance-title">At a Glance</h2>
+          <dl className="gx-glance">
+            {rows.map((row) => (
+              <div key={row.label} className="gx-glance__row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="ztd-side__actions">
+          <a
+            className="gx-bigogwe__map-link"
+            href={`https://www.google.com/maps/search/?api=1&query=${query}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Google Maps
+          </a>
+          <AnimatedButton
+            to="/booking"
+            state={{ packageName: exp.title }}
+            className="gx-bigogwe__cta w-full gap-2 rounded-lg px-4 py-3.5 text-[13px] font-bold tracking-[0.12em] uppercase"
+          >
+            Request a Quote
+          </AnimatedButton>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BigogweHowToBook() {
+  const icons = [Compass, Calendar, UsersRound, FileText];
+  const steps = GROUP_STEPS.map((step, i) => ({
+    ...step,
+    icon: icons[i],
+  }));
+  return (
+    <section className="ztd ztd-steps gx-bigogwe__steps" aria-labelledby="gx-bigogwe-book">
+      <div className="ztd-steps__head">
+        <span className="ztd-steps__accent" aria-hidden="true" />
+        <h2 id="gx-bigogwe-book">How to Book</h2>
+      </div>
+      <BookingStepsFlow steps={steps} />
+    </section>
   );
 }
 

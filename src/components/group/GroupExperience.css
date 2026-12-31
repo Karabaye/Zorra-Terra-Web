@@ -665,6 +665,66 @@
   margin-top: 20px;
 }
 
+/* ---------- Bigogwe sample: tour-page layout, page-only overrides ---------- */
+.gx-bigogwe .ztd-layout {
+  padding-top: 48px;
+}
+.gx-bigogwe__photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 28px;
+}
+.gx-bigogwe__credit {
+  margin: 8px 0 28px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.gx-bigogwe__credit a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gx-bigogwe__glance {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  background: var(--navy-light);
+}
+.gx-bigogwe__glance-title {
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--ink);
+  text-align: center;
+}
+.gx-bigogwe__glance .gx-glance dt {
+  font-size: 13px;
+  color: var(--gold);
+}
+.gx-bigogwe__glance .gx-glance dd {
+  font-size: 15.5px;
+}
+.gx-bigogwe__map-link {
+  display: block;
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 13px;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gx-bigogwe__cta {
+  font-size: 13px;
+}
+.gx-bigogwe__steps {
+  padding-top: 64px;
+}
+
 /* ---------- More group experiences ---------- */
 .gx-more {
   max-width: 1180px;

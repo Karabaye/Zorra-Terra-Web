@@ -104,7 +104,7 @@ export const GROUP_EXPERIENCES = [
     title: "Bigogwe & Golden Monkey Experience",
     description:
       "From the rolling countryside of Bigogwe to the enchanting golden monkeys of Volcanoes National Park, enjoy a journey that blends Rwanda’s rural charm with a memorable wildlife encounter.",
-    includes: ["Golden monkey permit", "transport", "lunch", "breakfast after trekking", "selected games or activities"],
+    includes: ["Golden monkey permit", "transport", "lunch", "breakfast after the trek", "selected games or activities"],
     notes: ["Small groups from 5 travellers, larger groups from 12 or more."],
     // Bigogwe photos from the owner; the golden monkey photo is from Wikimedia Commons
     photo: { file: "bigogwe-sunset", width: 736, height: 981, widths: [480, 736] },

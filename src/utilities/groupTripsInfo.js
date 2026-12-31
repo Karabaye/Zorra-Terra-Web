@@ -87,7 +87,7 @@ export const GROUP_INFO = {
     aboutTitle: "About the golden monkeys and Bigogwe",
     about: [
       "Golden monkeys are a rare subspecies of the blue monkey, easy to recognise by the golden-orange colour on their back and flanks. They live only in the Virunga volcanoes and nearby highland forests, especially near bamboo, in groups of up to 30. They feed mainly on bamboo, leaves and fruit, and are listed as endangered.",
-      "In Volcanoes National Park, in Rwanda’s far north-west, two habituated groups can be visited: one on the slopes of Karisimbi and one in the bamboo forest of Sabyinyo. Treks leave once a day from the park headquarters at Kinigi.",
+      "In Volcanoes National Park in Rwanda’s far north-west, two habituated groups can be visited: one on the slopes of Karisimbi and one in the bamboo forest of Sabyinyo. Treks leave once a day from the park headquarters at Kinigi.",
       "Bigogwe is a sector of Nyabihu District in the Western Province, in the highlands between Musanze and Rubavu.",
     ],
     highlights: [
