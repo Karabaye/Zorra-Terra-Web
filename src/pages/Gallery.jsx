@@ -107,37 +107,19 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="bg-[#021732] px-6 py-[56px] text-center sm:px-8 sm:py-[72px]">
-        <div className="mx-auto max-w-2xl">
-          <span
-            className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A574]/65 bg-[#031d3d] text-[#D4A574]"
-            aria-hidden="true"
-          >
-            <Instagram size={24} strokeWidth={1.6} />
-          </span>
-          <h2 className="font-display mt-6 text-3xl font-light leading-tight text-white sm:text-4xl">
-            Follow Our Journeys on Instagram
-          </h2>
-          <p className="zt-desc mx-auto mt-4 max-w-xl text-white/80">
-            See more moments from the road, new trips and stories from Rwanda.
-          </p>
-          <a
+      <section className="bg-[#021732] px-6 py-12 text-center sm:px-8">
+        <div className="mx-auto flex max-w-2xl justify-center">
+          <AnimatedButton
             href="https://www.instagram.com/zoraviajourneys.rw/"
             target="_blank"
             rel="noopener noreferrer"
-            className="ab-btn ab-btn--primary mt-7 inline-flex gap-2 rounded-xl px-8 py-3.5 text-[15px] font-bold tracking-wide"
+            variant="outline"
+            showArrow={false}
+            className="gap-2 rounded-xl border px-8 py-3.5 text-[15px] font-bold tracking-wide"
           >
-            <span className="ab-label">@zoraviajourneys.rw</span>
-            <span className="ab-arrow" aria-hidden="true">
-              <svg className="ab-a1" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <svg className="ab-a2" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+            <Instagram size={18} strokeWidth={1.8} aria-hidden="true" />
+            @zoraviajourneys.rw
+          </AnimatedButton>
         </div>
       </section>
 
