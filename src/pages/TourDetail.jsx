@@ -342,6 +342,8 @@ function detailRows(tour, duration, price) {
 
 function TourFeatureImage({ tour, photo }) {
   const sizes = "(min-width: 1101px) 44vw, 100vw";
+  if (tour.slug === "nyungwe-forest-lake-kivu-escape" || tour.slug === "kigali-unfiltered")
+    return <CustomTourFeatureImage tour={tour} />;
   if (tour.slug === "nyungwe-2day-chimpanzee")
     return <NyungweCollage />;
   if (tour.slug === "nyungwe-uwinka-1day" || tour.slug === "nyungwe-gisakura-1day") {
@@ -351,6 +353,37 @@ function TourFeatureImage({ tour, photo }) {
         <source media={DESKTOP_IMG_MEDIA} srcSet={img.srcSet || img.src} sizes={img.srcSet ? img.sizes : undefined} />
         <img src={PLACEHOLDER_PIXEL} alt={tour.imageAlt || tour.title} style={img.style} className="ztd-aside__img" decoding="async" />
       </picture>
+    );
+  }
+
+  function CustomTourFeatureImage({ tour }) {
+    const isNyungwe = tour.slug === "nyungwe-forest-lake-kivu-escape";
+    const base = isNyungwe
+      ? "/assets/tours/nyungwe-forest-lake-kivu-escape"
+      : "/assets/tours/kigali-unfiltered";
+    const width = isNyungwe ? 722 : 724;
+    const height = 1280;
+    const srcSet = `${base}-480.webp 480w, ${base}-${width}.webp ${width}w`;
+    return (
+      <div className="ztd-custom-photo">
+        <img
+          src={`${base}-${width}.webp`}
+          alt=""
+          aria-hidden="true"
+          className="ztd-custom-photo__bg"
+          decoding="async"
+        />
+        <img
+          src={`${base}-${width}.webp`}
+          srcSet={srcSet}
+          sizes="(min-width: 1101px) 44vw, 100vw"
+          width={width}
+          height={height}
+          alt={tour.imageAlt || tour.title}
+          className="ztd-custom-photo__fg"
+          decoding="async"
+        />
+      </div>
     );
   }
   const img = photo ? getGalleryImageProps(photo, sizes) : getTourImageProps(tour, sizes);

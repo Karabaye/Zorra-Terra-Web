@@ -59,6 +59,17 @@ const itemIn = {
 
 /** <img> props for homepage photos. */
 function photoProps(photo, sizes) {
+  if (photo.custom === "nyungwe-forest-lake-kivu-escape") {
+    return {
+      src: "/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp",
+      srcSet:
+        "/assets/tours/nyungwe-forest-lake-kivu-escape-480.webp 480w, " +
+        "/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp 722w",
+      sizes,
+      width: 722,
+      height: 1280,
+    };
+  }
   if (photo.gallery) return groupPhotoProps({ gallery: photo.gallery }, sizes);
   if (photo.group) return groupPhotoProps({ ...photo, file: photo.group }, sizes);
   if (photo.tour) {
@@ -83,6 +94,7 @@ function tripCard(trip) {
     duration: trip.duration ?? durationLabelOf(tour),
     text: trip.text ?? tour.cardSummary,
     location: trip.location ?? tour.location ?? "Rwanda",
+    photo: trip.photo,
     minimumAge: trip.minimumAge,
     buttonLabel: trip.buttonLabel,
     note: trip.note,
@@ -193,25 +205,32 @@ function PopularTrips() {
           <li key={card.tour?.slug ?? card.slug} className="pt-grid__item">
             <article className="pt-card">
               <div className="pt-card__media">
-                <img
-                  {...photoProps(
-                    card.photo ?? { tour: card.tour.slug },
-                    "(min-width: 1288px) 265px, (min-width: 1100px) 22vw, (min-width: 856px) 325px, (min-width: 640px) 42vw, 100vw",
-                  )}
-                  alt={card.imageAlt ?? card.tour?.imageAlt ?? ""}
-                  loading={index < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  style={{
-                    objectPosition:
-                      card.tour?.slug === "akagera-1day-bigfive-safari"
-                        ? "80% 50%"
-                        : card.tour?.imagePosition ?? "50% 50%",
-                    objectFit:
-                      card.tour?.slug === "akagera-1day-bigfive-safari"
-                        ? "cover"
-                        : undefined,
-                  }}
-                />
+                {card.photo?.custom === "nyungwe-forest-lake-kivu-escape" ? (
+                  <CustomHomeCardImage
+                    alt={card.imageAlt ?? card.tour?.imageAlt ?? ""}
+                    eager={index < 2}
+                  />
+                ) : (
+                  <img
+                    {...photoProps(
+                      card.photo ?? { tour: card.tour.slug },
+                      "(min-width: 1288px) 265px, (min-width: 1100px) 22vw, (min-width: 856px) 325px, (min-width: 640px) 42vw, 100vw",
+                    )}
+                    alt={card.imageAlt ?? card.tour?.imageAlt ?? ""}
+                    loading={index < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    style={{
+                      objectPosition:
+                        card.tour?.slug === "akagera-1day-bigfive-safari"
+                          ? "80% 50%"
+                          : card.tour?.imagePosition ?? "50% 50%",
+                      objectFit:
+                        card.tour?.slug === "akagera-1day-bigfive-safari"
+                          ? "cover"
+                          : undefined,
+                    }}
+                  />
+                )}
               </div>
               <span className="pt-card__content">
                 <h3 className="pt-card__title">
@@ -264,6 +283,33 @@ function PopularTrips() {
         </AnimatedButton>
       </div>
     </section>
+  );
+}
+
+function CustomHomeCardImage({ alt, eager }) {
+  const srcSet =
+    "/assets/tours/nyungwe-forest-lake-kivu-escape-480.webp 480w, " +
+    "/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp 722w";
+  return (
+    <div className="pt-custom-card">
+      <img
+        src="/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp"
+        alt=""
+        aria-hidden="true"
+        className="pt-custom-card__bg"
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+      <img
+        src="/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp"
+        srcSet={srcSet}
+        sizes="(min-width: 1288px) 265px, (min-width: 1100px) 22vw, (min-width: 856px) 325px, (min-width: 640px) 42vw, 100vw"
+        alt={alt}
+        className="pt-custom-card__fg"
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </div>
   );
 }
 

@@ -160,6 +160,7 @@ export const HOME_POPULAR = {
       text: "Discover Rwanda through an unforgettable blend of nature, culture and adventure. Explore the ancient Nyungwe rainforest through chimpanzee tracking, the famous Canopy Walkway, spectacular waterfalls, scenic trails and adventures. Enjoy the tranquil beauty of Lake Kivu with private boat excursions and elegant lakeside stays, complemented by the rich royal heritage and cultural history of Nyanza's King's Palace.",
       duration: "7 Days",
       location: "Nyungwe National Park, Lake Kivu and Nyanza",
+      photo: { custom: "nyungwe-forest-lake-kivu-escape" },
     },
     {
       slug: "rwanda-signature-gorilla-big-five-safari",

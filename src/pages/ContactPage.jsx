@@ -30,11 +30,10 @@ import AnimatedButton from "../components/ui/AnimatedButton";
 const EMPTY_FORM = { name: "", email: "", whatsapp: "", message: "" };
 const FIELD_ORDER = ["name", "email", "whatsapp", "message"];
 
-const PHOTO_SRC = "/assets/contact/get-in-touch-bench-1080.webp";
+const PHOTO_SRC = "/assets/contact/get-in-touch-hiker-768.webp";
 const PHOTO_SRC_SET =
-  "/assets/contact/get-in-touch-bench-480.webp 480w, " +
-  "/assets/contact/get-in-touch-bench-800.webp 800w, " +
-  "/assets/contact/get-in-touch-bench-1080.webp 1080w";
+  "/assets/contact/get-in-touch-hiker-480.webp 480w, " +
+  "/assets/contact/get-in-touch-hiker-768.webp 768w";
 
 const SOCIALS = [
   {
@@ -209,10 +208,10 @@ export default function ContactPage() {
                 src={PHOTO_SRC}
                 srcSet={PHOTO_SRC_SET}
                 sizes="(min-width: 1024px) 43vw, 100vw"
-                width={1080}
-                height={720}
+                width={768}
+                height={1152}
                 decoding="async"
-                alt="A wooden bench beside green plants on a forest path in Rwanda"
+                alt="A smiling traveller hiking through a Rwandan forest"
                 className="block aspect-[4/5] w-full object-cover object-center"
               />
             </div>
