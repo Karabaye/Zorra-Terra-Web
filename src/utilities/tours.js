@@ -229,7 +229,7 @@ export const TOURS = [
     // Photo: "Kigali, the cleanest city in Africa" by Umutaramyi, Wikimedia Commons, CC0 (public domain,
     // no credit needed): https://commons.wikimedia.org/wiki/File:Kigali,_the_cleanest_city_in_Africa.jpg
     image: "/assets/tours/kigali-unfiltered-724.webp",
-    imageAlt: "Four Kigali views joined in one picture: a green cycling lane, a park with blue sky, a city view and palm trees",
+    imageAlt: "Four Kigali views: a green cycling lane, a park with blue sky, a city view and palm trees",
     imagePosition: "50% 50%",
     heroPhoto: null,
     heroPosition: "50% 55%",
@@ -679,7 +679,7 @@ export const TOURS = [
     filters: ["hiking"],
     brief: true,
     image: "/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp",
-    imageAlt: "Blue Lake Kivu above dense forest in Nyungwe, joined in one picture",
+    imageAlt: "Blue Lake Kivu above dense forest in Nyungwe",
     imagePosition: "50% 40%",
     heroPhoto: "nyungwe-canopy-walk",
     heroPosition: "50% 40%",

@@ -101,10 +101,10 @@ function CustomTourCardImage({ tour }) {
   }
   return (
     <div className="zt-custom-card zt-custom-card--four" role="img" aria-label={tour.imageAlt}>
-      <img src="/assets/tours/kigali-cycle-360.webp" alt="" loading="lazy" decoding="async" />
-      <img src="/assets/tours/kigali-park-364.webp" alt="" loading="lazy" decoding="async" />
-      <img src="/assets/tours/kigali-city-360.webp" alt="" loading="lazy" decoding="async" />
-      <img src="/assets/tours/kigali-palms-364.webp" alt="" loading="lazy" decoding="async" />
+      <img src="/assets/tours/kigali-cycle-356.webp" alt="" loading="lazy" decoding="async" />
+      <img src="/assets/tours/kigali-park-361.webp" alt="" loading="lazy" decoding="async" />
+      <img className="zt-custom-card__up" src="/assets/tours/kigali-city-356.webp" alt="" loading="lazy" decoding="async" />
+      <img className="zt-custom-card__up" src="/assets/tours/kigali-palms-361.webp" alt="" loading="lazy" decoding="async" />
     </div>
   );
 }

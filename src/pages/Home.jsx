@@ -287,25 +287,17 @@ function PopularTrips() {
 }
 
 function CustomHomeCardImage({ alt, eager }) {
-  const srcSet =
-    "/assets/tours/nyungwe-forest-lake-kivu-escape-480.webp 480w, " +
-    "/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp 722w";
   return (
-    <div className="pt-custom-card">
+    <div className="pt-custom-card" role="img" aria-label={alt}>
       <img
-        src="/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp"
+        src="/assets/tours/nyungwe-lake-top-722.webp"
         alt=""
-        aria-hidden="true"
-        className="pt-custom-card__bg"
         loading={eager ? "eager" : "lazy"}
         decoding="async"
       />
       <img
-        src="/assets/tours/nyungwe-forest-lake-kivu-escape-722.webp"
-        srcSet={srcSet}
-        sizes="(min-width: 1288px) 265px, (min-width: 1100px) 22vw, (min-width: 856px) 325px, (min-width: 640px) 42vw, 100vw"
-        alt={alt}
-        className="pt-custom-card__fg"
+        src="/assets/tours/nyungwe-forest-bottom-722.webp"
+        alt=""
         loading={eager ? "eager" : "lazy"}
         decoding="async"
       />
