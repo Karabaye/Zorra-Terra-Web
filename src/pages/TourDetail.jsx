@@ -342,6 +342,17 @@ function detailRows(tour, duration, price) {
 
 function TourFeatureImage({ tour, photo }) {
   const sizes = "(min-width: 1101px) 44vw, 100vw";
+  if (tour.slug === "nyungwe-2day-chimpanzee")
+    return <NyungweCollage />;
+  if (tour.slug === "nyungwe-uwinka-1day" || tour.slug === "nyungwe-gisakura-1day") {
+    const img = getTourImageProps(tour, sizes);
+    return (
+      <picture>
+        <source media={DESKTOP_IMG_MEDIA} srcSet={img.srcSet || img.src} sizes={img.srcSet ? img.sizes : undefined} />
+        <img src={PLACEHOLDER_PIXEL} alt={tour.imageAlt || tour.title} style={img.style} className="ztd-aside__img" decoding="async" />
+      </picture>
+    );
+  }
   const img = photo ? getGalleryImageProps(photo, sizes) : getTourImageProps(tour, sizes);
   return (
     <picture>
@@ -358,6 +369,38 @@ function TourFeatureImage({ tour, photo }) {
         decoding="async"
       />
     </picture>
+  );
+}
+
+function clientPhotoProps(base, widths, sizes, width, height) {
+  const url = (w) => `/assets/tours/${base}-${w}.webp`;
+  return {
+    src: url(widths.at(-1)),
+    srcSet: widths.map((w) => `${url(w)} ${w}w`).join(", "),
+    sizes,
+    width,
+    height,
+  };
+}
+
+function NyungweCollage() {
+  const sizes = "(min-width: 1101px) 44vw, 100vw";
+  const chimp = getTourImageProps({
+    slug: "nyungwe-2day-chimpanzee",
+    image: "/assets/tours/nyungwe-chimpanzee-720.webp",
+    imageAlt: "Chimpanzees in the forest",
+    imagePosition: "50% 50%",
+  }, sizes);
+  const waterfall = clientPhotoProps("nyungwe-collage-waterfall", [480, 810], sizes, 810, 1080);
+  const canopy = getGalleryImageProps(photoById.get("nyungwe-canopy-walk"), sizes);
+  const zipline = clientPhotoProps("nyungwe-zipline", [480, 960, 1080], sizes, 1080, 720);
+  return (
+    <div className="ztd-collage" aria-label="Nyungwe chimpanzees, waterfall, canopy walkway and zipline">
+      <img {...chimp} alt="Chimpanzees in the forest" />
+      <img {...waterfall} alt="A waterfall in the Nyungwe rainforest" />
+      <img {...canopy} alt="A traveller on the canopy walkway in Nyungwe" />
+      <img {...zipline} alt="A traveller on the zipline above the Nyungwe rainforest" />
+    </div>
   );
 }
 

@@ -12,6 +12,18 @@
     ]
   },
   {
+    "id": "lhoest-monkey",
+    "file": "lhoest-monkey.jpeg",
+    "source": "public/assets/gallery/lhoest-monkey.jpeg",
+    "width": 1073,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1073
+    ]
+  },
+  {
     "id": "volcanoes-gorilla-family",
     "file": "volcanoes-gorilla-family-480.webp",
     "source": "public/assets/images/Into The Mist.png",
@@ -44,6 +56,18 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "baboons-road",
+    "file": "baboons-road.jpeg",
+    "source": "public/assets/gallery/baboons-road.jpeg",
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      480,
+      960,
+      1080
     ]
   },
   {
@@ -106,6 +130,17 @@
     ]
   },
   {
+    "id": "chimpanzees-forest",
+    "file": "chimpanzees-forest.jpeg",
+    "source": "public/assets/gallery/chimpanzees-forest.jpeg",
+    "width": 732,
+    "height": 1280,
+    "widths": [
+      480,
+      732
+    ]
+  },
+  {
     "id": "akagera-zebra-pair",
     "file": "akagera-zebra-pair-1600.webp",
     "source": "public/assets/Akagera/DSC09364.jpg",
@@ -127,6 +162,18 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "zipline-forest",
+    "file": "zipline-forest.jpeg",
+    "source": "public/assets/gallery/zipline-forest.jpeg",
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1066
     ]
   },
   {
@@ -163,6 +210,18 @@
       480,
       960,
       1202
+    ]
+  },
+  {
+    "id": "rainforest-hills",
+    "file": "rainforest-hills.jpeg",
+    "source": "public/assets/gallery/rainforest-hills.jpeg",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      960,
+      1600
     ]
   },
   {
@@ -214,6 +273,18 @@
     ]
   },
   {
+    "id": "flowers-cloudy-forest",
+    "file": "flowers-cloudy-forest.jpeg",
+    "source": "public/assets/gallery/flowers-cloudy-forest.jpeg",
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      960,
+      1080
+    ]
+  },
+  {
     "id": "akagera-tree-climbing-lioness",
     "file": "akagera-tree-climbing-lioness-538.webp",
     "source": "public/assets/gallery/akagera-tree-climbing-lioness-538.webp",
@@ -246,6 +317,18 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "tea-fields-blue-sky",
+    "file": "tea-fields-blue-sky.jpeg",
+    "source": "public/assets/gallery/tea-fields-blue-sky.jpeg",
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      960,
+      1080
     ]
   },
   {
@@ -416,6 +499,17 @@
     ]
   },
   {
+    "id": "buffalo-bush",
+    "file": "buffalo-bush.jpeg",
+    "source": "public/assets/gallery/buffalo-bush.jpeg",
+    "width": 960,
+    "height": 1280,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  {
     "id": "akagera-elephant-bush",
     "file": "akagera-elephant-bush-480.webp",
     "source": "public/assets/Akagera/DSC09429.jpg",
@@ -451,6 +545,18 @@
     ]
   },
   {
+    "id": "traveller-tea-field",
+    "file": "traveller-tea-field.jpeg",
+    "source": "public/assets/gallery/traveller-tea-field.jpeg",
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
     "id": "akagera-mixed-herd",
     "file": "akagera-mixed-herd-1600.webp",
     "source": "public/assets/Akagera/20.jpg",
@@ -468,6 +574,18 @@
     "source": "public/assets/Akagera/DSC09356.jpg",
     "width": 2513,
     "height": 3141,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  {
+    "id": "picking-tea-rwanda",
+    "file": "picking-tea-rwanda.jpeg",
+    "source": "public/assets/gallery/picking-tea-rwanda.jpeg",
+    "width": 1600,
+    "height": 1066,
     "widths": [
       480,
       960,
@@ -510,6 +628,18 @@
     ]
   },
   {
+    "id": "canopy-walkway",
+    "file": "canopy-walkway.jpeg",
+    "source": "public/assets/gallery/canopy-walkway.jpeg",
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1066
+    ]
+  },
+  {
     "id": "akagera-rhinos-bw-closeup",
     "file": "akagera-rhinos-bw-closeup-480.webp",
     "source": "public/assets/Akagera/35.jpg",
@@ -531,6 +661,17 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "hikers-forest-trail",
+    "file": "hikers-forest-trail.jpeg",
+    "source": "public/assets/gallery/hikers-forest-trail.jpeg",
+    "width": 720,
+    "height": 1080,
+    "widths": [
+      480,
+      720
     ]
   },
   {

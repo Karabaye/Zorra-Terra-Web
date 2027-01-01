@@ -679,6 +679,9 @@
   display: block;
   border-radius: 28px;
 }
+.gx-bigogwe.gx-redesign .gx-bigogwe__photo {
+  aspect-ratio: 3 / 4;
+}
 .gx-bigogwe__credit {
   margin: 8px 0 28px;
   font-size: 13px;

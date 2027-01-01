@@ -110,7 +110,7 @@ export const GROUP_EXPERIENCES = [
     photo: { file: "bigogwe-sunset", width: 736, height: 981, widths: [480, 736] },
     heroPhoto: { file: "bigogwe-hills", width: 1066, height: 711, widths: [480, 800, 1066] },
     photos: [
-      { file: "bigogwe-sunset", width: 736, height: 981, widths: [480, 736], title: "Sunset over the hills", location: "Bigogwe", alt: "Sunset over the green hills of Bigogwe, with a group of people sitting on the grass" },
+      { file: "bigogwe-sunset", width: 736, height: 981, widths: [480, 736], title: "Sunset over the hills", location: "Bigogwe", alt: "Green hills of Bigogwe at sunset" },
       { file: "bigogwe-jump", width: 1066, height: 711, widths: [480, 800, 1066], title: "On the hillside", location: "Bigogwe", alt: "A man leaping over a wooden bar on a green hillside in Bigogwe" },
       { file: "golden-monkey", width: 1200, height: 800, title: "Golden monkey", location: "Volcanoes National Park", alt: "A golden monkey eating bamboo in Volcanoes National Park", credit: C.goldenMonkey },
     ],
@@ -206,7 +206,7 @@ export const GROUP_EXTRAS = [
     number: 13,
     title: "Team Building & Corporate Retreats",
     description: "Customised outdoor experiences for companies, teams, and organisations.",
-    photo: { file: "team-hike", width: 1200, height: 820, credit: C.hiking },
+    photo: { file: "team-building-hikers", width: 1600, height: 1066, widths: [480, 800, 1200], alt: "A group of hikers together in front of a waterfall" },
   },
   {
     slug: "celebrate",

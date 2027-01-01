@@ -41,6 +41,14 @@ export const galleryImages = [
     alt: "A male lion lying in tall golden grass on the open plains of Akagera, with scattered bushes behind him.",
   },
   {
+    id: "lhoest-monkey",
+    file: "lhoest-monkey.jpeg",
+    title: "A L'Hoest's monkey in the grass",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "A L'Hoest's monkey in the grass",
+  },
+  {
     id: "volcanoes-gorilla-family",
     file: "volcanoes-gorilla-family-480.webp",
     src: "/assets/images/Into The Mist.png",
@@ -65,6 +73,14 @@ export const galleryImages = [
     location: NYUNGWE,
     categories: ["rainforest", "moments"],
     alt: "A traveller holding the rope rails of a suspended canopy walkway high above the Nyungwe rainforest.",
+  },
+  {
+    id: "baboons-road",
+    file: "baboons-road.jpeg",
+    title: "Baboons beside the road",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "Baboons beside the road",
   },
   {
     id: "akagera-buffalo-herd",
@@ -112,6 +128,14 @@ export const galleryImages = [
     alt: "A tall waterfall falling down a cliff covered in lush green ferns and moss into a rocky pool.",
   },
   {
+    id: "chimpanzees-forest",
+    file: "chimpanzees-forest.jpeg",
+    title: "Chimpanzees in the forest",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "Chimpanzees in the forest",
+  },
+  {
     id: "akagera-zebra-pair",
     file: "akagera-zebra-pair-1600.webp",
     src: "/assets/Akagera/DSC09364.jpg",
@@ -127,6 +151,14 @@ export const galleryImages = [
     location: AKAGERA,
     categories: ["safari"],
     alt: "A giraffe standing in a grassy clearing beside acacia trees, with green bush behind.",
+  },
+  {
+    id: "zipline-forest",
+    file: "zipline-forest.jpeg",
+    title: "Zipline through the forest",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "Zipline through the forest",
   },
   {
     id: "akagera-elephant-browsing",
@@ -154,6 +186,14 @@ export const galleryImages = [
     location: AKAGERA,
     categories: ["safari"],
     alt: "A male lion with a dark mane standing in tall dry grass, looking to the side.",
+  },
+  {
+    id: "rainforest-hills",
+    file: "rainforest-hills.jpeg",
+    title: "Rainforest hills",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "Rainforest hills",
   },
   {
     id: "akagera-four-giraffes",
@@ -191,6 +231,14 @@ export const galleryImages = [
     alt: "A mountain gorilla sitting in thick forest on a hillside, with green mountains stretching into the distance.",
   },
   {
+    id: "flowers-cloudy-forest",
+    file: "flowers-cloudy-forest.jpeg",
+    title: "Flowers and forest under a cloudy sky",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "Flowers and forest under a cloudy sky",
+  },
+  {
     id: "akagera-tree-climbing-lioness",
     file: "akagera-tree-climbing-lioness-538.webp",
     src: "/assets/short/2_days_akagera.png",
@@ -216,6 +264,14 @@ export const galleryImages = [
     location: AKAGERA,
     categories: ["safari"],
     alt: "Two rhinos grazing close together on a grassy bank.",
+  },
+  {
+    id: "tea-fields-blue-sky",
+    file: "tea-fields-blue-sky.jpeg",
+    title: "Tea fields under a blue sky",
+    location: "Rwanda",
+    categories: ["rainforest"],
+    alt: "Tea fields under a blue sky",
   },
   {
     id: "akagera-giraffe-looking-back",
@@ -341,6 +397,14 @@ export const galleryImages = [
     alt: "A traveller standing on the step of an open safari vehicle, smiling at the camera.",
   },
   {
+    id: "buffalo-bush",
+    file: "buffalo-bush.jpeg",
+    title: "A buffalo in the bush",
+    location: AKAGERA,
+    categories: ["safari"],
+    alt: "A buffalo in the bush",
+  },
+  {
     id: "akagera-elephant-bush",
     file: "akagera-elephant-bush-480.webp",
     src: "/assets/Akagera/DSC09429.jpg",
@@ -368,6 +432,14 @@ export const galleryImages = [
     alt: "A traveller seen from behind, leaning on a wooden railing and looking out at misty forested mountains.",
   },
   {
+    id: "traveller-tea-field",
+    file: "traveller-tea-field.jpeg",
+    title: "A traveller in a tea field",
+    location: "Rwanda",
+    categories: ["moments"],
+    alt: "A traveller in a tea field",
+  },
+  {
     id: "akagera-mixed-herd",
     file: "akagera-mixed-herd-1600.webp",
     src: "/assets/Akagera/20.jpg",
@@ -384,6 +456,14 @@ export const galleryImages = [
     location: AKAGERA,
     categories: ["safari"],
     alt: "A zebra grazing in tall yellow-green grass with trees in the background.",
+  },
+  {
+    id: "picking-tea-rwanda",
+    file: "picking-tea-rwanda.jpeg",
+    title: "Picking tea in Rwanda",
+    location: "Rwanda",
+    categories: ["moments"],
+    alt: "Picking tea in Rwanda",
   },
   {
     id: "akagera-two-lions",
@@ -412,6 +492,14 @@ export const galleryImages = [
     alt: "A road winding through a deep green forested valley, seen from above.",
   },
   {
+    id: "canopy-walkway",
+    file: "canopy-walkway.jpeg",
+    title: "On the canopy walkway",
+    location: NYUNGWE,
+    categories: ["moments"],
+    alt: "On the canopy walkway",
+  },
+  {
     id: "akagera-rhinos-bw-closeup",
     file: "akagera-rhinos-bw-closeup-480.webp",
     src: "/assets/Akagera/35.jpg",
@@ -428,6 +516,14 @@ export const galleryImages = [
     location: AKAGERA,
     categories: ["safari"],
     alt: "Impala walking across a rocky hillside, with a wide green valley and blue sky behind.",
+  },
+  {
+    id: "hikers-forest-trail",
+    file: "hikers-forest-trail.jpeg",
+    title: "Hikers on a forest trail",
+    location: NYUNGWE,
+    categories: ["moments"],
+    alt: "Hikers on a forest trail",
   },
   {
     id: "akagera-giraffe-woodland",

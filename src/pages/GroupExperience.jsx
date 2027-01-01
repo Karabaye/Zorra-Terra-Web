@@ -252,7 +252,7 @@ function GenericGroupPage({ exp, info, more }) {
     : exp.photo
       ? groupPhotoProps(exp.photo, "(min-width: 1100px) 540px, 100vw")
       : null;
-  const photoAlt = galleryPhoto?.alt ?? exp.title;
+  const photoAlt = galleryPhoto?.alt ?? exp.photo?.alt ?? exp.title;
   const photoCredit = exp.photo?.credit;
   const query = encodeURIComponent(info.map ?? "");
 
@@ -378,7 +378,7 @@ function GenericHowToBook() {
 }
 
 function BigogwePage({ exp, info, more }) {
-  const photo = exp.photos?.find((p) => p.file === "golden-monkey");
+  const photo = exp.photos?.find((p) => p.file === "bigogwe-sunset");
   const rows = [
     { label: "Overview", body: <p>{exp.description}</p> },
     { label: "Highlights", body: <SpecialPoints items={info.highlights ?? []} /> },
@@ -416,7 +416,7 @@ function BigogwePage({ exp, info, more }) {
           <JourneyAccordion rows={rows} />
         </article>
 
-        <aside className="ztd-aside" aria-label="Golden monkey photo and trip details">
+        <aside className="ztd-aside" aria-label="Bigogwe photo and trip details">
           <div className="ztd-aside__media">
             {photoProps ? (
               <img

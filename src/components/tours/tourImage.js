@@ -8,7 +8,7 @@ export function getTourImageProps(tour, sizes) {
   const entry = manifest[tour.slug];
   const style = { objectPosition: tour.imagePosition };
   if (!entry || entry.src !== tour.image) return { src: tour.image, alt: tour.imageAlt, style };
-  const url = (w) => `/assets/tours/${tour.slug}-${w}.webp`;
+  const url = (w) => `/assets/tours/${entry.fileBase ?? tour.slug}-${w}.webp`;
   return {
     src: url(entry.widths.at(-1)),
     srcSet: entry.widths.map((w) => `${url(w)} ${w}w`).join(", "),

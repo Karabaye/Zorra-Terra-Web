@@ -51,10 +51,11 @@ const PHOTOS = {
       position: "50% 60%",
     },
     {
-      src: "/assets/images/group-trips-hero.jpg",
-      width: 1267,
-      height: 721,
-      position: "50% 40%",
+      src: "/assets/about/philosophy-connection-1066.webp",
+      srcSet: srcSet("/assets/about/philosophy-connection", [480, 800, 1066]),
+      width: 1066,
+      height: 1600,
+      position: "50% 35%",
     },
     {
       ...groupPhotoProps(
@@ -170,6 +171,7 @@ export default function About() {
               <Photo
                 photo={PHOTOS.travellers[i]}
                 sizes="(min-width: 900px) 380px, 100vw"
+                alt={i === 1 ? "A group of travellers together on the canopy walkway" : ""}
               />
               <p className="ab-card__text">{line}</p>
             </Motion.li>

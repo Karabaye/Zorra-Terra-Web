@@ -11,21 +11,24 @@
     ]
   },
   "nyungwe-gisakura-1day": {
-    "src": "/assets/short/1dayGisakura.jpeg",
-    "width": 720,
-    "height": 1280,
+    "src": "/assets/tours/nyungwe-gisakura-waterfall-810.webp",
+    "fileBase": "nyungwe-gisakura-waterfall",
+    "width": 810,
+    "height": 1080,
     "widths": [
       480,
-      720
+      810
     ]
   },
   "nyungwe-uwinka-1day": {
-    "src": "/assets/short/1dayUwinka.jpeg",
-    "width": 726,
-    "height": 1280,
+    "src": "/assets/tours/nyungwe-zipline-1080.webp",
+    "fileBase": "nyungwe-zipline",
+    "width": 1080,
+    "height": 720,
     "widths": [
       480,
-      726
+      960,
+      1080
     ]
   },
   "kigali-unfiltered": {
@@ -49,8 +52,9 @@
     ]
   },
   "nyungwe-2day-chimpanzee": {
-    "src": "/assets/short/2-day Nyungwe.jpeg",
-    "width": 720,
+    "src": "/assets/tours/nyungwe-chimpanzee-720.webp",
+    "fileBase": "nyungwe-chimpanzee",
+    "width": 732,
     "height": 1280,
     "widths": [
       480,
