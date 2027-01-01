@@ -142,7 +142,7 @@ export const TOURS = [
     imagePosition: "50% 50%",
     heroPhoto: "nyungwe-waterfall",
     heroPosition: "50% 40%",
-    photos: ["nyungwe-canopy-bridge", "rwanda-forest-road", "nyungwe-canopy-walk"],
+    photos: ["nyungwe-canopy-bridge", "nyungwe-canopy-walk"],
     cardSummary: "Rope course and waterfall hike in Nyungwe’s rainforest, from Kigali.",
     summary:
       "A gentle introduction to one of Africa’s oldest rainforests: a guided rope course and a waterfall hike in the Gisakura area.",
@@ -185,7 +185,7 @@ export const TOURS = [
     imagePosition: "50% 50%",
     heroPhoto: "nyungwe-canopy-walk",
     heroPosition: "50% 45%",
-    photos: ["nyungwe-canopy-bridge", "nyungwe-waterfall", "rwanda-forest-road"],
+    photos: ["nyungwe-canopy-bridge", "nyungwe-waterfall"],
     cardSummary: "Canopy walkway and zipline above Nyungwe’s rainforest, from Kigali.",
     summary:
       "Walk the famous canopy walkway high above the forest, then zipline between forest sections in the Uwinka sector.",
@@ -359,7 +359,7 @@ export const TOURS = [
     imagePosition: "50% 40%",
     heroPhoto: "nyungwe-canopy-walk",
     heroPosition: "50% 45%",
-    photos: ["nyungwe-waterfall", "nyungwe-canopy-bridge", "rwanda-forest-road"],
+    photos: ["nyungwe-waterfall", "nyungwe-canopy-bridge"],
     cardSummary: "Canopy walk, waterfall hike and chimpanzee tracking in Nyungwe.",
     summary:
       "The canopy walk and a waterfall hike on day one, then chimpanzee tracking early on day two.",

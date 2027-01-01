@@ -201,7 +201,13 @@ function PopularTrips() {
                   alt={card.imageAlt ?? card.tour?.imageAlt ?? ""}
                   loading={index < 2 ? "eager" : "lazy"}
                   decoding="async"
-                  style={{ objectPosition: card.tour?.imagePosition ?? "50% 50%" }}
+                  style={{
+                    objectPosition: card.tour?.imagePosition ?? "50% 50%",
+                    objectFit:
+                      card.tour?.slug === "akagera-1day-bigfive-safari"
+                        ? "contain"
+                        : undefined,
+                  }}
                 />
               </div>
               <span className="pt-card__content">

@@ -59,6 +59,18 @@
     ]
   },
   {
+    "id": "hiker-volcano-sign-fog",
+    "file": "hiker-volcano-sign-fog.jpeg",
+    "source": "public/assets/gallery/hiker-volcano-sign-fog.jpeg",
+    "width": 986,
+    "height": 1280,
+    "widths": [
+      480,
+      960,
+      986
+    ]
+  },
+  {
     "id": "baboons-road",
     "file": "baboons-road.jpeg",
     "source": "public/assets/gallery/baboons-road.jpeg",
@@ -104,6 +116,17 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "traveller-sabyinyo-sign",
+    "file": "traveller-sabyinyo-sign.jpeg",
+    "source": "public/assets/gallery/traveller-sabyinyo-sign.jpeg",
+    "width": 814,
+    "height": 1080,
+    "widths": [
+      480,
+      814
     ]
   },
   {
@@ -201,6 +224,40 @@
     ]
   },
   {
+    "id": "volcano-cloudy-sky",
+    "file": "volcano-cloudy-sky.jpeg",
+    "source": "public/assets/gallery/volcano-cloudy-sky.jpeg",
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      960,
+      1080
+    ]
+  },
+  {
+    "id": "traveller-green-field-volcano",
+    "file": "traveller-green-field-volcano.jpeg",
+    "source": "public/assets/gallery/traveller-green-field-volcano.jpeg",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
+    ]
+  },
+  {
+    "id": "gahinga-sign",
+    "file": "gahinga-sign.jpeg",
+    "source": "public/assets/gallery/gahinga-sign.jpeg",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
+    ]
+  },
+  {
     "id": "akagera-lion-standing",
     "file": "akagera-lion-standing-1202.webp",
     "source": "public/assets/gallery/akagera-lion-standing-1202.webp",
@@ -222,6 +279,18 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "nyungwe-forest-hills",
+    "file": "nyungwe-forest-hills.jpeg",
+    "source": "public/assets/gallery/nyungwe-forest-hills.jpeg",
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      480,
+      960,
+      1080
     ]
   },
   {
@@ -273,6 +342,29 @@
     ]
   },
   {
+    "id": "sabyinyo-sign-fog",
+    "file": "sabyinyo-sign-fog.jpeg",
+    "source": "public/assets/gallery/sabyinyo-sign-fog.jpeg",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
+    ]
+  },
+  {
+    "id": "two-volcanoes-blue-sky",
+    "file": "two-volcanoes-blue-sky.jpeg",
+    "source": "public/assets/gallery/two-volcanoes-blue-sky.jpeg",
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      960,
+      1080
+    ]
+  },
+  {
     "id": "flowers-cloudy-forest",
     "file": "flowers-cloudy-forest.jpeg",
     "source": "public/assets/gallery/flowers-cloudy-forest.jpeg",
@@ -282,6 +374,17 @@
       480,
       960,
       1080
+    ]
+  },
+  {
+    "id": "pink-flowers-tall-trees",
+    "file": "pink-flowers-tall-trees.jpeg",
+    "source": "public/assets/gallery/pink-flowers-tall-trees.jpeg",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
     ]
   },
   {
@@ -377,6 +480,17 @@
       480,
       960,
       1600
+    ]
+  },
+  {
+    "id": "hiker-sabyinyo-sign",
+    "file": "hiker-sabyinyo-sign.jpeg",
+    "source": "public/assets/gallery/hiker-sabyinyo-sign.jpeg",
+    "width": 814,
+    "height": 1080,
+    "widths": [
+      480,
+      814
     ]
   },
   {
@@ -614,17 +728,6 @@
       480,
       960,
       1600
-    ]
-  },
-  {
-    "id": "rwanda-forest-road",
-    "file": "rwanda-forest-road-828.webp",
-    "source": "public/assets/gallery/rwanda-forest-road-828.webp",
-    "width": 828,
-    "height": 1019,
-    "widths": [
-      480,
-      828
     ]
   },
   {

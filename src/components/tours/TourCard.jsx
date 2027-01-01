@@ -21,7 +21,9 @@ export default function TourCard({ tour }) {
   const imageStyle =
     tour.slug === "nyungwe-2day-chimpanzee"
       ? { ...imageProps.style, objectPosition: "50% 78%" }
-      : imageProps.style;
+      : tour.slug === "akagera-1day-bigfive-safari"
+        ? { ...imageProps.style, objectFit: "contain" }
+        : imageProps.style;
 
   return (
     <article className="zt-card">

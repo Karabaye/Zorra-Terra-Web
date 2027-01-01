@@ -59,7 +59,6 @@ const C = {
   ihema: { author: "John Cooke", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Lake_Ihema.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
   coffee: { author: "François Terrier", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Coffee_bean_in_Rwanda.jpg", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
   hiking: { author: "Tuyishimejosue", license: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:HIKING_GROUP.png", licenseUrl: "https://creativecommons.org/licenses/by/4.0/" },
-  celebration: { author: "Shemadebrice", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Celebration_of_love_and_unity_of_rwanda%27s.jpg", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
 };
 
 /** Experiences 1–10 (the detailed ones). */
@@ -158,7 +157,7 @@ export const GROUP_EXPERIENCES = [
       "Kigali hiking available for day and evening walks. Join our biweekly hiking community.",
     ],
     photo: { gallery: "rwanda-mountain-view" },
-    gallery: ["rwanda-forest-road", "musanze-volcano-view"],
+    gallery: ["musanze-volcano-view"],
     // The owner's link for this one: the hiking trips on /tours
     link: { label: "Explore Hiking Trips", to: "/tours?filter=hiking" },
   },
@@ -213,7 +212,12 @@ export const GROUP_EXTRAS = [
     number: 14,
     title: "Celebrate in Rwanda",
     description: "Birthdays, anniversaries, proposals, and special occasions planned around your group.",
-    photo: { file: "celebration", width: 1200, height: 675, credit: C.celebration },
+    photo: {
+      file: "celebrate-balloon",
+      width: 978,
+      height: 1280,
+      alt: "A green, yellow and white Royal Balloon over yellow savanna",
+    },
   },
 ];
 

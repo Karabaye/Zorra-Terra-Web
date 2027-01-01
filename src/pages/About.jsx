@@ -70,12 +70,15 @@ const PHOTOS = {
     position: "50% 50%",
   },
   promise: {
-    props: groupPhotoProps(
-      { gallery: "rwanda-forest-road" },
-      "(min-width: 1024px) 30vw, 80vw",
-    ),
+    props: {
+      src: "/assets/about/nyungwe-forest-hills-1080.webp",
+      srcSet: srcSet("/assets/about/nyungwe-forest-hills", [480, 800, 1080]),
+      width: 1080,
+      height: 720,
+      sizes: "(min-width: 1024px) 30vw, 80vw",
+    },
     position: "50% 50%",
-    alt: "A road winding through green forested hills beside a lake in Rwanda.",
+    alt: "Forest hills seen between dark trees, with blue sky at the top.",
   },
   founder: {
     src: "/assets/about/founder-1200.webp",
