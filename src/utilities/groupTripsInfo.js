@@ -229,14 +229,15 @@ export const GROUP_INFO = {
   "coffee-lake": {
     aboutTitle: "About Rwanda’s coffee",
     about: [
-      "Coffee came to Rwanda in the early 1900s and is now one of its main crops. Almost all of it is Arabica, grown at high altitude on volcanic soil. Coffee visits are mostly around Rubavu (Gisenyi) on the shores of Lake Kivu, at farmers’ cooperatives and washing stations.",
-      "On a visit you see how the ripe cherries are picked by hand, then sorted, pulped, fermented and graded at the washing station, and dried in the sun on raised tables.",
+      "Coffee is an important part of Rwanda's agricultural heritage, and the beautiful hills surrounding Kibuye (Karongi), along Lake Kivu, are home to coffee-growing communities. Rwanda is renowned for its high-quality Arabica coffee, particularly the Bourbon variety.",
+      "During your coffee tour, discover the journey from farm to cup. Visit local coffee farmers and a coffee washing station to learn how ripe cherries are harvested, sorted, washed, fermented and dried. Enjoy the beautiful Lake Kivu scenery while discovering the people, traditions and craftsmanship behind Rwanda's famous coffee.",
     ],
     highlights: ["Coffee farms and washing stations by Lake Kivu", "From hand-picked cherries to sun-dried beans", "A tasting, then time by the lake"],
     tips: ["Coffee farms don’t take visitors directly; visits are arranged through a tour operator."],
-    glance: [{ icon: "pin", label: "Where", value: "Around Rubavu, Lake Kivu" }],
-    bestTime: "Harvest season: February to May",
-    map: "Gisenyi, Rubavu, Rwanda",
+    glance: [{ icon: "pin", label: "Where", value: "Kibuye (Karongi), along Lake Kivu" }],
+    bestTime: "February to May (main coffee harvest season)",
+    dates: "Available upon request",
+    map: "Kibuye, Karongi, Rwanda",
   },
   "team-building": {
     pairWith: ["nature-hikes", "volcano-hiking", "lake-kivu-karongi", "kigali-city-nightlife"],

@@ -193,7 +193,11 @@ function GenericOverview({ exp, info }) {
   const notes = exp.slug === "volcano-hiking" ? [] : (exp.notes ?? []);
   return (
     <>
-      <p>{exp.description}</p>
+      <p>
+        {exp.slug === "celebrate"
+          ? "Birthdays, anniversaries, proposals, and special occasions planned around your group, couple, family, and company retreats."
+          : exp.description}
+      </p>
       {notes.length ? <SpecialPoints items={notes} /> : null}
       {exp.link ? (
         <AnimatedButton
@@ -320,7 +324,7 @@ function GenericGlance({ exp, info, query }) {
     ...(info.bestTime ? [{ label: "Best time", value: info.bestTime }] : []),
     { label: "Small group", value: GROUP_FACTS[0].short },
     { label: "Large group", value: GROUP_FACTS[1].short },
-    { label: "Dates", value: GROUP_FACTS[2].short },
+    { label: "Dates", value: info.dates ?? GROUP_FACTS[2].short },
   ];
   return (
     <div className="ztd-aside__panel">
