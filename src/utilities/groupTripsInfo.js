@@ -232,7 +232,7 @@ export const GROUP_INFO = {
       "Coffee is an important part of Rwanda's agricultural heritage, and the beautiful hills surrounding Kibuye (Karongi), along Lake Kivu, are home to coffee-growing communities. Rwanda is renowned for its high-quality Arabica coffee, particularly the Bourbon variety.",
       "During your coffee tour, discover the journey from farm to cup. Visit local coffee farmers and a coffee washing station to learn how ripe cherries are harvested, sorted, washed, fermented and dried. Enjoy the beautiful Lake Kivu scenery while discovering the people, traditions and craftsmanship behind Rwanda's famous coffee.",
     ],
-    highlights: ["Coffee farms and washing stations by Lake Kivu", "From hand-picked cherries to sun-dried beans", "A tasting, then time by the lake"],
+    highlights: ["Coffee farms and washing stations by Lake Kivu", "From hand-picked cherries to sun-dried beans", "Coffee tasting"],
     tips: ["Coffee farms don’t take visitors directly; visits are arranged through a tour operator."],
     glance: [{ icon: "pin", label: "Where", value: "Kibuye (Karongi), along Lake Kivu" }],
     bestTime: "February to May (main coffee harvest season)",
