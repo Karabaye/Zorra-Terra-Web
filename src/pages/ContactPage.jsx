@@ -30,7 +30,11 @@ import AnimatedButton from "../components/ui/AnimatedButton";
 const EMPTY_FORM = { name: "", email: "", whatsapp: "", message: "" };
 const FIELD_ORDER = ["name", "email", "whatsapp", "message"];
 
-const PHOTO_SRC = "/assets/Akagera/DSC09361.jpeg";
+const PHOTO_SRC = "/assets/contact/get-in-touch-bench-1080.webp";
+const PHOTO_SRC_SET =
+  "/assets/contact/get-in-touch-bench-480.webp 480w, " +
+  "/assets/contact/get-in-touch-bench-800.webp 800w, " +
+  "/assets/contact/get-in-touch-bench-1080.webp 1080w";
 
 const SOCIALS = [
   {
@@ -203,11 +207,13 @@ export default function ContactPage() {
             <div className="bg-[#021732]">
               <img
                 src={PHOTO_SRC}
-                width={650}
-                height={975}
+                srcSet={PHOTO_SRC_SET}
+                sizes="(min-width: 1024px) 43vw, 100vw"
+                width={1080}
+                height={720}
                 decoding="async"
-                alt="Zoravia Terra Journeys group sharing an adventure together."
-                className="block h-auto w-full object-contain"
+                alt="A wooden bench beside green plants on a forest path in Rwanda"
+                className="block aspect-[4/5] w-full object-cover object-center"
               />
             </div>
 
