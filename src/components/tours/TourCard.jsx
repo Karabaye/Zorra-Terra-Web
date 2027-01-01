@@ -14,12 +14,21 @@ export default function TourCard({ tour }) {
   const href = `/tours/${tour.slug}`;
   // The tour's own short card text; tours without one use their description.
   const description = tour.cardSummary ?? tour.summary;
+  const imageProps = getTourImageProps(
+    tour,
+    "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw",
+  );
+  const imageStyle =
+    tour.slug === "nyungwe-2day-chimpanzee"
+      ? { ...imageProps.style, objectPosition: "50% 78%" }
+      : imageProps.style;
 
   return (
     <article className="zt-card">
       <div className="zt-card__media">
         <img
-          {...getTourImageProps(tour, "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw")}
+          {...imageProps}
+          style={imageStyle}
           alt=""
           loading="lazy"
           decoding="async"

@@ -55,7 +55,7 @@ const PHOTOS = {
       srcSet: srcSet("/assets/about/philosophy-connection", [480, 800, 1066]),
       width: 1066,
       height: 1600,
-      position: "50% 35%",
+      position: "50% 100%",
     },
     {
       ...groupPhotoProps(
