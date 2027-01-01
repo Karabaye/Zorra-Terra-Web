@@ -58,10 +58,10 @@ const PHOTOS = {
       position: "50% 100%",
     },
     {
-      ...groupPhotoProps(
-        { gallery: "nyungwe-canopy-walk" },
-        "(min-width: 900px) 380px, 100vw",
-      ),
+      src: "/assets/about/nyungwe-canopy-woman-1080.webp",
+      srcSet: srcSet("/assets/about/nyungwe-canopy-woman", [480, 800, 1080]),
+      width: 1080,
+      height: 1621,
       position: "50% 55%",
     },
   ],
@@ -174,7 +174,13 @@ export default function About() {
               <Photo
                 photo={PHOTOS.travellers[i]}
                 sizes="(min-width: 900px) 380px, 100vw"
-                alt={i === 1 ? "A group of travellers together on the canopy walkway" : ""}
+                alt={
+                  i === 1
+                    ? "A group of travellers together on the canopy walkway"
+                    : i === 2
+                      ? "A woman in a brown jacket standing on the Nyungwe canopy walkway"
+                      : ""
+                }
               />
               <p className="ab-card__text">{line}</p>
             </Motion.li>

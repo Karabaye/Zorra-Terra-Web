@@ -244,6 +244,14 @@ export const galleryImages = [
     alt: "Forest hills seen between dark trees, with blue sky at the top.",
   },
   {
+    id: "tree-in-volcano-fog",
+    file: "tree-in-volcano-fog.jpeg",
+    title: "A tree in the volcano fog",
+    location: VOLCANOES,
+    categories: ["gorillas"],
+    alt: "A tree standing in fog with a volcano landscape behind.",
+  },
+  {
     id: "akagera-four-giraffes",
     file: "akagera-four-giraffes-480.webp",
     src: "/assets/Akagera/7.jpg",
@@ -309,6 +317,14 @@ export const galleryImages = [
     location: VOLCANOES,
     categories: ["gorillas"],
     alt: "Pink flowers in a green field with tall trees and a blue sky behind.",
+  },
+  {
+    id: "canopy-walkway-through-forest",
+    file: "canopy-walkway-through-forest.jpeg",
+    title: "The canopy walkway through the forest",
+    location: NYUNGWE,
+    categories: ["rainforest"],
+    alt: "The canopy walkway through a dense green forest.",
   },
   {
     id: "akagera-tree-climbing-lioness",

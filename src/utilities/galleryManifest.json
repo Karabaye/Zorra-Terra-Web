@@ -285,12 +285,23 @@
     "id": "nyungwe-forest-hills",
     "file": "nyungwe-forest-hills.jpeg",
     "source": "public/assets/gallery/nyungwe-forest-hills.jpeg",
-    "width": 1080,
-    "height": 720,
+    "width": 2560,
+    "height": 1706,
     "widths": [
       480,
       960,
-      1080
+      1600
+    ]
+  },
+  {
+    "id": "tree-in-volcano-fog",
+    "file": "tree-in-volcano-fog.jpeg",
+    "source": "public/assets/gallery/tree-in-volcano-fog.jpeg",
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
     ]
   },
   {
@@ -385,6 +396,18 @@
     "widths": [
       480,
       810
+    ]
+  },
+  {
+    "id": "canopy-walkway-through-forest",
+    "file": "canopy-walkway-through-forest.jpeg",
+    "source": "public/assets/gallery/canopy-walkway-through-forest.jpeg",
+    "width": 2560,
+    "height": 1706,
+    "widths": [
+      480,
+      960,
+      1600
     ]
   },
   {

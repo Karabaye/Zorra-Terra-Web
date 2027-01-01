@@ -21,7 +21,13 @@ const EASE = [0.22, 1, 0.36, 1];
 const findPhoto = (id) =>
   galleryPhotos.find((img) => img.id === id) ?? galleryPhotos[0];
 const HERO_IMAGE = findPhoto("akagera-two-lions");
-const CTA_IMAGE = findPhoto("musanze-volcano-view");
+const CTA_IMAGE = findPhoto("volcano-cloudy-sky");
+const HIDDEN_GALLERY_IDS = new Set([
+  "volcanoes-gorilla-family",
+  "volcanoes-gorilla-portrait",
+  "volcanoes-silverback-forest",
+  "musanze-volcano-view",
+]);
 
 // Grid is at most 1200px wide: two 588px columns on desktop, one column on phones.
 const GRID_SIZES = "(min-width: 1296px) 588px, (min-width: 768px) 46vw, 100vw";
@@ -34,8 +40,9 @@ export default function Gallery() {
   const visibleImages = useMemo(
     () =>
       activeCategory === "all"
-        ? galleryPhotos
+        ? galleryPhotos.filter((img) => !HIDDEN_GALLERY_IDS.has(img.id))
         : galleryPhotos.filter((img) =>
+            !HIDDEN_GALLERY_IDS.has(img.id) &&
             img.categories.includes(activeCategory),
           ),
     [activeCategory],

@@ -22,7 +22,7 @@ export default function TourCard({ tour }) {
     tour.slug === "nyungwe-2day-chimpanzee"
       ? { ...imageProps.style, objectPosition: "50% 78%" }
       : tour.slug === "akagera-1day-bigfive-safari"
-        ? { ...imageProps.style, objectFit: "contain" }
+        ? { ...imageProps.style, objectFit: "cover", objectPosition: "50% 55%" }
         : imageProps.style;
 
   return (

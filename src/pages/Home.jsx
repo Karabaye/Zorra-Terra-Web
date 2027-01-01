@@ -202,10 +202,13 @@ function PopularTrips() {
                   loading={index < 2 ? "eager" : "lazy"}
                   decoding="async"
                   style={{
-                    objectPosition: card.tour?.imagePosition ?? "50% 50%",
+                    objectPosition:
+                      card.tour?.slug === "akagera-1day-bigfive-safari"
+                        ? "80% 50%"
+                        : card.tour?.imagePosition ?? "50% 50%",
                     objectFit:
                       card.tour?.slug === "akagera-1day-bigfive-safari"
-                        ? "contain"
+                        ? "cover"
                         : undefined,
                   }}
                 />

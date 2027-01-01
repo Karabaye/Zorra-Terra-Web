@@ -392,13 +392,13 @@ function NyungweCollage() {
     imagePosition: "50% 50%",
   }, sizes);
   const waterfall = clientPhotoProps("nyungwe-collage-waterfall", [480, 810], sizes, 810, 1080);
-  const canopy = getGalleryImageProps(photoById.get("nyungwe-canopy-walk"), sizes);
+  const canopy = clientPhotoProps("nyungwe-canopy-woman", [480, 800, 1080], sizes, 1080, 1621);
   const zipline = clientPhotoProps("nyungwe-zipline", [480, 960, 1080], sizes, 1080, 720);
   return (
     <div className="ztd-collage" aria-label="Nyungwe chimpanzees, waterfall, canopy walkway and zipline">
       <img {...chimp} alt="Chimpanzees in the forest" />
       <img {...waterfall} alt="A waterfall in the Nyungwe rainforest" />
-      <img {...canopy} alt="A traveller on the canopy walkway in Nyungwe" />
+      <img {...canopy} alt="A woman in a brown jacket standing on the Nyungwe canopy walkway" />
       <img {...zipline} alt="A traveller on the zipline above the Nyungwe rainforest" />
     </div>
   );
