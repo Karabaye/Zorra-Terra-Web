@@ -33,7 +33,7 @@ const AKAGERA_TIPS = [
   "Bring a reusable bottle. The park discourages plastic.",
   // park
   "Game viewing in the park runs from 6am to 6pm; night drives are only for guests staying overnight.",
-  "Days are warm and nights cool all year. The park’s own advice is that November to April is the best time to visit.",
+  "Days are warm and nights cool all year.",
 ];
 const AKAGERA_GLANCE = [
   { icon: "pin", label: "Where", value: "Akagera National Park, Eastern Province" },
